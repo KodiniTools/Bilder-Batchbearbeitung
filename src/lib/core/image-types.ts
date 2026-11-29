@@ -42,3 +42,46 @@ export function normalizeImageFile(file: File): File | null {
   if (type === file.type) return file
   return new File([file], file.name, { type, lastModified: file.lastModified })
 }
+
+/** Systemdateien aus Ordnern (macOS, Windows), die beim Import still übergangen werden. */
+const IGNORED_FILE_NAMES = new Set(['thumbs.db', 'desktop.ini', 'ehthumbs.db'])
+
+/** true für versteckte Dateien und Systemdateien, die keine Meldung verdienen. */
+export function isIgnorableFile(name: string): boolean {
+  const base = name.split(/[\\/]/).pop() ?? name
+  return base.startsWith('.') || IGNORED_FILE_NAMES.has(base.toLowerCase())
+}
+
+/** Kurze Namensliste für Meldungen: höchstens `max` Namen, danach „…“. */
+export function summarizeFileNames(names: readonly string[], max = 3): string {
+  const shown = names.slice(0, max).join(', ')
+  return names.length > max ? `${shown} …` : shown
+}
+
+/**
+ * Dateiname für den Export: hängt die Endung des Zielformats an den Basisnamen.
+ * Nur eine bereits vorhandene Bildendung (z. B. „foto.png“) wird ersetzt;
+ * Punkte im Namen („urlaub.2024“, „v1.2“) bleiben erhalten.
+ */
+export function exportFileName(baseName: string, format: string): string {
+  const stem = imageTypeFromName(baseName) ? baseName.slice(0, baseName.lastIndexOf('.')) : baseName
+  return `${stem}.${format}`
+}
+
+/** Freier Dateiname in einem Archiv: bei Gleichstand „name-2.ext“, „name-3.ext“ … */
+export function uniqueFileName(name: string, used: Set<string>): string {
+  if (!used.has(name)) {
+    used.add(name)
+    return name
+  }
+  const dot = name.lastIndexOf('.')
+  const stem = dot > 0 ? name.slice(0, dot) : name
+  const ext = dot > 0 ? name.slice(dot) : ''
+  for (let n = 2; ; n++) {
+    const candidate = `${stem}-${n}${ext}`
+    if (!used.has(candidate)) {
+      used.add(candidate)
+      return candidate
+    }
+  }
+}

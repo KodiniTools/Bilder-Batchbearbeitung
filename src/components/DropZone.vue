@@ -3,7 +3,12 @@ import { ref } from 'vue'
 import { useImageStore } from '@/stores/imageStore'
 import { useI18n } from 'vue-i18n'
 import { useToast } from '@/composables/useToast'
-import { IMAGE_ACCEPT, normalizeImageFile } from '@/lib/core/image-types'
+import {
+  IMAGE_ACCEPT,
+  isIgnorableFile,
+  normalizeImageFile,
+  summarizeFileNames,
+} from '@/lib/core/image-types'
 import {
   extractImagesFromZip,
   isZipFile,
@@ -29,14 +34,24 @@ const handleFiles = async (files: FileList | File[] | null) => {
   isLoading.value = true
   try {
     const all = Array.from(files)
-    const fileArray = all
-      .filter((f) => !isZipFile(f))
-      .map(normalizeImageFile)
-      .filter((f): f is File => f !== null)
+    const fileArray: File[] = []
+    const skipped: string[] = []
+    for (const f of all) {
+      if (isZipFile(f)) continue
+      const image = normalizeImageFile(f)
+      if (image) fileArray.push(image)
+      else if (!isIgnorableFile(f.name)) skipped.push(f.name)
+    }
     for (const zip of all.filter(isZipFile)) {
       fileArray.push(...(await extractZip(zip)))
     }
-    if (fileArray.length > 0) await imageStore.addImages(fileArray)
+    if (fileArray.length > 0) skipped.push(...(await imageStore.addImages(fileArray)))
+    if (skipped.length > 0) {
+      toast.warning(
+        t('toast.filesSkipped', { count: skipped.length, names: summarizeFileNames(skipped) }),
+        8000
+      )
+    }
   } catch (error) {
     console.error('Fehler beim Laden der Dateien:', error)
   } finally {

@@ -15,7 +15,7 @@
               <span class="modal-title">{{ t('imageEditor.title') }}</span>
               <span class="header-filename">{{ fileName || '–' }}</span>
             </div>
-            <button class="icon-btn" :aria-label="t('imageEditor.close')" @click="closeEditor">
+            <button class="icon-btn" :aria-label="t('imageEditor.close')" @click="requestClose">
               <i class="fa-solid fa-xmark"></i>
             </button>
           </div>
@@ -282,7 +282,7 @@
 
           <!-- Footer -->
           <div class="modal-footer">
-            <button type="button" class="btn" @click="closeEditor">
+            <button type="button" class="btn" @click="requestClose">
               {{ t('imageEditor.footer.cancel') }}
             </button>
             <button type="button" class="btn" @click="resetToOriginal">
@@ -322,7 +322,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, nextTick, onUnmounted } from 'vue'
+import { ref, shallowRef, computed, watch, nextTick, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { ImageObject, ImageFilters, TextItem } from '@/lib/core/types'
 import { defaultFilters, defaultTransforms, defaultTextStyle } from '@/lib/core/types'
@@ -451,6 +451,32 @@ const localFilters = ref<ImageFilters>({ ...defaultFilters })
 // Two-step save state
 const changesApplied = ref(false)
 
+/**
+ * Stand beim Öffnen; Grundlage der Rückfrage beim Schließen ohne Speichern.
+ * `localRevision` zählt Änderungen, die nicht über das Canvas-Composable laufen
+ * (Größe anwenden, Zurücksetzen).
+ */
+const localRevision = ref(0)
+const baseline = shallowRef({ filters: '', fileName: '', comment: '', revision: 0 })
+
+function captureBaseline() {
+  baseline.value = {
+    filters: JSON.stringify(localFilters.value),
+    fileName: fileName.value.trim(),
+    comment: comment.value.trim(),
+    revision: canvasRevision.value + localRevision.value,
+  }
+}
+
+const hasUnsavedChanges = computed(
+  () =>
+    canvasRevision.value + localRevision.value !== baseline.value.revision ||
+    JSON.stringify(localFilters.value) !== baseline.value.filters ||
+    fileName.value.trim() !== baseline.value.fileName ||
+    comment.value.trim() !== baseline.value.comment ||
+    textItems.value.some((item) => item.text.trim())
+)
+
 // Compare mode state
 const compareMode = ref<'before' | 'split' | 'after'>('after')
 
@@ -464,6 +490,7 @@ const selectedText = computed(
 
 // ── Canvas composable ─────────────────────────────────────────────
 const {
+  canvasRevision,
   currentWidth,
   currentHeight,
   isCropMode,
@@ -726,15 +753,7 @@ async function openLightbox() {
     if (!working) return
     // Noch nicht übernommene Text-Elemente auf einer Kopie mitzeichnen,
     // damit die Großansicht dem späteren Speicher-/Exportergebnis entspricht
-    let canvas = working
-    if (textItems.value.some((item) => item.text.trim())) {
-      const copy = document.createElement('canvas')
-      copy.width = working.width
-      copy.height = working.height
-      copy.getContext('2d')?.drawImage(working, 0, 0)
-      drawTextItems(copy, textItems.value, textBakeScale(working))
-      canvas = copy
-    }
+    const canvas = withPendingText(working)
     lightboxImage.value = {
       ...original,
       canvas,
@@ -844,6 +863,7 @@ function initializeEditor(image: ImageObject) {
 
   // Reset undo/redo history
   initHistory(localFilters.value)
+  captureBaseline()
 
   const ext = ImageProcessor.getFileExtension(image.file.name).toLowerCase()
   const format = availableFormats.value.find((f) => f.ext === ext)
@@ -1004,13 +1024,16 @@ async function downloadImage() {
       : await pickSaveFile(`${safeBase}.pdf`, SAVE_FILE_TYPES.pdf)
     if (!target) return
 
-    // Build export canvas with current filters applied
+    // Export-Canvas mit aktuellen Filtern und noch nicht übernommenem Text,
+    // damit der Download der Vorschau entspricht
+    if (textItems.value.length > 0) await ensureTextFontsLoaded(textItems.value)
+    const sourceCanvas = withPendingText(workingCanvas)
     const tempImageObj: ImageObject = {
       ...originalImageObj,
-      canvas: workingCanvas,
+      canvas: sourceCanvas,
       // 2D-Kontext eines HTMLCanvasElement ist immer verfügbar
       // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-      ctx: workingCanvas.getContext('2d')!,
+      ctx: sourceCanvas.getContext('2d')!,
       filters: { ...localFilters.value },
     }
     const exportCanvas = await renderExportCanvas(tempImageObj)
@@ -1058,6 +1081,7 @@ function resetToOriginal() {
   isStraightenMode.value = false
   straightenAngle.value = 0
   changesApplied.value = false
+  localRevision.value++
   initHistory(defaultFilters)
   updatePreview()
 }
@@ -1099,6 +1123,7 @@ function applyChanges() {
       }
     }
     setAspectRatio(newWidth / newHeight)
+    localRevision.value++
     // Prozent bezieht sich auf die aktuelle Größe; nach dem Anwenden auf 100 %
     // zurück, sonst würde sofort erneut skaliert.
     if (resizeSpec.value.mode === 'percent') {
@@ -1115,6 +1140,21 @@ function applyChanges() {
 function textBakeScale(workingCanvas: HTMLCanvasElement): number {
   const pw = previewCanvas.value?.width ?? workingCanvas.width
   return workingCanvas.width / pw
+}
+
+/**
+ * Arbeits-Canvas inklusive noch nicht übernommener Text-Elemente: ohne Text
+ * das Canvas selbst, sonst eine Kopie mit eingezeichnetem Text (kein
+ * Seiteneffekt). Schriften müssen vorher geladen sein (ensureTextFontsLoaded).
+ */
+function withPendingText(working: HTMLCanvasElement): HTMLCanvasElement {
+  if (!textItems.value.some((item) => item.text.trim())) return working
+  const copy = document.createElement('canvas')
+  copy.width = working.width
+  copy.height = working.height
+  copy.getContext('2d')?.drawImage(working, 0, 0)
+  drawTextItems(copy, textItems.value, textBakeScale(working))
+  return copy
 }
 
 /** Schreibt die aktuellen Text-Elemente unwiderruflich in das Arbeits-Canvas (beim Speichern) */
@@ -1240,8 +1280,24 @@ function deleteTextItem(id: string) {
 // das Loslassen eines Zuschneide-Griffs außerhalb des Modals den Editor schließen.
 const overlayPressed = ref(false)
 function onOverlayClick() {
-  if (overlayPressed.value) closeEditor()
+  if (overlayPressed.value) void requestClose()
   overlayPressed.value = false
+}
+
+/** Schließen auf Wunsch des Nutzers: bei ungespeicherten Änderungen erst nachfragen. */
+async function requestClose() {
+  if (
+    hasUnsavedChanges.value &&
+    !(await dialog.confirm({
+      message: t('imageEditor.confirmDiscard'),
+      confirmLabel: t('dialog.discard'),
+      cancelLabel: t('dialog.keepEditing'),
+      danger: true,
+    }))
+  ) {
+    return
+  }
+  closeEditor()
 }
 
 function closeEditor() {

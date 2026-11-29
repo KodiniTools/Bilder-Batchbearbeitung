@@ -14,6 +14,7 @@
 
 import type { ImageObject } from '../core/types'
 import { renderExportCanvas, encodeCanvasToBlob } from '../core/export-render'
+import { uniqueFileName } from '../core/image-types'
 import { saveToTarget, type SaveTarget } from './save-file'
 
 export type SvgProgressCallback = (current: number, total: number) => void
@@ -83,6 +84,23 @@ const QUALITY_TARGET: Record<SvgQuality, number> = {
 // Obergrenze für die längste Kante, damit das PNG unter dem Backend-Limit (20 MB)
 // bleibt und die Verarbeitung performant ist.
 const MAX_EDGE = 3000
+
+/** Größte Datei, die das Backend annimmt (backend/main.py MAX_FILE_SIZE) */
+export const SVG_MAX_FILE_BYTES = 20 * 1024 * 1024
+/**
+ * Bilder pro Anfrage an /convert-svg-batch. Das Backend erlaubt höchstens 100;
+ * kleinere Pakete halten auch die Anfragegröße überschaubar.
+ */
+export const SVG_BATCH_SIZE = 25
+
+/** Ergebnis eines Stapel-Exports */
+export interface SvgBatchResult {
+  blob: Blob
+  /** Anzahl der erzeugten SVG-Dateien */
+  converted: number
+  /** Namen der Bilder ohne SVG (zu groß oder fehlgeschlagen) */
+  skipped: string[]
+}
 
 // API Base URL - wird relativ zur aktuellen Domain aufgelöst
 const API_BASE = '/bilderseriebearbeiten/api'
@@ -183,38 +201,13 @@ export async function convertImageToSvg(
   return new Blob([enhanceSvg(svgText)], { type: 'image/svg+xml' })
 }
 
-/**
- * Konvertiert mehrere Bilder zu SVG und gibt ein ZIP zurück
- */
-export async function convertImagesToSvgBatch(
-  images: ImageObject[],
-  settings: Partial<SvgConversionSettings> = {},
-  onProgress?: SvgProgressCallback
+async function postSvgBatch(
+  files: Array<{ name: string; blob: Blob }>,
+  settings: SvgConversionSettings
 ): Promise<Blob> {
-  const merged = { ...defaultSvgSettings, ...settings }
-
-  if (!images || images.length === 0) {
-    throw new Error('Keine Bilder zum Konvertieren vorhanden')
-  }
-
   const formData = new FormData()
-
-  for (let i = 0; i < images.length; i++) {
-    const image = images[i]
-
-    if (onProgress) {
-      onProgress(i + 1, images.length)
-    }
-
-    try {
-      const blob = await buildTracingBlob(image, merged.quality)
-      formData.append('files', blob, `${image.outputName || `image_${i}`}.png`)
-    } catch (error) {
-      console.warn(`Fehler bei Bild ${image.file?.name}:`, error)
-    }
-  }
-
-  appendVtracerParams(formData, merged)
+  for (const f of files) formData.append('files', f.blob, f.name)
+  appendVtracerParams(formData, settings)
 
   const response = await fetch(`${API_BASE}/convert-svg-batch`, {
     method: 'POST',
@@ -225,8 +218,78 @@ export async function convertImagesToSvgBatch(
     const error = await response.json().catch(() => ({ detail: 'Unbekannter Fehler' }))
     throw new Error(error.detail || `HTTP ${response.status}`)
   }
-
   return response.blob()
+}
+
+/**
+ * Konvertiert mehrere Bilder zu SVG und gibt ein ZIP zurück.
+ * Bilder über SVG_MAX_FILE_BYTES werden nicht gesendet und als übersprungen
+ * gemeldet; große Serien gehen in Paketen zu SVG_BATCH_SIZE an das Backend
+ * und landen zusammen in einem ZIP.
+ */
+export async function convertImagesToSvgBatch(
+  images: ImageObject[],
+  settings: Partial<SvgConversionSettings> = {},
+  onProgress?: SvgProgressCallback
+): Promise<SvgBatchResult> {
+  const merged = { ...defaultSvgSettings, ...settings }
+
+  if (!images || images.length === 0) {
+    throw new Error('Keine Bilder zum Konvertieren vorhanden')
+  }
+
+  const skipped: string[] = []
+  const prepared: Array<{ name: string; blob: Blob }> = []
+
+  for (let i = 0; i < images.length; i++) {
+    const image = images[i]
+    const label = image.outputName || image.file?.name || `image_${i}`
+
+    if (onProgress) {
+      onProgress(i + 1, images.length)
+    }
+
+    try {
+      const blob = await buildTracingBlob(image, merged.quality)
+      if (blob.size > SVG_MAX_FILE_BYTES) {
+        skipped.push(label)
+        continue
+      }
+      prepared.push({ name: `${image.outputName || `image_${i}`}.png`, blob })
+    } catch (error) {
+      console.warn(`Fehler bei Bild ${image.file?.name}:`, error)
+      skipped.push(label)
+    }
+  }
+
+  if (prepared.length === 0) {
+    throw new Error('Keines der Bilder konnte für die SVG-Umwandlung vorbereitet werden')
+  }
+
+  // Erst hier laden, damit JSZip nicht im Start-Bundle landet
+  const { default: JSZip } = await import('jszip')
+  const out = new JSZip()
+  const used = new Set<string>()
+  let converted = 0
+  for (let start = 0; start < prepared.length; start += SVG_BATCH_SIZE) {
+    const chunk = prepared.slice(start, start + SVG_BATCH_SIZE)
+    const zip = await JSZip.loadAsync(await postSvgBatch(chunk, merged))
+    const svgNames = new Set<string>()
+    for (const entry of Object.values(zip.files)) {
+      if (entry.dir) continue
+      out.file(uniqueFileName(entry.name, used), await entry.async('uint8array'))
+      svgNames.add(entry.name.replace(/\.svg$/i, ''))
+      converted++
+    }
+    // Bilder, für die das Backend kein SVG geliefert hat
+    for (const f of chunk) {
+      const stem = f.name.replace(/\.png$/i, '')
+      if (!svgNames.has(stem)) skipped.push(stem)
+    }
+  }
+
+  const blob = await out.generateAsync({ type: 'blob', compression: 'DEFLATE' })
+  return { blob, converted, skipped }
 }
 
 /**
@@ -257,10 +320,11 @@ export async function downloadSvgBatch(
   onProgress?: SvgProgressCallback,
   /** Vom Nutzer gewähltes Ziel; ohne Angabe wird die Datei heruntergeladen */
   saveTarget?: SaveTarget
-): Promise<void> {
-  const zipBlob = await convertImagesToSvgBatch(images, settings, onProgress)
+): Promise<Omit<SvgBatchResult, 'blob'>> {
+  const { blob, converted, skipped } = await convertImagesToSvgBatch(images, settings, onProgress)
   const fileName = zipFileName.endsWith('.zip') ? zipFileName : `${zipFileName}.zip`
-  await saveToTarget(saveTarget ?? { kind: 'download', name: fileName }, zipBlob)
+  await saveToTarget(saveTarget ?? { kind: 'download', name: fileName }, blob)
+  return { converted, skipped }
 }
 
 // Hilfsfunktionen

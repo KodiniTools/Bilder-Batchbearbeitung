@@ -18,8 +18,10 @@
  */
 
 const STORAGE_KEY = 'kodinitools-handoff'
-const MAX_IMAGES = 20
-const MAX_DIMENSION = 1200
+export const HANDOFF_MAX_IMAGES = 20
+export const HANDOFF_MAX_DIMENSION = 1200
+const MAX_IMAGES = HANDOFF_MAX_IMAGES
+const MAX_DIMENSION = HANDOFF_MAX_DIMENSION
 const JPEG_QUALITY = 0.7
 const EXPIRY_MS = 5 * 60 * 1000 // 5 minutes
 
@@ -67,6 +69,10 @@ function compressCanvas(canvas: HTMLCanvasElement): {
   tmp.height = height
   // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   const ctx = tmp.getContext('2d')! // guaranteed on a freshly created canvas element
+  // JPEG kennt keine Transparenz: weiß hinterlegen statt schwarzer Flächen
+  // (transparente PNGs, abgerundete Ecken, Schatten)
+  ctx.fillStyle = '#ffffff'
+  ctx.fillRect(0, 0, width, height)
   ctx.drawImage(canvas, 0, 0, width, height)
 
   return {

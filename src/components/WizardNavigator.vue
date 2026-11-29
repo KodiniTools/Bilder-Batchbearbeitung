@@ -206,7 +206,13 @@
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useImageStore } from '@/stores/imageStore'
-import { prepareHandoff, type HandoffTarget } from '@/lib/core/handoff'
+import {
+  prepareHandoff,
+  HANDOFF_MAX_DIMENSION,
+  HANDOFF_MAX_IMAGES,
+  type HandoffTarget,
+} from '@/lib/core/handoff'
+import { ImageProcessor } from '@/lib/core/image-processor'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -243,10 +249,17 @@ function handleGoHome() {
 }
 
 function handleToolNavigation(target: HandoffTarget) {
-  const canvases = imageStore.images.map((img) => ({
-    name: img.outputName || img.file.name,
-    canvas: img.canvas,
-  }))
+  // Mit Filtern, Wasserzeichen und Rahmen, wie beim Export. Die Vorschau-
+  // Pipeline rechnet direkt in Übergabegröße und bleibt synchron, damit
+  // window.open noch als Reaktion auf den Klick gilt (Popup-Blocker).
+  const canvases = imageStore.images.slice(0, HANDOFF_MAX_IMAGES).map((img) => {
+    const longest = Math.max(img.canvas.width, img.canvas.height, 1)
+    const scale = Math.min(1, HANDOFF_MAX_DIMENSION / longest)
+    return {
+      name: img.outputName || img.file.name,
+      canvas: ImageProcessor.getPreviewCanvas(img, scale),
+    }
+  })
 
   const url = prepareHandoff(canvases, target)
 

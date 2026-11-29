@@ -184,6 +184,7 @@ describe('useHandoffImport', () => {
     const imageStore = useImageStore()
     const addImages = vi.spyOn(imageStore, 'addImages').mockImplementation(async (files) => {
       for (const file of files) imageStore.images.push({ id: file.name } as never)
+      return []
     })
 
     await expect(importHandoffImages(images)).resolves.toBe(2)
@@ -198,7 +199,7 @@ describe('useHandoffImport', () => {
 
   it('meldet einen Fehler, wenn kein Bild hinzugefügt werden konnte', async () => {
     const { importHandoffImages } = setup()
-    vi.spyOn(useImageStore(), 'addImages').mockResolvedValue()
+    vi.spyOn(useImageStore(), 'addImages').mockResolvedValue([])
 
     await expect(importHandoffImages(images)).resolves.toBe(0)
     expect(useToast().toasts.value.at(-1)).toMatchObject({

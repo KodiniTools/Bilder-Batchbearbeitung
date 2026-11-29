@@ -162,7 +162,7 @@
       "batchEdit": "Edit selected images (brightness, contrast, etc.)",
       "bulkRename": "Rename selected images sequentially",
       "aspectRatio": "Adjust aspect ratio of selected images",
-      "reset": "Undo all edits of selected images",
+      "reset": "Reset selected images to the original (filters, border, watermark, size, rotation, crop; name and comment stay)",
       "rotateLeft": "Rotate selected images 90° left",
       "rotateRight": "Rotate selected images 90° right",
       "flipH": "Flip selected images horizontally",
@@ -185,9 +185,9 @@
     "tooltips": {
       "pdfSelected": "Export selection as PDF",
       "pdfAll": "Export all images as PDF",
-      "zip": "Download originals of selection as ZIP",
+      "zip": "Download edited images of selection as ZIP",
       "svg": "Export selection as SVG (vectorization)",
-      "save": "Save selected images in multiple formats"
+      "save": "Save selected images as PNG, JPG or WebP"
     }
   },
   "upload": {
@@ -247,6 +247,7 @@
     "zipSuccess": "ZIP with {count} images created successfully",
     "saveSuccess": "{count} images saved successfully",
     "svgSuccess": "{count} image(s) successfully exported as SVG",
+    "svgSkipped": "{count} image(s) without SVG: {names}. Images over 20 MB or failed conversions are skipped.",
     "exportError": "Export failed. Please try again.",
     "imageRemoved": "Image removed",
     "imagesRemoved": "{count} images removed",
@@ -263,6 +264,7 @@
     "sessionSaveFailed": "Session could not be saved (storage full?). Changes will be lost on reload.",
     "targetSizeMissed": "{count} image(s) exceed {kb} KB even at the lowest quality",
     "zipImported": "{count} image(s) extracted from “{name}”",
+    "filesSkipped": "{count} file(s) not loaded: {names}. Supported formats are JPG, PNG, WebP, GIF, BMP and AVIF.",
     "zipImportEmpty": "“{name}” contains no supported images",
     "zipImportError": "“{name}” could not be extracted. Is the archive damaged?",
     "zipImportTooLarge": "“{name}” is too large to extract (max. {maxImages} images or {maxMb} MB extracted)",
@@ -271,6 +273,7 @@
   "alerts": {
     "noSelection": "No images selected.",
     "confirmDelete": "Really delete {count} image(s)?",
+    "confirmNewProject": "Remove all {count} image(s) and start a new project? You can bring them back with “Undo”.",
     "noImagesToExport": "No images selected to export.",
     "noImagesAvailable": "No images available to export.",
     "noImagesToSave": "No images selected to save.",
@@ -303,7 +306,7 @@
     },
     "q3": {
       "question": "How do I save the edited images?",
-      "answer": "Select the desired images by clicking on their cards. The export bar then appears above the grid. Click \"Save As…\" there to save the images as JPG, PNG or WebP, in several formats at once if you like."
+      "answer": "Select the desired images by clicking on their cards. The export bar then appears above the grid. Click “Save As…”, choose a format (PNG, JPG or WebP) and the quality. A single image is saved under a name of your choice, several images go into a folder. For a second format, run the export again. Alternatively, “ZIP” creates an archive of the edited images."
     },
     "q4": {
       "question": "Which image formats are supported?",
@@ -323,7 +326,7 @@
     },
     "q8": {
       "question": "How do I remove images from the list?",
-      "answer": "Click the red X icon on individual cards or use the \"Delete\" button for multiple selections."
+      "answer": "Click the X icon on a card to remove a single image. To remove several images, select them and click the trash icon (“Delete selection”) in the “Selection” group of the status bar, or press Del. The tool asks for confirmation before deleting the selection."
     }
   },
   "exportModal": {
@@ -647,6 +650,7 @@
     }
   },
   "imageEditor": {
+    "confirmDiscard": "Discard unsaved changes? Without “Save”, the image stays unchanged.",
     "title": "Edit Image",
     "close": "Close",
     "sections": {
@@ -1247,6 +1251,9 @@
     "bookmarkImage": "Image {index}"
   },
   "dialog": {
+    "discard": "Discard",
+    "keepEditing": "Keep editing",
+    "confirmDiscardDesign": "Discard unsaved layout changes? Use “Save” to keep them.",
     "cancel": "Cancel",
     "ok": "OK",
     "confirm": "Confirm",

@@ -31,7 +31,7 @@
         id="resizeWidth"
         :model-value="resizeWidth"
         :min="1"
-        :max="5000"
+        :max="RESIZE_PX_MAX"
         unit="px"
         @update:model-value="onWidthInput"
       />
@@ -49,7 +49,7 @@
         id="resizeHeight"
         :model-value="resizeHeight"
         :min="1"
-        :max="5000"
+        :max="RESIZE_PX_MAX"
         unit="px"
         @update:model-value="onHeightInput"
       />
