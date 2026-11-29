@@ -120,7 +120,7 @@
     },
     "tools": {
       "title": "Weitere KodiniTools entdecken",
-      "subtitle": "Nutzen Sie unsere kostenlosen Browser-Tools fuer alle Ihre Bildbearbeitungs-Aufgaben.",
+      "subtitle": "Nutzen Sie unsere kostenlosen Browser-Tools für alle Ihre Bildbearbeitungs-Aufgaben.",
       "cta": "Tool oeffnen",
       "converter": {
         "title": "Bildkonverter",
@@ -338,7 +338,7 @@
       "batchEdit": "Ausgewählte Bilder bearbeiten (Helligkeit, Kontrast, etc.)",
       "bulkRename": "Ausgewählte Bilder fortlaufend umbenennen",
       "aspectRatio": "Seitenverhältnis der ausgewählten Bilder anpassen",
-      "reset": "Alle Bearbeitungen der ausgewählten Bilder rückgängig machen",
+      "reset": "Ausgewählte Bilder auf das Original zurücksetzen (Filter, Rahmen, Wasserzeichen, Größe, Drehung, Zuschnitt; Name und Kommentar bleiben)",
       "rotateLeft": "Ausgewählte Bilder 90° nach links drehen",
       "rotateRight": "Ausgewählte Bilder 90° nach rechts drehen",
       "flipH": "Ausgewählte Bilder horizontal spiegeln",
@@ -361,9 +361,9 @@
     "tooltips": {
       "pdfSelected": "Auswahl als PDF exportieren",
       "pdfAll": "Alle Bilder als PDF exportieren",
-      "zip": "Originale der Auswahl als ZIP herunterladen",
+      "zip": "Bearbeitete Bilder der Auswahl als ZIP herunterladen",
       "svg": "Auswahl als SVG exportieren (Vektorisierung)",
-      "save": "Ausgewählte Bilder in mehreren Formaten speichern"
+      "save": "Ausgewählte Bilder als PNG, JPG oder WebP speichern"
     }
   },
   "upload": {
@@ -423,6 +423,7 @@
     "zipSuccess": "ZIP mit {count} Bildern erfolgreich erstellt",
     "saveSuccess": "{count} Bilder erfolgreich gespeichert",
     "svgSuccess": "{count} Bild(er) erfolgreich als SVG exportiert",
+    "svgSkipped": "{count} Bild(er) ohne SVG: {names}. Bilder über 20 MB oder fehlgeschlagene Umwandlungen werden übersprungen.",
     "exportError": "Fehler beim Exportieren. Bitte erneut versuchen.",
     "imageRemoved": "Bild entfernt",
     "imagesRemoved": "{count} Bilder entfernt",
@@ -439,6 +440,7 @@
     "sessionSaveFailed": "Sitzung konnte nicht gesichert werden (Speicher voll?). Nach einem Neuladen gehen Änderungen verloren.",
     "targetSizeMissed": "{count} Bild(er) überschreiten trotz niedrigster Qualität {kb} KB",
     "zipImported": "{count} Bild(er) aus „{name}“ entpackt",
+    "filesSkipped": "{count} Datei(en) nicht geladen: {names}. Unterstützt werden JPG, PNG, WebP, GIF, BMP und AVIF.",
     "zipImportEmpty": "„{name}“ enthält keine unterstützten Bilder",
     "zipImportError": "„{name}“ konnte nicht entpackt werden. Ist das Archiv beschädigt?",
     "zipImportTooLarge": "„{name}“ ist zu groß zum Entpacken (max. {maxImages} Bilder bzw. {maxMb} MB entpackt)",
@@ -447,6 +449,7 @@
   "alerts": {
     "noSelection": "Keine Bilder ausgewählt.",
     "confirmDelete": "{count} Bild(er) wirklich löschen?",
+    "confirmNewProject": "Alle {count} Bild(er) entfernen und ein neues Projekt beginnen? Mit „Rückgängig“ holen Sie sie zurück.",
     "noImagesToExport": "Keine Bilder zum Exportieren ausgewählt.",
     "noImagesAvailable": "Keine Bilder zum Exportieren vorhanden.",
     "noImagesToSave": "Keine Bilder zum Speichern ausgewählt.",
@@ -479,7 +482,7 @@
     },
     "q3": {
       "question": "Wie speichere ich die bearbeiteten Bilder?",
-      "answer": "Wählen Sie die gewünschten Bilder durch einen Klick auf die Karten aus. Über dem Raster erscheint dann die Export-Leiste. Klicken Sie dort auf \"Speichern…\", um die Bilder als JPG, PNG oder WebP zu speichern, auch in mehreren Formaten gleichzeitig."
+      "answer": "Wählen Sie die gewünschten Bilder durch einen Klick auf die Karten aus. Über dem Raster erscheint dann die Export-Leiste. Klicken Sie dort auf „Speichern…“, wählen Sie ein Format (PNG, JPG oder WebP) und die Qualität. Ein einzelnes Bild speichern Sie unter einem Namen Ihrer Wahl, mehrere Bilder in einen Ordner. Für ein zweites Format wiederholen Sie den Export. Alternativ erstellt „ZIP“ ein Archiv der bearbeiteten Bilder."
     },
     "q4": {
       "question": "Welche Bildformate werden unterstützt?",
@@ -499,7 +502,7 @@
     },
     "q8": {
       "question": "Wie entferne ich Bilder aus der Liste?",
-      "answer": "Um ein einzelnes Bild zu entfernen, klicken Sie auf das rote X-Symbol auf der Bildkarte. Um mehrere Bilder zu löschen, wählen Sie diese aus und klicken Sie auf die Schaltfläche \"Löschen\" in der Werkzeugleiste."
+      "answer": "Um ein einzelnes Bild zu entfernen, klicken Sie auf das X-Symbol auf der Bildkarte. Um mehrere Bilder zu entfernen, wählen Sie diese aus und klicken Sie in der Statusleiste in der Gruppe „Auswahl“ auf das Papierkorb-Symbol („Auswahl löschen“) oder drücken Sie Entf. Vor dem Löschen der Auswahl fragt das Tool nach."
     }
   },
   "exportModal": {
@@ -823,6 +826,7 @@
     }
   },
   "imageEditor": {
+    "confirmDiscard": "Ungespeicherte Änderungen verwerfen? Ohne „Speichern“ bleibt das Bild unverändert.",
     "title": "Bild bearbeiten",
     "close": "Schließen",
     "sections": {
@@ -1024,8 +1028,8 @@
       "vibrance": "Vibrance",
       "temperature": "Wärme",
       "hue": "Farbton",
-      "opacity": "Transparenz",
-      "blur": "Weichzeichnung",
+      "opacity": "Deckkraft",
+      "blur": "Weichzeichner",
       "grayscale": "Graustufen",
       "sepia": "Sepia",
       "vignette": "Vignette",
@@ -1099,7 +1103,7 @@
       },
       "shadow": {
         "title": "Schatten",
-        "blur": "Weichzeichnung",
+        "blur": "Weichzeichner",
         "opacity": "Deckkraft",
         "color": "Farbe",
         "offsetX": "Versatz X",
@@ -1180,7 +1184,7 @@
   },
   "wizard": {
     "title": "Export erfolgreich!",
-    "question": "Wie moechten Sie weitermachen?",
+    "question": "Wie möchten Sie weitermachen?",
     "summary": {
       "pdf": "{count} Bild(er) erfolgreich als PDF exportiert.",
       "zip": "{count} Bild(er) erfolgreich als ZIP-Archiv gespeichert.",
@@ -1189,9 +1193,9 @@
     },
     "actions": {
       "continue": "Weiter bearbeiten",
-      "continueHint": "Zurueck zum Editor",
+      "continueHint": "Zurück zum Editor",
       "newProject": "Neues Projekt",
-      "newProjectHint": "Bilder loeschen und neu starten"
+      "newProjectHint": "Bilder löschen und neu starten"
     },
     "toolsTitle": "Weitere KodiniTools",
     "tools": {
@@ -1209,7 +1213,7 @@
       }
     },
     "sendImages": "{count} Bild(er) mitnehmen",
-    "backHome": "Zurueck zur Startseite"
+    "backHome": "Zurück zur Startseite"
   },
   "handoff": {
     "title": "{count} Bild bereit zur Übernahme | {count} Bilder bereit zur Übernahme",
@@ -1247,6 +1251,9 @@
     "bookmarkImage": "Bild {index}"
   },
   "dialog": {
+    "discard": "Verwerfen",
+    "keepEditing": "Weiter bearbeiten",
+    "confirmDiscardDesign": "Ungespeicherte Änderungen am Layout verwerfen? Mit „Speichern“ übernehmen Sie sie.",
     "cancel": "Abbrechen",
     "ok": "OK",
     "confirm": "Bestätigen",

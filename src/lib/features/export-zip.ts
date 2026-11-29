@@ -4,6 +4,7 @@ import { renderExportCanvas } from '../core/export-render'
 import { readSourceExif } from '../core/exif'
 import { encodeForExport, type TargetSizeOptions } from './target-size'
 import { saveToTarget, type SaveTarget } from './save-file'
+import { exportFileName, uniqueFileName } from '../core/image-types'
 
 export type ZipProgressCallback = (current: number, total: number) => void
 
@@ -48,6 +49,7 @@ export async function exportImagesAsZip(
 
   const total = images.length
   let overTarget = 0
+  const usedNames = new Set<string>()
 
   // Bilder zum ZIP hinzufügen
   for (let i = 0; i < images.length; i++) {
@@ -74,8 +76,8 @@ export async function exportImagesAsZip(
       if (!result.reached) overTarget++
       const blob = result.blob
       const fileName = image.outputName || `bild_${Date.now()}`
-      const fileNameWithExt = fileName.includes('.') ? fileName : `${fileName}.${exportFormat}`
-      folder.file(fileNameWithExt, blob)
+      // Gleiche Namen (z. B. aus verschiedenen Ordnern) nicht überschreiben
+      folder.file(uniqueFileName(exportFileName(fileName, exportFormat), usedNames), blob)
     } catch (error) {
       console.warn(`Fehler beim Hinzufügen von ${image.file?.name}:`, error)
     }

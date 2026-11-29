@@ -25,6 +25,14 @@ export function useEditorCanvas(
   const splitDividerPos = ref(50)
   const isStraightenMode = ref(false)
   const straightenAngle = ref(0)
+  /** Zählt Pixel-Änderungen am Arbeits-Canvas (Drehen, Spiegeln, Zuschnitt, Begradigen) */
+  const canvasRevision = ref(0)
+
+  /** Nach jeder Pixel-Änderung: Vorschau-Schritt zurücksetzen, Änderung zählen */
+  function markCanvasChanged() {
+    changesApplied.value = false
+    canvasRevision.value++
+  }
 
   let isDraggingSplit = false
 
@@ -91,7 +99,7 @@ export function useEditorCanvas(
   // ── Transforms ──────────────────────────────────────────────────
   function rotate(degrees: number) {
     if (!_workingCanvas) return
-    changesApplied.value = false
+    markCanvasChanged()
     const tempCanvas = document.createElement('canvas')
     const tempCtx = tempCanvas.getContext('2d')
     if (!tempCtx) return
@@ -123,7 +131,7 @@ export function useEditorCanvas(
 
   function flip(direction: 'horizontal' | 'vertical') {
     if (!_workingCanvas) return
-    changesApplied.value = false
+    markCanvasChanged()
     const tempCanvas = document.createElement('canvas')
     tempCanvas.width = _workingCanvas.width
     tempCanvas.height = _workingCanvas.height
@@ -185,7 +193,7 @@ export function useEditorCanvas(
     }
     _aspectRatio = w / h
     isCropMode.value = false
-    changesApplied.value = false
+    markCanvasChanged()
     updatePreview()
   }
 
@@ -249,7 +257,7 @@ export function useEditorCanvas(
       ctx.clearRect(0, 0, bw, bh)
       ctx.drawImage(base, 0, 0)
       _aspectRatio = bw / bh
-      changesApplied.value = false
+      markCanvasChanged()
       updatePreview()
       return
     }
@@ -281,7 +289,7 @@ export function useEditorCanvas(
     ctx.clearRect(0, 0, cropW, cropH)
     ctx.drawImage(rot, ox, oy, cropW, cropH, 0, 0, cropW, cropH)
     _aspectRatio = cropW / cropH
-    changesApplied.value = false
+    markCanvasChanged()
     updatePreview()
   }
 
@@ -365,6 +373,7 @@ export function useEditorCanvas(
 
   return {
     // reactive state
+    canvasRevision,
     currentWidth,
     currentHeight,
     isCropMode,

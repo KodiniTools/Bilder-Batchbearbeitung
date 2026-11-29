@@ -159,15 +159,23 @@ export const useImageStore = defineStore('images', () => {
     }
   }
 
-  async function addImages(files: File[]): Promise<void> {
+  /**
+   * Lädt mehrere Dateien. Fehler einzelner Dateien brechen den Import nicht ab.
+   * @returns Namen der Dateien, die nicht geladen werden konnten (z. B. HEIC
+   *   in Browsern ohne Dekoder oder beschädigte Dateien)
+   */
+  async function addImages(files: File[]): Promise<string[]> {
+    const failed: string[] = []
     const promises = files.map((file) =>
       addImage(file).catch((err) => {
         console.error(`Fehler bei Datei ${file.name}:`, err)
+        failed.push(file.name)
         return null
       })
     )
     await Promise.all(promises)
     history.commit()
+    return failed
   }
 
   function removeImage(id: string): void {
@@ -345,6 +353,11 @@ export const useImageStore = defineStore('images', () => {
     if (selected.length === 0) return
     selected.forEach((img) => {
       ImageProcessor.resetToOriginal(img)
+      // „Alle Bearbeitungen": auch Filter, Rahmen/Schatten und Wasserzeichen.
+      // Name und Kommentar bleiben erhalten.
+      img.filters = { ...defaultFilters }
+      img.transforms = { ...defaultTransforms }
+      img.watermark = { ...defaultWatermark }
     })
     // Canvas wurde destruktiv zurückgesetzt → version erhöhen, damit die
     // Historie die Pixel-Änderung erfasst und die Vorschau neu rendert.

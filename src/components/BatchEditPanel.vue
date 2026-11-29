@@ -8,6 +8,7 @@ import { useBatchResize } from '@/composables/useBatchResize'
 import { defaultFilters, defaultTransforms, defaultWatermark } from '@/lib/core/types'
 import type { ImageFilters, ImageTransforms, WatermarkSettings } from '@/lib/core/types'
 import { FILTER_PRESETS } from '@/lib/core/filter-presets'
+import { changedValues, initialPanelValues } from '@/lib/core/batch-diff'
 import BatchFiltersSection from './batch-edit/BatchFiltersSection.vue'
 import BatchResizeSubsection from './batch-edit/BatchResizeSubsection.vue'
 import BatchTransformControls from './batch-edit/BatchTransformControls.vue'
@@ -120,14 +121,30 @@ const tabs = computed<ReadonlyArray<TabConfig>>(() => [
   },
 ])
 
-// Beim Öffnen alle Werte zurücksetzen
+/**
+ * Zuletzt übertragener (bzw. beim Öffnen übernommener) Stand je Bereich.
+ * Übertragen werden nur Werte, die davon abweichen. So bleiben abweichende
+ * Einstellungen einzelner Bilder erhalten, und das Öffnen selbst ändert nichts.
+ */
+let sentFilters: ImageFilters = { ...defaultFilters }
+let sentTransforms: ImageTransforms = { ...defaultTransforms }
+let sentWatermark: WatermarkSettings = { ...defaultWatermark }
+/** Nächste Übertragung mit allen Werten (Preset, Rezept) */
+const forceFull = { filters: false, transforms: false, watermark: false }
+
+// Beim Öffnen die Werte des ersten ausgewählten Bildes anzeigen
 watch(
   () => props.isOpen,
   (open) => {
     if (open) {
-      filters.value = { ...defaultFilters }
-      transforms.value = { ...defaultTransforms }
-      watermark.value = { ...defaultWatermark }
+      const first = imageStore.selectedImages[0]
+      filters.value = initialPanelValues(first?.filters, defaultFilters)
+      transforms.value = initialPanelValues(first?.transforms, defaultTransforms)
+      watermark.value = initialPanelValues(first?.watermark, defaultWatermark)
+      sentFilters = { ...filters.value }
+      sentTransforms = { ...transforms.value }
+      sentWatermark = { ...watermark.value }
+      forceFull.filters = forceFull.transforms = forceFull.watermark = false
       activeTab.value = 'filters'
       initResizeFromSelection()
     }
@@ -148,21 +165,39 @@ watch(
 const canApply = () => props.isOpen && imageStore.hasSelection
 
 useDebouncedWatch(filters, () => {
-  if (canApply()) imageStore.applyFiltersToSelectedImages({ ...filters.value })
+  if (!canApply()) return
+  const patch = forceFull.filters ? { ...filters.value } : changedValues(filters.value, sentFilters)
+  forceFull.filters = false
+  sentFilters = { ...filters.value }
+  if (Object.keys(patch).length > 0) imageStore.applyFiltersToSelectedImages(patch)
 })
 
 useDebouncedWatch(transforms, () => {
-  if (canApply()) imageStore.applyTransformsToSelectedImages({ ...transforms.value })
+  if (!canApply()) return
+  const patch = forceFull.transforms
+    ? { ...transforms.value }
+    : changedValues(transforms.value, sentTransforms)
+  forceFull.transforms = false
+  sentTransforms = { ...transforms.value }
+  if (Object.keys(patch).length > 0) imageStore.applyTransformsToSelectedImages(patch)
 })
 
 useDebouncedWatch(watermark, () => {
-  if (canApply()) imageStore.applyWatermarkToSelectedImages({ ...watermark.value })
+  if (!canApply()) return
+  const patch = forceFull.watermark
+    ? { ...watermark.value }
+    : changedValues(watermark.value, sentWatermark)
+  forceFull.watermark = false
+  sentWatermark = { ...watermark.value }
+  if (Object.keys(patch).length > 0) imageStore.applyWatermarkToSelectedImages(patch)
 })
 
 // Preset (One-Click-Look) vollständig setzen, nicht mergen; der Watcher überträgt es
 function applyPreset(presetKey: string) {
   const preset = FILTER_PRESETS.find((p) => p.key === presetKey)
   if (!preset) return
+  // Ein Preset ist ein vollständiger Look: alle Filterwerte übertragen
+  forceFull.filters = true
   filters.value = { ...defaultFilters, ...preset.filters }
 }
 
@@ -176,6 +211,7 @@ const currentResize = computed(() => ({ ...resizeSpec.value }))
  * Umbenennen-Dialog übernehmen die Werte über den Rezept-Store.
  */
 function applyRecipe(recipe: Recipe) {
+  forceFull.filters = forceFull.transforms = forceFull.watermark = true
   filters.value = { ...recipe.filters }
   transforms.value = { ...recipe.transforms }
   watermark.value = { ...recipe.watermark }
@@ -192,6 +228,10 @@ function resetAll() {
   imageStore.resetFiltersForSelectedImages()
   imageStore.resetTransformsForSelectedImages()
   imageStore.resetWatermarkForSelectedImages()
+  // Die Watcher sollen nach dem Zurücksetzen nichts mehr übertragen
+  sentFilters = { ...filters.value }
+  sentTransforms = { ...transforms.value }
+  sentWatermark = { ...watermark.value }
   toast.success(t('batchEdit.toast.reset', { count: selectedCount.value }))
 }
 

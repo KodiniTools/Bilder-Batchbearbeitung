@@ -21,6 +21,7 @@ import { useImageStore } from '@/stores/imageStore'
 import { usePdfDocumentStore } from '@/stores/pdfDocument'
 import { useToast } from '@/composables/useToast'
 import { useConfirm } from '@/composables/useConfirm'
+import { exportFileName, summarizeFileNames } from '@/lib/core/image-types'
 import { useHandoffImport } from '@/composables/useHandoffImport'
 import type { ImageObject } from '@/lib/core/types'
 import { renderExportCanvas } from '@/lib/core/export-render'
@@ -100,7 +101,18 @@ function closeWizard() {
   wizardExportCount.value = 0
 }
 
-function handleWizardNewProject() {
+async function handleWizardNewProject() {
+  const count = imageStore.imageCount
+  if (
+    count > 0 &&
+    !(await dialog.confirm({
+      message: t('alerts.confirmNewProject', { count }),
+      confirmLabel: t('wizard.actions.newProject'),
+      danger: true,
+    }))
+  ) {
+    return
+  }
   imageStore.images.forEach((img) => (img.selected = true))
   imageStore.removeSelectedImages()
   closeWizard()
@@ -351,13 +363,30 @@ async function handleExportConfirm(settings: ExportSettings) {
           quality: settings.svgQuality || 'high',
         }
 
+        let converted = total
         if (total === 1) {
           await downloadSingleSvg(imagesToExport[0], svgSettings, saveTarget)
         } else {
-          await downloadSvgBatch(imagesToExport, svgSettings, svgZipName, onSvgProgress, saveTarget)
+          const result = await downloadSvgBatch(
+            imagesToExport,
+            svgSettings,
+            svgZipName,
+            onSvgProgress,
+            saveTarget
+          )
+          converted = result.converted
+          if (result.skipped.length > 0) {
+            toast.warning(
+              t('toast.svgSkipped', {
+                count: result.skipped.length,
+                names: summarizeFileNames(result.skipped),
+              }),
+              8000
+            )
+          }
         }
-        toast.success(t('toast.svgSuccess', { count: total }))
-        showWizard('svg', total)
+        toast.success(t('toast.svgSuccess', { count: converted }))
+        showWizard('svg', converted)
       } finally {
         loadingIndicator.value?.hide()
       }
@@ -459,9 +488,7 @@ function imageExportFormat(image: ImageObject, format?: string): string {
 
 function imageFileName(image: ImageObject, exportFormat: string): string {
   const fileName = image.outputName || `bild_${Date.now()}`
-  return fileName.includes('.')
-    ? fileName.replace(/\.[^.]+$/, `.${exportFormat}`)
-    : `${fileName}.${exportFormat}`
+  return exportFileName(fileName, exportFormat)
 }
 
 /** Zielgröße aus den Export-Einstellungen; `null`, wenn nicht aktiviert */
@@ -646,12 +673,20 @@ async function handlePaste(event: ClipboardEvent) {
   if (imageFiles.length === 0) return
   event.preventDefault()
 
-  await imageStore.addImages(imageFiles)
-  toast.success(
-    imageFiles.length === 1
-      ? t('toast.pastedFromClipboard')
-      : t('toast.pastedFromClipboardMultiple', { count: imageFiles.length })
-  )
+  const failed = await imageStore.addImages(imageFiles)
+  const added = imageFiles.length - failed.length
+  if (added > 0) {
+    toast.success(
+      added === 1
+        ? t('toast.pastedFromClipboard')
+        : t('toast.pastedFromClipboardMultiple', { count: added })
+    )
+  }
+  if (failed.length > 0) {
+    toast.warning(
+      t('toast.filesSkipped', { count: failed.length, names: summarizeFileNames(failed) })
+    )
+  }
 }
 
 watch(

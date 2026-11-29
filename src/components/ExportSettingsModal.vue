@@ -163,7 +163,7 @@
                     <input
                       ref="logoInput"
                       type="file"
-                      accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                      :accept="WATERMARK_LOGO_ACCEPT"
                       hidden
                       @change="onLogoSelected"
                     />
@@ -420,7 +420,7 @@
                 </select>
               </div>
 
-              <div class="setting-group">
+              <div v-if="settings.format !== 'png'" class="setting-group">
                 <SliderRow
                   v-model="settings.quality"
                   :label="t('exportModal.format.quality.label')"
@@ -552,7 +552,7 @@
                 </select>
               </div>
 
-              <div class="setting-group">
+              <div v-if="settings.format !== 'png'" class="setting-group">
                 <SliderRow
                   v-model="settings.quality"
                   :label="t('exportModal.format.quality.label')"
@@ -714,6 +714,7 @@ import ExportTargetSize from './export/ExportTargetSize.vue'
 import { useImageStore } from '@/stores/imageStore'
 import { useConfirm } from '@/composables/useConfirm'
 import { usePdfDocumentStore } from '@/stores/pdfDocument'
+import { WATERMARK_LOGO_ACCEPT } from '@/lib/core/watermark-logo'
 import { useRecipeStore } from '@/stores/recipes'
 import { stripRichText } from '@/lib/designer/rich-text'
 import {

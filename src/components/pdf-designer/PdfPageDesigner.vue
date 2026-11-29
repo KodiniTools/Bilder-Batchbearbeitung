@@ -240,6 +240,7 @@ import { usePdfPages, MAX_ELEMENTS_PER_PAGE } from '@/composables/usePdfPages'
 import { useCanvasInteraction } from '@/composables/useCanvasInteraction'
 import { useDesignerHistory } from '@/composables/useDesignerHistory'
 import { IMAGE_ACCEPT } from '@/lib/core/image-types'
+import { useConfirm } from '@/composables/useConfirm'
 import type { PdfElement } from '@/lib/features/export-pdf'
 import type { ImageObject } from '@/lib/core/types'
 
@@ -428,6 +429,7 @@ watch(
     if (!newVal) showImagePicker.value = false
     if (newVal) {
       initFromElements(props.initialElements)
+      savedSnapshot = JSON.stringify(exportElements())
       resetHistory()
       nextTick(() => fitToScreen())
     }
@@ -442,8 +444,23 @@ watch(
   }
 )
 
-// Close handler — v-model
-function handleClose() {
+// Stand beim Öffnen; Grundlage der Rückfrage beim Schließen ohne Speichern
+const dialog = useConfirm()
+let savedSnapshot = ''
+
+// Close handler — v-model; bei ungespeicherten Änderungen erst nachfragen
+async function handleClose() {
+  if (
+    JSON.stringify(exportElements()) !== savedSnapshot &&
+    !(await dialog.confirm({
+      message: t('dialog.confirmDiscardDesign'),
+      confirmLabel: t('dialog.discard'),
+      cancelLabel: t('dialog.keepEditing'),
+      danger: true,
+    }))
+  ) {
+    return
+  }
   emit('update:modelValue', false)
 }
 
