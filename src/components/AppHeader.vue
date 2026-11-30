@@ -3,12 +3,14 @@ import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { readStoredTheme, applyTheme } from '@/utils/theme'
+import { useFullscreen } from '@/composables/useFullscreen'
 
 const router = useRouter()
 const { locale, t } = useI18n()
 
 const isElectron = !!window.electronAPI?.isElectron
 const theme = ref<'light' | 'dark'>('light')
+const fullscreen = useFullscreen()
 
 const goHome = () => {
   router.push('/')
@@ -80,6 +82,31 @@ onMounted(() => {
             {{ theme === 'dark' ? '\u2600\uFE0F' : '\uD83C\uDF13' }}
           </button>
         </div>
+        <!-- Ausserhalb von .local-header-preferences: bleibt auch neben der SSI-Navigation sichtbar -->
+        <button
+          v-if="fullscreen.isSupported"
+          type="button"
+          class="fullscreen-btn"
+          :title="
+            fullscreen.isFullscreen.value ? t('header.fullscreenExit') : t('header.fullscreenEnter')
+          "
+          :aria-label="
+            fullscreen.isFullscreen.value ? t('header.fullscreenExit') : t('header.fullscreenEnter')
+          "
+          :aria-pressed="fullscreen.isFullscreen.value"
+          @click="fullscreen.toggle()"
+        >
+          <i
+            class="fa-solid"
+            :class="fullscreen.isFullscreen.value ? 'fa-compress' : 'fa-expand'"
+            aria-hidden="true"
+          ></i>
+          <span class="fullscreen-btn__label">
+            {{
+              fullscreen.isFullscreen.value ? t('header.fullscreenExit') : t('header.fullscreen')
+            }}
+          </span>
+        </button>
       </div>
     </div>
   </header>
@@ -149,7 +176,9 @@ onMounted(() => {
 .app-header__trailing {
   flex: 1 1 0%;
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  gap: var(--space-2);
 }
 
 .header-actions {
@@ -180,6 +209,39 @@ onMounted(() => {
   background: var(--header-btn-hover-bg);
 }
 
+/* Vollbild: dunkelgold mit weisser Schrift (Vorgabe für alle beschrifteten Buttons) */
+.fullscreen-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--batch-touch-target);
+  min-height: var(--batch-touch-target);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--batch-action-fill);
+  border-radius: var(--ds-radius-md);
+  background: var(--batch-action-fill) var(--batch-action-grad);
+  color: var(--batch-on-action);
+  font: inherit;
+  font-weight: var(--ds-weight-regular);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease-smooth),
+    border-color 0.2s var(--ease-smooth);
+}
+
+.fullscreen-btn:hover {
+  background: var(--batch-action-hover) var(--batch-action-grad-hover);
+  border-color: var(--batch-action-hover);
+  color: var(--batch-on-action);
+}
+
+.fullscreen-btn:focus-visible {
+  outline: var(--batch-focus-outline);
+  outline-offset: var(--batch-focus-offset);
+}
+
 .lang-toggle.active {
   background: var(--batch-action-fill) var(--batch-action-grad);
   color: var(--batch-on-action);
@@ -207,6 +269,15 @@ onMounted(() => {
   }
 
   .app-header__trailing:empty {
+    display: none;
+  }
+
+  /* Schmal: nur Icon, Beschriftung bleibt über aria-label/title erhalten */
+  .fullscreen-btn {
+    padding-inline: 0;
+  }
+
+  .fullscreen-btn__label {
     display: none;
   }
 }

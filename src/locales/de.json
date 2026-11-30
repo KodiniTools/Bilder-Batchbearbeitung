@@ -314,7 +314,10 @@
   },
   "header": {
     "title": "Moderne Bild-Bearbeitung",
-    "themeToggle": "Design umschalten"
+    "themeToggle": "Design umschalten",
+    "fullscreen": "Vollbild",
+    "fullscreenEnter": "Vollbild aktivieren",
+    "fullscreenExit": "Vollbild beenden"
   },
   "statusBar": {
     "ariaLabel": "Werkzeugleiste",

@@ -138,7 +138,10 @@
   },
   "header": {
     "title": "Modern Image Editor",
-    "themeToggle": "Toggle theme"
+    "themeToggle": "Toggle theme",
+    "fullscreen": "Full screen",
+    "fullscreenEnter": "Enter full screen",
+    "fullscreenExit": "Exit full screen"
   },
   "statusBar": {
     "ariaLabel": "Toolbar",
