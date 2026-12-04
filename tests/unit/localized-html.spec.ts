@@ -77,7 +77,10 @@ describe('localized-html', () => {
 
   it('lässt Body, SSI-Includes und Skripte unverändert', () => {
     const html = render('seo/app.en.html')
-    const body = (s: string) => s.slice(s.indexOf('<body>'))
+    const body = (s: string) =>
+      s
+        .slice(s.indexOf('<body>'))
+        .replace(/<div id="app"><h1>[^<]*<\/h1><\/div>/, '<div id="app"></div>')
     expect(body(html)).toBe(body(indexHtml))
     expect(html).toContain('<!--#include virtual="/partials/nav.html" -->')
   })
@@ -161,5 +164,37 @@ describe('localized-html', () => {
     const html = setStructuredData(indexHtml, [{ name: '</script><b>' }])
     expect(html).toContain('\\u003c/script>\\u003cb>')
     expect(jsonLd(html)[0]).toEqual({ name: '</script><b>' })
+  })
+
+  it('jede Seite hat genau eine H1 im Rohtext, passend zur Sprache', () => {
+    for (const p of pages) {
+      const html = p.meta ? localizeHtml(indexHtml, p.meta) : indexHtml
+      const h1s = [...html.matchAll(/<h1>([^<]*)<\/h1>/g)]
+      expect(h1s, p.fileName).toHaveLength(1)
+      expect(h1s[0]?.[1]?.trim().length, p.fileName).toBeGreaterThan(0)
+      if (p.meta)
+        expect(html, p.fileName).toContain(
+          `<div id="app"><h1>${p.meta.h1.replace(/&/g, '&amp;')}</h1></div>`
+        )
+    }
+  })
+
+  it('Titel halten höchstens 65 Zeichen (escaped)', () => {
+    for (const p of pages) {
+      const html = p.meta ? localizeHtml(indexHtml, p.meta) : indexHtml
+      const title = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? ''
+      expect(title.length, `${p.fileName}: ${title}`).toBeLessThanOrEqual(65)
+    }
+  })
+
+  it('Container mit fremdem Inhalt bricht ab', () => {
+    const base = page('seo/home.en.html').meta
+    if (!base) throw new Error('meta fehlt')
+    expect(() =>
+      localizeHtml(
+        indexHtml.replace(/<div id="app">[\s\S]*?<\/div>/, '<div id="app"><p>x</p></div>'),
+        base
+      )
+    ).toThrow(/app container/)
   })
 })

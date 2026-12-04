@@ -34,6 +34,8 @@ export interface PageMeta {
   lang: SeoLocale
   title: string
   description: string
+  /** H1 der Seite; steht dann schon im HTML (in `<div id="app">`), Vue ersetzt sie beim Start. */
+  h1: string
   /** Canonical und og:url */
   url: string
   deUrl: string
@@ -85,6 +87,19 @@ function setLinkHref(html: string, selector: string, href: string, label: string
   return replaceOnce(html, pattern, `${match?.[1] ?? ''}${escapeAttr(href)}"`, label)
 }
 
+/** App-Container, leer oder mit der statischen H1 (so liefert index.html ihn aus). */
+const APP_CONTAINER = /<div id="app">(?:<h1>[^<]*<\/h1>)?<\/div>/
+
+/** Setzt die statische H1 in `<div id="app">`; bricht ab, wenn der Container fehlt oder fremden Inhalt hat. */
+export function setAppH1(html: string, h1: string): string {
+  return replaceOnce(
+    html,
+    APP_CONTAINER,
+    `<div id="app"><h1>${escapeAttr(h1)}</h1></div>`,
+    'app container'
+  )
+}
+
 const STRUCTURED_DATA_START = '<!-- seo:structured-data:start -->'
 const STRUCTURED_DATA_END = '<!-- seo:structured-data:end -->'
 
@@ -120,6 +135,7 @@ export function localizeHtml(html: string, meta: PageMeta): string {
     `<title>${escapeAttr(meta.title)}</title>`,
     'title'
   )
+  out = setAppH1(out, meta.h1)
   out = setMeta(out, 'name', 'description', meta.description)
   out = setMeta(out, 'name', 'keywords', meta.keywords)
   out = setMeta(out, 'property', 'og:title', meta.title)
@@ -162,6 +178,7 @@ export function pageMeta(
     lang,
     title: seoText(messages[lang], config.titleKey),
     description: seoText(messages[lang], config.descriptionKey),
+    h1: config.h1Keys.map((key) => seoText(messages[lang], key)).join(' '),
     url: lang === 'en' ? enUrl : deUrl,
     deUrl,
     enUrl,
