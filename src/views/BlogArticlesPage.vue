@@ -66,7 +66,13 @@ onMounted(() => {
               rel="noopener"
             >
               <div class="article-media">
-                <img :src="article.image" alt="" width="640" height="360" loading="lazy" />
+                <img
+                  :src="article.image"
+                  :alt="article.title"
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                />
               </div>
               <div class="article-body">
                 <div class="article-meta">
