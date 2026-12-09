@@ -44,6 +44,22 @@ const isModified = computed(() => hasDefault.value && props.modelValue !== props
 // Bereiche um null (z. B. −100…100) zeigen den Nullpunkt mittig.
 const centered = computed(() => props.min < 0 && props.max > 0)
 
+/**
+ * Gefüllter Abschnitt der Spur in Prozent, vom Neutralwert bis zum aktuellen Wert
+ * (Konsolen-Look, kodini-console-stage5.css). Neutral ist der Standardwert, sonst
+ * null bei Bereichen um null, sonst das Minimum.
+ */
+const fillStyle = computed(() => {
+  const span = props.max - props.min
+  if (span <= 0) return {}
+  const neutral = typeof props.default === 'number' ? props.default : centered.value ? 0 : props.min
+  const pct = (v: number) => `${((clamp(v) - props.min) / span) * 100}%`
+  return {
+    '--slider-fill-start': pct(Math.min(neutral, props.modelValue)),
+    '--slider-fill-end': pct(Math.max(neutral, props.modelValue)),
+  }
+})
+
 const resetLabel = computed(() => {
   const value = `${props.default}${props.unit}`
   return props.resetTitle ? `${props.resetTitle} (${value})` : value
@@ -87,6 +103,7 @@ function resetValue() {
         :value="modelValue"
         :disabled="disabled"
         :aria-label="label"
+        :style="fillStyle"
         @input="onRangeInput"
       />
 
