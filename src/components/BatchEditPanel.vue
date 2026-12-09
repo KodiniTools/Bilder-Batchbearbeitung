@@ -122,6 +122,30 @@ const tabs = computed<ReadonlyArray<TabConfig>>(() => [
 ])
 
 /**
+ * Tastatur der Reiter nach WAI-ARIA (Tabs mit automatischer Aktivierung):
+ * Pfeil links/rechts wechselt zyklisch, Pos1/Ende springt an den Rand. Nur der
+ * aktive Reiter liegt in der Tab-Reihenfolge (roving tabindex).
+ */
+function onTabKeydown(event: KeyboardEvent) {
+  const keys = tabs.value.map((tab) => tab.key)
+  const current = keys.indexOf(activeTab.value)
+  const target: Record<string, number> = {
+    ArrowRight: current + 1,
+    ArrowLeft: current - 1,
+    Home: 0,
+    End: keys.length - 1,
+  }
+  const next = target[event.key]
+  if (next === undefined) return
+  event.preventDefault()
+  const key = keys[(next + keys.length) % keys.length]
+  if (!key) return
+  activeTab.value = key
+  const tablist = (event.currentTarget as HTMLElement).parentElement
+  tablist?.querySelector<HTMLElement>(`#batch-tab-${key}`)?.focus()
+}
+
+/**
  * Zuletzt übertragener (bzw. beim Öffnen übernommener) Stand je Bereich.
  * Übertragen werden nur Werte, die davon abweichen. So bleiben abweichende
  * Einstellungen einzelner Bilder erhalten, und das Öffnen selbst ändert nichts.
@@ -261,7 +285,7 @@ function close() {
         </button>
       </header>
 
-      <nav class="panel-tabs" role="tablist">
+      <div class="panel-tabs" role="tablist" :aria-label="t('batchEdit.title')">
         <button
           v-for="tab in tabs"
           :id="`batch-tab-${tab.key}`"
@@ -272,16 +296,18 @@ function close() {
           :class="{ active: activeTab === tab.key }"
           :aria-selected="activeTab === tab.key"
           :aria-controls="`batch-panel-${tab.key}`"
+          :tabindex="activeTab === tab.key ? 0 : -1"
           @click="activeTab = tab.key"
+          @keydown="onTabKeydown"
         >
-          <i :class="['fa-solid', tab.icon]"></i>
+          <i :class="['fa-solid', tab.icon]" aria-hidden="true"></i>
           <span class="panel-tab__label">{{ tab.label }}</span>
           <span v-if="typeof tab.badge === 'number' && tab.badge > 0" class="panel-tab__badge">
             {{ tab.badge }}
           </span>
           <span v-else-if="tab.badge === true" class="panel-tab__dot"></span>
         </button>
-      </nav>
+      </div>
 
       <div class="panel-content">
         <section

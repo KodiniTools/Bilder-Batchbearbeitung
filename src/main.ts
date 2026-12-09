@@ -26,6 +26,8 @@ import './assets/styles/kodini-controls-stage3.css'
 import './assets/styles/kodini-workspace-stage4.css'
 // Alle Text-Buttons dunkelgold mit weisser Schrift
 import './assets/styles/kodini-buttons.css'
+// Arbeitsfläche im Konsolen-Look Design-Umbau Etappe 5 (nach kodini-buttons.css)
+import './assets/styles/kodini-console-stage5.css'
 
 // Create i18n instance
 const i18n = createI18n({

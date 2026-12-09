@@ -1,0 +1,868 @@
+/* ==========================================================================
+   Arbeitsfläche im Konsolen-Look · Design-Umbau Etappe 5
+   --------------------------------------------------------------------------
+   Vorbild: KodiniTools/Bildkonverter, src/styles/kodini-console-stage5.css
+   (dort aus dem MP3 Konverter übernommen). Variablen und Werte der Konsole
+   (--eq-*) stammen von dort.
+
+   Zuordnung:
+     Inhalt der Arbeitsfläche (.workspace > .container) = Konsole (Gerät)
+     Werkzeugleiste, Bild-Aktionen, Reiter, Presets     = Konsolen-Buttons
+     Exportleiste, Kopf der Stapelbearbeitung           = gebürstete Metallplatte
+     Dropzone, Bildraster, Abschnitte der Seitenleiste  = Display mit Raster
+     Bildkarten, Hinweis-Banner                         = „Bildschirm“-Module
+     Alle beschrifteten Buttons                         = heller Goldknopf
+     Regler                                             = blaue Schiene, Goldschieber
+
+   Bewusste Ausnahme von den flachen Regeln (keine Verläufe ausser Blau-Cyan,
+   Schatten nur für Overlays, Hover nur Farbe): Konsole, Metallplatte und
+   Goldknöpfe brauchen Verläufe und eigene Schatten. Jede Regel ist deshalb auf
+   #app .app-page .workspace begrenzt (geprüft in tests/unit/console-stage.spec.ts).
+   Dialoge (#modal-portal), Startseite und Kopfzeile bleiben unverändert.
+
+   Goldknöpfe (Entscheidung Kodini 2026-12-09: „Heller Goldknopf wie
+   Bildkonverter“): im dunklen Theme mit dunkler Schrift (>= 4,5:1 in jedem
+   Stopp), im hellen Theme mit weisser Schrift und dunkler Kontur (wie im
+   Bildkonverter, Variante B). Weiss auf Hellgold erreicht als Farbpaar 4,5:1
+   nicht; die Kontur (#4a2f0a) hält die Schrift lesbar.
+
+   Barrierefreiheit: übrige Textpaare >= 4,5:1, Bedienelemente und Fokus >= 3:1,
+   dazu prefers-contrast, forced-colors und grössere Schieber auf Touch.
+   ========================================================================== */
+
+/* ---------- Konsolen-Variablen ---------- */
+#app .app-page .workspace {
+  --eq-console-bg: linear-gradient(180deg, #23262d, #16181d);
+  --eq-console-border: #3b4658;
+  --eq-console-text: #eef1f5;
+  --eq-console-muted: #a3acb9;
+  --eq-console-gold: #e9c27c;
+  --eq-console-btn: linear-gradient(180deg, #3c3f46, #2a2c31);
+  --eq-console-btn-hover: linear-gradient(180deg, #474b53, #33363c);
+  --eq-console-btn-border: #727884;
+  --eq-console-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  --eq-screen-bg: linear-gradient(180deg, #3a3c42, #26282d);
+  --eq-screen-border: #4a4d55;
+  --eq-lcd-bg: #151a22;
+  --eq-lcd-border: #0c0f14;
+  --eq-lcd-grid:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 11.11%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 25%);
+  --eq-knob-face: linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%);
+  --eq-knob-face-hover: linear-gradient(180deg, #fbe6b8 0%, #e2b56a 38%, #bd8838 62%, #ebc17c 100%);
+  --eq-knob-gold-side: linear-gradient(90deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%);
+  --eq-knob-border: #7a5218;
+  --eq-on-knob: #2a1a04;
+  --eq-knob-contour: none;
+  --eq-knob-icon-contour: none;
+  --eq-rail-dark: #6b717c;
+  --eq-rail-blue: #2f8ae8;
+  --eq-plate-text: #1b2230;
+  --eq-plate-border: #5d6168;
+  --eq-plate-field: rgba(255, 255, 255, 0.6);
+  --eq-plate-field-border: rgba(0, 0, 0, 0.28);
+  --eq-metal-plate:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0 1px,
+      rgba(0, 0, 0, 0.035) 1px 2px,
+      transparent 2px 4px
+    ),
+    linear-gradient(
+      90deg,
+      #8a8f97 0%,
+      #c9ccd1 18%,
+      #e9eaec 32%,
+      #b9bcc2 50%,
+      #dcdde0 66%,
+      #a6aab1 84%,
+      #8d9198 100%
+    );
+  --eq-focus: #69dce8;
+  --eq-plate-focus: #14213a;
+  --eq-active-bg: transparent;
+  --eq-active-text: #e9c27c;
+  --eq-danger: #fca5a5;
+  /* Fokus der Etappen 3/4 (#modal-portal-Spezifität) über die Variable umlenken */
+  --batch-focus-outline: 2px solid var(--eq-focus);
+}
+
+:root[data-theme='light'] #app .app-page .workspace {
+  --eq-console-bg: linear-gradient(180deg, #ffffff, #f1efe9);
+  --eq-console-border: #b5ae9f;
+  --eq-console-text: #14213a;
+  --eq-console-muted: #3f4a60;
+  --eq-console-gold: #734d10;
+  --eq-console-btn: linear-gradient(180deg, #ffffff, #ece9e1);
+  --eq-console-btn-hover: linear-gradient(180deg, #ffffff, #e2ded3);
+  --eq-console-btn-border: #7d7767;
+  --eq-console-shadow: 0 24px 48px -28px rgba(40, 30, 10, 0.35);
+  --eq-screen-bg: linear-gradient(180deg, #f5f3ee, #e9e6de);
+  --eq-screen-border: #b5ae9f;
+  --eq-lcd-bg: #fdfcfa;
+  --eq-lcd-border: #b5ae9f;
+  --eq-lcd-grid:
+    repeating-linear-gradient(90deg, rgba(20, 33, 58, 0.05) 0 1px, transparent 1px 11.11%),
+    repeating-linear-gradient(0deg, rgba(20, 33, 58, 0.05) 0 1px, transparent 1px 25%);
+  --eq-on-knob: #ffffff;
+  --eq-knob-contour: 0 0 2px #4a2f0a, 0 1px 2px #4a2f0a, 0 0 1px #4a2f0a;
+  --eq-knob-icon-contour: drop-shadow(0 0 1px #4a2f0a) drop-shadow(0 1px 1px #4a2f0a);
+  --eq-rail-dark: #5a6373;
+  --eq-rail-blue: #0f5aa8;
+  --eq-plate-text: #14213a;
+  --eq-plate-border: #8f96a1;
+  --eq-plate-field: #ffffff;
+  --eq-plate-field-border: #7d7767;
+  --eq-metal-plate:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.35) 0 1px,
+      rgba(0, 0, 0, 0.02) 1px 2px,
+      transparent 2px 4px
+    ),
+    linear-gradient(
+      90deg,
+      #dcdee2 0%,
+      #eeeff1 18%,
+      #f8f8f9 32%,
+      #e4e6e9 50%,
+      #f1f2f3 66%,
+      #e0e2e6 84%,
+      #dcdee2 100%
+    );
+  --eq-focus: #0058a0;
+  --eq-plate-focus: #0058a0;
+  --eq-active-bg: #f8ecd4;
+  --eq-active-text: #5c3d0b;
+  --eq-danger: #a3221b;
+}
+
+/* Dunkles Theme: Tokens und App-Variablen auf Konsolen-Grau statt Marineblau.
+   Die App-Variablen (--panel, --text …) werden auf :root aufgelöst und müssen
+   deshalb hier neu gesetzt werden, damit die scoped Styles mitziehen. */
+:root:not([data-theme='light']) #app .app-page .workspace {
+  --ds-surface-0: #16181d;
+  --ds-surface-1: #151a22;
+  --ds-surface-2: #2a2c31;
+  --ds-surface-3: #33363c;
+  --ds-border: #3d4149;
+  --ds-border-strong: #727884;
+  --ds-text: #eef1f5;
+  --ds-text-2: #a3acb9;
+  --ds-text-3: #98a1ae;
+  --ds-accent: #e9c27c;
+  --ds-accent-hover: #f1d096;
+  --ds-accent-soft: rgba(233, 194, 124, 0.14);
+  --ds-on-accent: #2a1a04;
+  --ds-danger: #fca5a5;
+  --bg: var(--ds-surface-0);
+  --panel: var(--ds-surface-1);
+  --text: var(--ds-text);
+  --muted: var(--ds-text-2);
+  --accent: var(--ds-accent);
+  --accent-hover: var(--ds-accent-hover);
+  --btn: var(--ds-surface-2);
+  --btn-hover: var(--ds-surface-3);
+  --border-color: var(--ds-border);
+  --glass-bg: var(--ds-surface-1);
+  --glass-border: var(--ds-border);
+  --color-gold: var(--ds-accent);
+  --red: var(--ds-danger);
+  --control-bg: var(--ds-surface-2);
+  --control-border: var(--ds-border-strong);
+  --control-muted: var(--ds-text-3);
+  --slider-thumb: var(--ds-accent);
+}
+
+/* Fokus in der ganzen Arbeitsfläche: Cyan (dunkel) bzw. Blau (hell), >= 3:1 */
+#app .app-page .workspace :focus-visible {
+  outline: 2px solid var(--eq-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ---------- Konsole: der Inhalt der Arbeitsfläche ist ein Gerät ---------- */
+#app .app-page .workspace > .container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 14px;
+  margin-bottom: var(--batch-workspace-space-bottom, 48px);
+  padding: 14px;
+  border: 1px solid var(--eq-console-border);
+  border-radius: 26px;
+  background: var(--eq-console-bg);
+  box-shadow:
+    var(--eq-console-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--eq-console-text);
+}
+
+:root[data-theme='light'] #app .app-page .workspace > .container {
+  box-shadow:
+    var(--eq-console-shadow),
+    inset 0 1px 0 #ffffff;
+}
+
+/* Mit geöffneter Stapelbearbeitung füllt die Konsole den Rest der Breite;
+   ein seitlicher Abstand hält Rahmen und Schatten frei. */
+#app .app-page .workspace.panel-open > .container {
+  margin-inline: clamp(8px, 1.5vw, 24px);
+}
+
+/* Abstände regelt die Konsole (gap); eigene Aussenabstände der Bausteine entfallen */
+#app .app-page .workspace > .container > * {
+  margin-block: 0;
+}
+
+/* ---------- Werkzeugleiste ---------- */
+#app .app-page .workspace .status-bar {
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+#app .app-page .workspace :is(.tool-group__buttons, .history-actions) {
+  border: 0;
+  background: none;
+  gap: 6px;
+}
+
+#app .app-page .workspace :is(.tool-group__label, .tool-group__label *) {
+  color: var(--eq-console-muted);
+}
+
+/* Status wie der Ausgabe-Chip */
+#app .app-page .workspace .status-pill {
+  border: 1px solid var(--eq-console-btn-border);
+  background: var(--eq-console-btn);
+  color: var(--eq-console-text);
+  font-variant-numeric: tabular-nums;
+}
+
+#app .app-page .workspace .status-pill :is(i, .status-pill__text) {
+  color: var(--eq-console-gold);
+}
+
+#app .app-page .workspace .status-pill .status-pill__text {
+  color: var(--eq-console-text);
+}
+
+#app .app-page .workspace .status-pill__sep {
+  background: var(--eq-console-btn-border);
+}
+
+/* ---------- Konsolen-Buttons: Werkzeuge, Bild-Aktionen, Reiter, Presets ---------- */
+#app
+  .app-page
+  .workspace
+  :is(
+    .tool-btn,
+    .image-action-btn,
+    .btn-close,
+    .panel-tab,
+    .preset-chip,
+    .btn-reset-slider,
+    .style-toggle-btn,
+    .resize-mode,
+    .recipe__btn--icon,
+    .search-clear,
+    kbd
+  ) {
+  border: 1px solid var(--eq-console-btn-border);
+  background: var(--eq-console-btn);
+  color: var(--eq-console-text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  font-weight: 400;
+}
+
+#app
+  .app-page
+  .workspace
+  :is(
+    .tool-btn,
+    .image-action-btn,
+    .btn-close,
+    .panel-tab,
+    .preset-chip,
+    .btn-reset-slider,
+    .style-toggle-btn,
+    .resize-mode,
+    .recipe__btn--icon
+  ) {
+  border-radius: 10px;
+}
+
+:root[data-theme='light']
+  #app
+  .app-page
+  .workspace
+  :is(
+    .tool-btn,
+    .image-action-btn,
+    .btn-close,
+    .panel-tab,
+    .preset-chip,
+    .btn-reset-slider,
+    .style-toggle-btn,
+    .resize-mode,
+    .recipe__btn--icon,
+    .search-clear,
+    kbd
+  ) {
+  box-shadow: 0 1px 2px rgba(20, 33, 58, 0.12);
+}
+
+#app
+  .app-page
+  .workspace
+  :is(
+    .tool-btn,
+    .image-action-btn,
+    .btn-close,
+    .panel-tab,
+    .preset-chip,
+    .btn-reset-slider,
+    .style-toggle-btn,
+    .resize-mode,
+    .recipe__btn--icon,
+    .search-clear
+  ):hover:not(:disabled) {
+  border-color: #8c6a33;
+  background: var(--eq-console-btn-hover);
+  color: var(--eq-console-text);
+}
+
+#app .app-page .workspace :is(.tool-btn, .image-action-btn) i {
+  color: inherit;
+}
+
+#app .app-page .workspace :is(.tool-btn--danger, .remove-btn),
+#app .app-page .workspace :is(.tool-btn--danger, .remove-btn):hover:not(:disabled) {
+  color: var(--eq-danger);
+}
+
+/* Gewählter Zustand: Goldrahmen und Goldschrift (Reiter, Rastergrösse, Preset, Modus) */
+#app
+  .app-page
+  .workspace
+  :is(
+    .panel-tab.active,
+    .tool-btn.active,
+    .preset-chip.active,
+    .style-toggle-btn.active,
+    .resize-mode--active
+  ),
+#app
+  .app-page
+  .workspace
+  :is(
+    .panel-tab.active,
+    .tool-btn.active,
+    .preset-chip.active,
+    .style-toggle-btn.active,
+    .resize-mode--active
+  ):hover:not(:disabled) {
+  border-color: var(--eq-console-gold);
+  background: var(--eq-console-btn);
+  background-color: var(--eq-active-bg);
+  color: var(--eq-active-text);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 1px rgba(233, 194, 124, 0.25);
+}
+
+:root[data-theme='light']
+  #app
+  .app-page
+  .workspace
+  :is(
+    .panel-tab.active,
+    .tool-btn.active,
+    .preset-chip.active,
+    .style-toggle-btn.active,
+    .resize-mode--active
+  ),
+:root[data-theme='light']
+  #app
+  .app-page
+  .workspace
+  :is(
+    .panel-tab.active,
+    .tool-btn.active,
+    .preset-chip.active,
+    .style-toggle-btn.active,
+    .resize-mode--active
+  ):hover:not(:disabled) {
+  background: var(--eq-active-bg);
+  box-shadow: inset 0 0 0 1px #734d10;
+}
+
+/* ---------- Goldknöpfe: alle beschrifteten Buttons und Hauptaktionen ---------- */
+#app
+  .app-page
+  .workspace
+  :is(
+    .btn-history,
+    .upload-btn.pill-btn,
+    .export-btn,
+    .search-select,
+    .btn-accept,
+    .btn-dismiss,
+    .btn-apply-resize,
+    .wm-logo__btn:not(.wm-logo__btn--icon),
+    .recipe__btn--primary,
+    .tool-btn--accent.is-ready,
+    .panel-title__icon
+  ) {
+  border: 1px solid var(--eq-knob-border);
+  background: var(--eq-knob-face);
+  color: var(--eq-on-knob);
+  text-shadow: var(--eq-knob-contour);
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+#app
+  .app-page
+  .workspace
+  :is(
+    .btn-history,
+    .upload-btn.pill-btn,
+    .export-btn,
+    .search-select,
+    .btn-accept,
+    .btn-dismiss,
+    .btn-apply-resize,
+    .wm-logo__btn:not(.wm-logo__btn--icon),
+    .recipe__btn--primary,
+    .tool-btn--accent.is-ready,
+    .panel-title__icon
+  )
+  :is(i, svg, span) {
+  color: inherit;
+}
+
+#app
+  .app-page
+  .workspace
+  :is(
+    .btn-history,
+    .upload-btn.pill-btn,
+    .export-btn,
+    .search-select,
+    .btn-accept,
+    .btn-dismiss,
+    .btn-apply-resize,
+    .wm-logo__btn:not(.wm-logo__btn--icon),
+    .recipe__btn--primary,
+    .tool-btn--accent.is-ready
+  ):hover:not(:disabled) {
+  border-color: var(--eq-knob-border);
+  background: var(--eq-knob-face-hover);
+  color: var(--eq-on-knob);
+}
+
+:root[data-theme='light']
+  #app
+  .app-page
+  .workspace
+  :is(
+    .btn-history,
+    .upload-btn.pill-btn,
+    .export-btn,
+    .search-select,
+    .btn-accept,
+    .btn-dismiss,
+    .btn-apply-resize,
+    .wm-logo__btn:not(.wm-logo__btn--icon),
+    .recipe__btn--primary,
+    .tool-btn--accent.is-ready,
+    .panel-title__icon
+  ) {
+  box-shadow:
+    0 2px 4px rgba(20, 33, 58, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+:root[data-theme='light']
+  #app
+  .app-page
+  .workspace
+  :is(
+    .btn-history,
+    .upload-btn.pill-btn,
+    .export-btn,
+    .search-select,
+    .btn-accept,
+    .btn-dismiss,
+    .btn-apply-resize,
+    .wm-logo__btn:not(.wm-logo__btn--icon),
+    .recipe__btn--primary,
+    .tool-btn--accent.is-ready,
+    .panel-title__icon
+  )
+  svg {
+  filter: var(--eq-knob-icon-contour);
+}
+
+/* Gesperrte Goldknöpfe (z. B. Wiederholen ohne Verlauf): Fläche bleibt erkennbar */
+#app .app-page .workspace :is(.btn-history, .btn-apply-resize, .search-select):disabled {
+  opacity: 0.5;
+}
+
+/* ---------- Exportleiste: gebürstete Metallplatte ---------- */
+#app .app-page .workspace .export-bar {
+  border: 1px solid var(--eq-plate-border);
+  border-radius: 12px;
+  background: var(--eq-metal-plate);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 4px 14px rgba(0, 0, 0, 0.45);
+  color: var(--eq-plate-text);
+}
+
+:root[data-theme='light'] #app .app-page .workspace .export-bar {
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 6px rgba(20, 33, 58, 0.12);
+}
+
+#app
+  .app-page
+  .workspace
+  .export-bar
+  :is(.export-bar__title, .export-bar__count, .export-bar__count i) {
+  color: var(--eq-plate-text);
+}
+
+#app .app-page .workspace .export-bar {
+  --batch-focus-outline: 2px solid var(--eq-plate-focus);
+}
+
+#app .app-page .workspace .export-bar :focus-visible {
+  outline-color: var(--eq-plate-focus);
+}
+
+/* ---------- Dropzone: Display mit Raster ---------- */
+#app .app-page .workspace .drop-area {
+  border: 1px dashed var(--eq-console-btn-border);
+  border-radius: 14px;
+  background: var(--eq-lcd-grid), var(--eq-lcd-bg);
+  color: var(--eq-console-text);
+}
+
+#app .app-page .workspace .drop-area :is(.upload-text, .paste-hint, .paste-hint-label, .kbd-plus) {
+  color: var(--eq-console-muted);
+}
+
+#app .app-page .workspace .drop-area .upload-text {
+  color: var(--eq-console-text);
+}
+
+#app .app-page .workspace .drop-area.highlight {
+  border-style: solid;
+  border-color: var(--eq-rail-blue);
+  box-shadow: inset 0 0 0 2px var(--eq-rail-blue);
+}
+
+/* ---------- Hinweis-Banner (Bilder aus anderen KodiniTools) ---------- */
+#app .app-page .workspace .handoff-banner {
+  border: 1px solid var(--eq-screen-border);
+  border-radius: 14px;
+  background: var(--eq-screen-bg);
+  color: var(--eq-console-text);
+}
+
+/* ---------- Suche: Feld wie die Wertanzeige ---------- */
+#app .app-page .workspace .search-input {
+  border: 1px solid var(--eq-console-btn-border);
+  background: var(--eq-lcd-bg);
+  color: var(--eq-console-text);
+}
+
+#app .app-page .workspace :is(.search-icon, .search-count) {
+  color: var(--eq-console-muted);
+}
+
+/* ---------- Bildraster: Display, Karten als „Bildschirm“-Module ---------- */
+#app .app-page .workspace .images-scroll-container {
+  padding: 14px;
+  border: 1px solid var(--eq-lcd-border);
+  border-radius: 14px;
+  background: var(--eq-lcd-grid), var(--eq-lcd-bg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+:root[data-theme='light'] #app .app-page .workspace .images-scroll-container {
+  border: 1px dashed #7d7767;
+  box-shadow: none;
+}
+
+#app .app-page .workspace .image-card {
+  border: 1px solid var(--eq-screen-border);
+  border-radius: 14px;
+  background: var(--eq-screen-bg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.4);
+  color: var(--eq-console-text);
+}
+
+:root[data-theme='light'] #app .app-page .workspace .image-card {
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+#app .app-page .workspace .image-card:hover {
+  border-color: #8c6a33;
+}
+
+#app .app-page .workspace .image-card.selected {
+  border-color: var(--eq-console-gold);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 0 1px var(--eq-console-gold);
+}
+
+#app .app-page .workspace .image-card .image-preview {
+  border-color: var(--eq-lcd-border);
+  background: var(--eq-lcd-bg);
+}
+
+#app .app-page .workspace .image-card :is(.image-info, .image-dimensions, .file-ext) {
+  color: var(--eq-console-muted);
+}
+
+#app .app-page .workspace .image-card .file-name {
+  color: var(--eq-console-text);
+}
+
+#app .app-page .workspace .image-card .image-dimensions {
+  font-variant-numeric: tabular-nums;
+}
+
+#app .app-page .workspace .search-empty {
+  border: 1px solid var(--eq-lcd-border);
+  border-radius: 14px;
+  background: var(--eq-lcd-grid), var(--eq-lcd-bg);
+  color: var(--eq-console-muted);
+}
+
+/* ---------- Stapelbearbeitung: Seitenleiste als Konsolen-Modul ---------- */
+#app .app-page .workspace .batch-edit-panel {
+  border-right: 1px solid var(--eq-console-border);
+  background: var(--eq-console-bg);
+  color: var(--eq-console-text);
+}
+
+/* Kopf der Leiste: Metallplatte */
+#app .app-page .workspace .batch-edit-panel .panel-header {
+  border-bottom: 1px solid var(--eq-plate-border);
+  background: var(--eq-metal-plate);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  color: var(--eq-plate-text);
+}
+
+#app
+  .app-page
+  .workspace
+  .batch-edit-panel
+  .panel-header
+  :is(h3, .panel-title__meta, .panel-title__meta i) {
+  color: var(--eq-plate-text);
+}
+
+#app .app-page .workspace .batch-edit-panel .panel-header {
+  --batch-focus-outline: 2px solid var(--eq-plate-focus);
+}
+
+#app .app-page .workspace .batch-edit-panel .panel-header :focus-visible {
+  outline-color: var(--eq-plate-focus);
+}
+
+#app .app-page .workspace .batch-edit-panel .panel-tabs {
+  border: 0;
+  background: none;
+  gap: 6px;
+}
+
+#app .app-page .workspace .batch-edit-panel :is(.panel-tab__label, .panel-tab i) {
+  color: inherit;
+}
+
+/* Abschnitte der Leiste: Display-Flächen */
+#app
+  .app-page
+  .workspace
+  .batch-edit-panel
+  :is(.filter-group, .transform-subsection, .preset-block, .recipes__save, .recipe) {
+  border: 1px solid var(--eq-lcd-border);
+  border-radius: 10px;
+  background: var(--eq-lcd-bg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+#app .app-page .workspace .batch-edit-panel .preset-block {
+  padding: 10px;
+}
+
+#app
+  .app-page
+  .workspace
+  .batch-edit-panel
+  :is(.filter-group__head, .block-label, .transform-subsection h4) {
+  color: var(--eq-console-text);
+  letter-spacing: 0.01em;
+}
+
+#app .app-page .workspace .batch-edit-panel :is(.filter-group__head i, .transform-subsection h4 i) {
+  color: var(--eq-console-gold);
+}
+
+#app .app-page .workspace .batch-edit-panel .panel-footer {
+  border-top: 1px solid var(--eq-screen-border);
+  background: var(--eq-screen-bg);
+}
+
+#app .app-page .workspace .batch-edit-panel :is(.panel-footer__hint, .panel-footer__hint i) {
+  color: var(--eq-console-muted);
+}
+
+/* ---------- Regler: blaue Schiene, goldener Schieberknopf ---------- */
+#app .app-page .workspace .slider {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(
+    to right,
+    var(--eq-rail-dark) 0 var(--slider-fill-start, 0%),
+    var(--eq-rail-blue) var(--slider-fill-start, 0%) var(--slider-fill-end, 0%),
+    var(--eq-rail-dark) var(--slider-fill-end, 0%)
+  );
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.8),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme='light'] #app .app-page .workspace .slider {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+#app .app-page .workspace .slider::-webkit-slider-thumb {
+  width: 11px;
+  height: 22px;
+  border: 1px solid var(--eq-knob-border);
+  border-radius: 3px;
+  background:
+    linear-gradient(#4a2f0ab3, #4a2f0ab3) center / 1px 14px no-repeat,
+    var(--eq-knob-gold-side);
+  box-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  cursor: grab;
+}
+
+#app .app-page .workspace .slider::-moz-range-thumb {
+  width: 11px;
+  height: 22px;
+  border: 1px solid var(--eq-knob-border);
+  border-radius: 3px;
+  background: var(--eq-knob-gold-side);
+  cursor: grab;
+}
+
+#app .app-page .workspace .slider::-moz-range-track {
+  background: transparent;
+}
+
+/* Zahlenfelder neben den Reglern: Wertanzeige */
+#app .app-page .workspace .num-spinner {
+  border-color: var(--eq-console-btn-border);
+  border-radius: 5px;
+  background: var(--eq-lcd-bg);
+}
+
+#app .app-page .workspace .num-spinner .spin-input {
+  color: var(--eq-console-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+#app .app-page .workspace .slider-head {
+  color: var(--eq-console-muted);
+}
+
+/* ---------- Touch: grössere Spur und grösserer Schieber ---------- */
+@media (pointer: coarse) {
+  #app .app-page .workspace .slider {
+    height: 8px;
+  }
+
+  #app .app-page .workspace .slider::-webkit-slider-thumb {
+    width: 18px;
+    height: 28px;
+  }
+
+  #app .app-page .workspace .slider::-moz-range-thumb {
+    width: 18px;
+    height: 28px;
+  }
+}
+
+/* ---------- Mehr Kontrast gewünscht: flache Flächen, kräftige Rahmen ---------- */
+@media (prefers-contrast: more) {
+  #app .app-page .workspace {
+    --eq-console-bg: var(--ds-surface-0);
+    --eq-console-border: var(--ds-text);
+    --eq-console-btn: var(--ds-surface-0);
+    --eq-console-btn-hover: var(--ds-surface-2);
+    --eq-console-btn-border: var(--ds-text);
+    --eq-console-muted: var(--ds-text);
+    --eq-console-shadow: none;
+    --eq-screen-bg: var(--ds-surface-0);
+    --eq-screen-border: var(--ds-text);
+    --eq-lcd-bg: var(--ds-surface-0);
+    --eq-lcd-border: var(--ds-text);
+    --eq-lcd-grid: none;
+    --eq-metal-plate: #ffffff;
+    --eq-plate-text: #000000;
+    --eq-plate-border: var(--ds-text);
+    --eq-plate-field: #ffffff;
+    --eq-plate-field-border: #000000;
+    --eq-rail-dark: var(--ds-text-2);
+  }
+}
+
+/* ---------- Erzwungene Farben (Windows-Kontrastmodus) ---------- */
+@media (forced-colors: active) {
+  #app .app-page .workspace .slider {
+    border: 1px solid CanvasText;
+  }
+
+  #app .app-page .workspace .slider::-webkit-slider-thumb {
+    background: ButtonText;
+  }
+
+  #app
+    .app-page
+    .workspace
+    :is(
+      .panel-tab.active,
+      .tool-btn.active,
+      .preset-chip.active,
+      .style-toggle-btn.active,
+      .resize-mode--active
+    ) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+/* ---------- Schmale Ansicht ---------- */
+@media (max-width: 560px) {
+  #app .app-page .workspace > .container {
+    gap: 10px;
+    padding: 8px;
+    border-radius: 18px;
+  }
+}

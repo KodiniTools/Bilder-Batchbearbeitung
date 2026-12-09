@@ -105,13 +105,13 @@ const handleRedo = () => {
       <!-- Status: Anzahl Bilder / Auswahl -->
       <div class="status-pill" :class="{ 'has-selection': hasSelection }">
         <span class="status-pill__item">
-          <i class="fa-solid fa-images"></i>
+          <i class="fa-solid fa-images" aria-hidden="true"></i>
           <strong>{{ imageStore.imageCount }}</strong>
           <span class="status-pill__text">{{ t('statusBar.images') }}</span>
         </span>
         <span class="status-pill__sep"></span>
         <span class="status-pill__item status-pill__item--selected">
-          <i class="fa-solid fa-check-double"></i>
+          <i class="fa-solid fa-check-double" aria-hidden="true"></i>
           <strong>{{ imageStore.selectedCount }}</strong>
           <span class="status-pill__text">{{ t('statusBar.selected') }}</span>
         </span>
@@ -125,9 +125,10 @@ const handleRedo = () => {
             class="tool-btn"
             type="button"
             :title="t('statusBar.tooltips.selectAll')"
+            :aria-label="t('statusBar.tooltips.selectAll')"
             @click="handleSelectAll"
           >
-            <i class="fa-solid fa-border-all"></i>
+            <i class="fa-solid fa-border-all" aria-hidden="true"></i>
           </button>
           <button
             class="tool-btn tool-btn--accent"
@@ -135,18 +136,20 @@ const handleRedo = () => {
             :class="{ 'is-ready': hasSelection }"
             :disabled="!hasSelection"
             :title="t('statusBar.tooltips.batchEdit')"
+            :aria-label="t('statusBar.tooltips.batchEdit')"
             @click="emit('batch-edit')"
           >
-            <i class="fa-solid fa-sliders"></i>
+            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
           </button>
           <button
             class="tool-btn tool-btn--danger"
             type="button"
             :disabled="!hasSelection"
             :title="t('statusBar.tooltips.deleteSelected')"
+            :aria-label="t('statusBar.tooltips.deleteSelected')"
             @click="handleDelete"
           >
-            <i class="fa-solid fa-trash-can"></i>
+            <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -175,30 +178,33 @@ const handleRedo = () => {
             type="button"
             :class="{ active: imageStore.gridSize === 'small' }"
             :title="t('statusBar.gridSize.small')"
+            :aria-label="t('statusBar.gridSize.small')"
             :aria-pressed="imageStore.gridSize === 'small'"
             @click="imageStore.setGridSize('small')"
           >
-            <i class="fa-solid fa-table-cells"></i>
+            <i class="fa-solid fa-table-cells" aria-hidden="true"></i>
           </button>
           <button
             class="tool-btn"
             type="button"
             :class="{ active: imageStore.gridSize === 'medium' }"
             :title="t('statusBar.gridSize.medium')"
+            :aria-label="t('statusBar.gridSize.medium')"
             :aria-pressed="imageStore.gridSize === 'medium'"
             @click="imageStore.setGridSize('medium')"
           >
-            <i class="fa-solid fa-table-cells-large"></i>
+            <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>
           </button>
           <button
             class="tool-btn"
             type="button"
             :class="{ active: imageStore.gridSize === 'large' }"
             :title="t('statusBar.gridSize.large')"
+            :aria-label="t('statusBar.gridSize.large')"
             :aria-pressed="imageStore.gridSize === 'large'"
             @click="imageStore.setGridSize('large')"
           >
-            <i class="fa-solid fa-square"></i>
+            <i class="fa-solid fa-square" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -212,18 +218,20 @@ const handleRedo = () => {
             type="button"
             :disabled="!hasSelection"
             :title="t('statusBar.tooltips.rotateLeft')"
+            :aria-label="t('statusBar.tooltips.rotateLeft')"
             @click="handleRotateLeft"
           >
-            <i class="fa-solid fa-rotate-left"></i>
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
           </button>
           <button
             class="tool-btn"
             type="button"
             :disabled="!hasSelection"
             :title="t('statusBar.tooltips.rotateRight')"
+            :aria-label="t('statusBar.tooltips.rotateRight')"
             @click="handleRotateRight"
           >
-            <i class="fa-solid fa-rotate-right"></i>
+            <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
           </button>
           <span class="tool-group__sep"></span>
           <button
@@ -231,18 +239,20 @@ const handleRedo = () => {
             type="button"
             :disabled="!hasSelection"
             :title="t('statusBar.tooltips.flipH')"
+            :aria-label="t('statusBar.tooltips.flipH')"
             @click="handleFlipH"
           >
-            <i class="fa-solid fa-arrows-left-right"></i>
+            <i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i>
           </button>
           <button
             class="tool-btn"
             type="button"
             :disabled="!hasSelection"
             :title="t('statusBar.tooltips.flipV')"
+            :aria-label="t('statusBar.tooltips.flipV')"
             @click="handleFlipV"
           >
-            <i class="fa-solid fa-arrows-up-down"></i>
+            <i class="fa-solid fa-arrows-up-down" aria-hidden="true"></i>
           </button>
           <span class="tool-group__sep"></span>
 
@@ -254,11 +264,12 @@ const handleRedo = () => {
               :class="{ active: isAspectRatioDropdownOpen }"
               :disabled="!hasSelection"
               :title="t('statusBar.tooltips.aspectRatio')"
+              :aria-label="t('statusBar.tooltips.aspectRatio')"
               :aria-expanded="isAspectRatioDropdownOpen"
               @click="toggleAspectRatioDropdown"
             >
-              <i class="fa-solid fa-crop"></i>
-              <i class="fa-solid fa-chevron-down tool-btn__chevron"></i>
+              <i class="fa-solid fa-crop" aria-hidden="true"></i>
+              <i class="fa-solid fa-chevron-down tool-btn__chevron" aria-hidden="true"></i>
             </button>
             <div
               v-if="isAspectRatioDropdownOpen"
@@ -266,15 +277,15 @@ const handleRedo = () => {
               @mouseleave="closeAspectRatioDropdown"
             >
               <button class="dropdown-item" type="button" @click="handleCropToAspectRatio(1)">
-                <i class="fa-solid fa-square"></i>
+                <i class="fa-solid fa-square" aria-hidden="true"></i>
                 <span>1:1</span>
               </button>
               <button class="dropdown-item" type="button" @click="handleCropToAspectRatio(16 / 9)">
-                <i class="fa-solid fa-tv"></i>
+                <i class="fa-solid fa-tv" aria-hidden="true"></i>
                 <span>16:9</span>
               </button>
               <button class="dropdown-item" type="button" @click="handleCropToAspectRatio(2 / 3)">
-                <i class="fa-solid fa-mobile-screen"></i>
+                <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
                 <span>2:3</span>
               </button>
             </div>
@@ -285,9 +296,10 @@ const handleRedo = () => {
             type="button"
             :disabled="!hasSelection"
             :title="t('statusBar.tooltips.bulkRename')"
+            :aria-label="t('statusBar.tooltips.bulkRename')"
             @click="handleBulkRename"
           >
-            <i class="fa-solid fa-pen"></i>
+            <i class="fa-solid fa-pen" aria-hidden="true"></i>
           </button>
           <span class="tool-group__sep"></span>
           <button
@@ -295,9 +307,10 @@ const handleRedo = () => {
             type="button"
             :disabled="!hasSelection"
             :title="t('statusBar.tooltips.reset')"
+            :aria-label="t('statusBar.tooltips.reset')"
             @click="handleReset"
           >
-            <i class="fa-solid fa-eraser"></i>
+            <i class="fa-solid fa-eraser" aria-hidden="true"></i>
           </button>
         </div>
       </div>
