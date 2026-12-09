@@ -106,3 +106,111 @@
   :is(i, svg) {
   color: inherit;
 }
+
+/* ==========================================================================
+   Goldknöpfe · alle gefüllten Buttons hellgold (Vorbild Bildkonverter)
+   --------------------------------------------------------------------------
+   Vorgabe Kodini 2026-12-09: nicht nur in der Konsole, sondern überall.
+   Fläche und Schrift kommen aus den Tokens (--batch-action-*, main.css).
+   Diese Liste ergänzt, was Tokens allein nicht können: dunkler Rand, Plastik
+   und im hellen Theme die dunkle Kontur um die weisse Schrift.
+   Enthält jede Regel, die den Verlauf --batch-action-grad als Fläche nutzt.
+   ========================================================================== */
+#app
+  :is(
+    .btn-history,
+    .btn-secondary,
+    .confirm-btn--secondary,
+    .export-btn,
+    .logo-btn:not(.logo-btn--danger),
+    .designer-btn,
+    .clear-btn,
+    .btn-dismiss,
+    .cancel-btn,
+    .search-select,
+    .btn-home,
+    .btn-preview,
+    .btn-apply-resize,
+    .arrange-btn--wide,
+    .bg-btn:not(.bg-btn--remove),
+    .ptb-action:not(.danger),
+    .tpl-btn:not(.tpl-btn--danger),
+    .tool-section .tool-btn:not(.danger),
+    .shape-btn,
+    .wm-logo__btn,
+    .btn:is(.btn-sm, .btn-icon-sm, .btn-apply-resize):not(.btn-danger),
+    .editor-footer .btn,
+    .modal-footer .btn,
+    .nav-link.primary,
+    .lang-toggle.active,
+    .hero-cta,
+    .cta-button,
+    .fullscreen-btn,
+    .btn-primary,
+    .btn-active,
+    .confirm-btn--primary,
+    .upload-btn.pill-btn,
+    .btn-accept,
+    .cmp-btn.active,
+    .recipe__btn--primary,
+    .resize-mode--active,
+    .align-buttons button.active,
+    .preview-close-btn:hover,
+    .preview-close-float:hover,
+    .preview-nav:hover:not(:disabled),
+    .scroll-to-top:hover,
+    .ptb-btn:hover:not(:disabled)
+  ) {
+  border-color: var(--batch-action-border);
+  box-shadow: var(--batch-action-shadow);
+  text-shadow: var(--batch-action-contour);
+}
+
+#app
+  :is(
+    .btn-history,
+    .btn-secondary,
+    .confirm-btn--secondary,
+    .export-btn,
+    .logo-btn:not(.logo-btn--danger),
+    .designer-btn,
+    .clear-btn,
+    .btn-dismiss,
+    .cancel-btn,
+    .search-select,
+    .btn-home,
+    .btn-preview,
+    .btn-apply-resize,
+    .arrange-btn--wide,
+    .bg-btn:not(.bg-btn--remove),
+    .ptb-action:not(.danger),
+    .tpl-btn:not(.tpl-btn--danger),
+    .tool-section .tool-btn:not(.danger),
+    .shape-btn,
+    .wm-logo__btn,
+    .btn:is(.btn-sm, .btn-icon-sm, .btn-apply-resize):not(.btn-danger),
+    .editor-footer .btn,
+    .modal-footer .btn,
+    .nav-link.primary,
+    .lang-toggle.active,
+    .hero-cta,
+    .cta-button,
+    .fullscreen-btn,
+    .btn-primary,
+    .btn-active,
+    .confirm-btn--primary,
+    .upload-btn.pill-btn,
+    .btn-accept,
+    .cmp-btn.active,
+    .recipe__btn--primary,
+    .resize-mode--active,
+    .align-buttons button.active,
+    .preview-close-btn:hover,
+    .preview-close-float:hover,
+    .preview-nav:hover:not(:disabled),
+    .scroll-to-top:hover,
+    .ptb-btn:hover:not(:disabled)
+  )
+  svg {
+  filter: var(--batch-action-icon-contour);
+}
