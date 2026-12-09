@@ -150,12 +150,26 @@
 
   /* Akzente */
   --batch-heading-accent: #69d7e9;
-  --batch-action-fill: #8f6320;
-  --batch-action-hover: #7d561c;
-  --batch-on-action: #ffffff;
-  /* Verlauf gefüllter Buttons (Equalizer-19-Muster), jeder Stopp ≥ 4,5:1 zu Weiß */
-  --batch-action-grad: linear-gradient(180deg, #9c6c26 0%, #7a5218 45%, #4a2f0a 100%);
-  --batch-action-grad-hover: linear-gradient(180deg, #8c5f1f 0%, #6a4614 45%, #402908 100%);
+  /* Goldknöpfe (Entscheidung Kodini 2026-12-09: alle Buttons hellgold wie in der
+     Konsole, Vorbild Bildkonverter). Dunkles Theme: dunkle Schrift, jeder Stopp
+     >= 4,5:1. Helles Theme (unten): weisse Schrift mit dunkler Kontur, weil Weiss
+     auf Hellgold als Farbpaar 4,5:1 nicht erreicht; flache Flächen (Abzeichen,
+     Häkchen) bleiben dort dunkelgold mit weisser Schrift. */
+  --batch-action-fill: #d9a856;
+  --batch-action-hover: #e2b56a;
+  --batch-on-action: #2a1a04;
+  --batch-action-grad: linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%);
+  --batch-action-grad-hover: linear-gradient(
+    180deg,
+    #fbe6b8 0%,
+    #e2b56a 38%,
+    #bd8838 62%,
+    #ebc17c 100%
+  );
+  --batch-action-border: #7a5218;
+  --batch-action-contour: none;
+  --batch-action-icon-contour: none;
+  --batch-action-shadow: 0 3px 6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6);
 
   /* Layout */
   --batch-page-width: 1160px;
@@ -212,6 +226,12 @@
   --batch-heading-accent: #086a80;
   --batch-hero-title-gold: #775115;
   --batch-hero-title-blue: #0058a0;
+  --batch-action-fill: #8f6320;
+  --batch-action-hover: #7d561c;
+  --batch-on-action: #ffffff;
+  --batch-action-contour: 0 0 2px #4a2f0a, 0 1px 2px #4a2f0a, 0 0 1px #4a2f0a;
+  --batch-action-icon-contour: drop-shadow(0 0 1px #4a2f0a) drop-shadow(0 1px 1px #4a2f0a);
+  --batch-action-shadow: 0 2px 4px rgba(20, 33, 58, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 /* =============================
@@ -316,6 +336,7 @@ body > :not(#app):not(#modal-portal):not(script) [class*='lang-btn'].active {
   background-color: var(--batch-action-fill) !important;
   background-image: var(--batch-action-grad) !important;
   color: var(--batch-on-action) !important;
+  text-shadow: var(--batch-action-contour);
 }
 
 body > :not(#app):not(#modal-portal):not(script) [class*='lang-btn'].active:hover {

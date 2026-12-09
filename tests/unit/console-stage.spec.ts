@@ -63,8 +63,9 @@ function worst(foreground: string | undefined, surface: string | undefined): num
   return Math.min(...all.map((stop) => contrast(foreground as string, stop)))
 }
 
-const dark = block('#app .app-page .workspace')
-const light = { ...dark, ...block(":root[data-theme='light'] #app .app-page .workspace") }
+const VARS = '#app :is(.app-page .workspace, .faq-page, .blog-page, .articles-page)'
+const dark = block(VARS)
+const light = { ...dark, ...block(`:root[data-theme='light'] ${VARS}`) }
 
 describe('Konsolen-Etappe: Einbindung und Geltungsbereich', () => {
   it('wird nach kodini-buttons.css geladen', () => {
@@ -74,14 +75,15 @@ describe('Konsolen-Etappe: Einbindung und Geltungsbereich', () => {
     expect(stage5).toBeGreaterThan(buttons)
   })
 
-  it('jede Regel gilt nur in der Arbeitsfläche', () => {
+  it('jede Regel gilt nur in der Arbeitsfläche; nur die Variablen auch für die Unterseiten', () => {
     const body = css.replace(/\/\*[\s\S]*?\*\//g, '')
     const groups = [...body.matchAll(/(^|[{}])\s*([^{}@]+?)\s*\{/g)].map((m) => m[2] ?? '')
     expect(groups.length).toBeGreaterThan(30)
     for (const group of groups) {
       for (const selector of splitSelectors(group)) {
+        // Regeln nur in der Arbeitsfläche; allein die Variablenblöcke gelten auch für die Unterseiten
         expect(selector.replace(/\s+/g, ' ').trim()).toMatch(
-          /^(:root(\[data-theme='light'\]|:not\(\[data-theme='light'\]\)) )?#app \.app-page \.workspace\b/
+          /^(:root(\[data-theme='light'\]|:not\(\[data-theme='light'\]\)) )?#app (\.app-page \.workspace\b|:is\(\.app-page \.workspace, \.faq-(page|container), \.blog-(page|container), \.articles-(page|container)\)$)/
         )
       }
     }

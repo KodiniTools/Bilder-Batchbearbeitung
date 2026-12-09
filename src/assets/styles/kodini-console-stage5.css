@@ -17,7 +17,8 @@
    Bewusste Ausnahme von den flachen Regeln (keine Verläufe ausser Blau-Cyan,
    Schatten nur für Overlays, Hover nur Farbe): Konsole, Metallplatte und
    Goldknöpfe brauchen Verläufe und eigene Schatten. Jede Regel ist deshalb auf
-   #app .app-page .workspace begrenzt (geprüft in tests/unit/console-stage.spec.ts).
+   #app .app-page .workspace begrenzt; nur die Variablen gelten auch für die
+   Unterseiten (geprüft in tests/unit/console-stage.spec.ts).
    Dialoge (#modal-portal), Startseite und Kopfzeile bleiben unverändert.
 
    Goldknöpfe (Entscheidung Kodini 2026-12-09: „Heller Goldknopf wie
@@ -30,8 +31,9 @@
    dazu prefers-contrast, forced-colors und grössere Schieber auf Touch.
    ========================================================================== */
 
-/* ---------- Konsolen-Variablen ---------- */
-#app .app-page .workspace {
+/* ---------- Konsolen-Variablen ----------
+   Gelten auch für die Unterseiten (Etappe 6, kodini-console-pages-stage6.css). */
+#app :is(.app-page .workspace, .faq-page, .blog-page, .articles-page) {
   --eq-console-bg: linear-gradient(180deg, #23262d, #16181d);
   --eq-console-border: #3b4658;
   --eq-console-text: #eef1f5;
@@ -87,7 +89,7 @@
   --batch-focus-outline: 2px solid var(--eq-focus);
 }
 
-:root[data-theme='light'] #app .app-page .workspace {
+:root[data-theme='light'] #app :is(.app-page .workspace, .faq-page, .blog-page, .articles-page) {
   --eq-console-bg: linear-gradient(180deg, #ffffff, #f1efe9);
   --eq-console-border: #b5ae9f;
   --eq-console-text: #14213a;
@@ -140,7 +142,9 @@
 /* Dunkles Theme: Tokens und App-Variablen auf Konsolen-Grau statt Marineblau.
    Die App-Variablen (--panel, --text …) werden auf :root aufgelöst und müssen
    deshalb hier neu gesetzt werden, damit die scoped Styles mitziehen. */
-:root:not([data-theme='light']) #app .app-page .workspace {
+:root:not([data-theme='light'])
+  #app
+  :is(.app-page .workspace, .faq-container, .blog-container, .articles-container) {
   --ds-surface-0: #16181d;
   --ds-surface-1: #151a22;
   --ds-surface-2: #2a2c31;
@@ -368,6 +372,7 @@
   background: var(--eq-console-btn);
   background-color: var(--eq-active-bg);
   color: var(--eq-active-text);
+  text-shadow: none;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
     0 0 0 1px rgba(233, 194, 124, 0.25);
@@ -811,7 +816,7 @@
 
 /* ---------- Mehr Kontrast gewünscht: flache Flächen, kräftige Rahmen ---------- */
 @media (prefers-contrast: more) {
-  #app .app-page .workspace {
+  #app :is(.app-page .workspace, .faq-page, .blog-page, .articles-page) {
     --eq-console-bg: var(--ds-surface-0);
     --eq-console-border: var(--ds-text);
     --eq-console-btn: var(--ds-surface-0);

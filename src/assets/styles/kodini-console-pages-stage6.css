@@ -1,0 +1,301 @@
+/* ==========================================================================
+   Unterseiten im Konsolen-Look · Design-Umbau Etappe 6
+   --------------------------------------------------------------------------
+   Funktionen (.blog-page), FAQ (.faq-page) und Artikel (.articles-page) im
+   gleichen Muster wie die Arbeitsfläche (Etappe 5) und wie Galerie/Anleitung
+   im Bildkonverter. Die Konsolen-Variablen (--eq-*) und die dunklen Tokens
+   stehen in kodini-console-stage5.css und gelten dort auch für diese Seiten.
+
+   Zuordnung:
+     Inhalt der Seite (.faq-container, .blog-container,
+       .articles-container)                              = Konsole (Gerät)
+     Seitenkopf (h1 bzw. Hero)                           = gebürstete Metallplatte
+     Abschnitte (Inhaltsverzeichnis, Artikel, FAQ-Liste,
+       Artikel-Liste, Abschluss)                         = „Bildschirm“-Module
+     Karten und Kästen darin                             = Display-Flächen
+     Hauptaktionen, Abschnittsnummern                    = Goldknöpfe (Tokens)
+
+   Jede Regel ist auf #app .faq-page, .blog-page bzw. .articles-page begrenzt
+   (geprüft in tests/unit/console-pages-stage.spec.ts). Die Kopfzeile der Seiten
+   (Etappe 2) bleibt unverändert. Barrierefreiheit wie in Etappe 5.
+   ========================================================================== */
+
+/* Helles Theme: Textfarben der Komponenten auf die geprüften Konsolen-Farben legen */
+:root[data-theme='light'] #app :is(.faq-container, .blog-container, .articles-container) {
+  --ds-text: var(--eq-console-text);
+  --ds-text-2: var(--eq-console-muted);
+  --ds-text-3: var(--eq-console-muted);
+  --text: var(--eq-console-text);
+  --muted: var(--eq-console-muted);
+}
+
+/* ---------- Konsole: der Inhalt der Seite ist ein Gerät ---------- */
+#app :is(.faq-container, .blog-container, .articles-container) {
+  margin-block: 24px 48px;
+  padding: 14px;
+  border: 1px solid var(--eq-console-border);
+  border-radius: 26px;
+  background: var(--eq-console-bg);
+  box-shadow:
+    var(--eq-console-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--eq-console-text);
+}
+
+#app :is(.faq-container, .articles-container) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+#app .blog-container {
+  gap: 14px;
+  width: min(1200px, calc(100% - 32px));
+}
+
+#app :is(.faq-container, .articles-container) {
+  width: min(900px, calc(100% - 32px));
+  max-width: none;
+}
+
+#app :is(.faq-container, .articles-container) > * {
+  margin-block: 0;
+}
+
+:root[data-theme='light'] #app :is(.faq-container, .blog-container, .articles-container) {
+  box-shadow:
+    var(--eq-console-shadow),
+    inset 0 1px 0 #ffffff;
+}
+
+#app :is(.faq-page, .blog-page, .articles-page) :focus-visible {
+  outline: 2px solid var(--eq-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ---------- Seitenkopf: gebürstete Metallplatte ---------- */
+#app
+  :is(
+    .faq-page .faq-title,
+    .articles-page .articles-header,
+    .blog-page .blog-hero .hero-container
+  ) {
+  border: 1px solid var(--eq-plate-border);
+  border-radius: 12px;
+  background: var(--eq-metal-plate);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 4px 14px rgba(0, 0, 0, 0.45);
+  color: var(--eq-plate-text);
+}
+
+:root[data-theme='light']
+  #app
+  :is(
+    .faq-page .faq-title,
+    .articles-page .articles-header,
+    .blog-page .blog-hero .hero-container
+  ) {
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 6px rgba(20, 33, 58, 0.12);
+}
+
+#app :is(.faq-page .faq-title, .articles-page .articles-header) {
+  padding: 28px 24px;
+}
+
+/* Funktionen: der Hero steht über der Konsole und wird selbst zur Platte */
+#app .blog-page .blog-hero {
+  padding: 24px 16px 0;
+  border: 0;
+  background: none;
+}
+
+#app .blog-page .blog-hero .hero-container {
+  width: min(1200px, 100%);
+  max-width: none;
+  padding: 32px 24px;
+}
+
+#app
+  :is(
+    .faq-page .faq-title,
+    .articles-page .articles-header :is(h1, .articles-subtitle),
+    .blog-page .blog-hero :is(h1, .hero-subtitle)
+  ) {
+  color: var(--eq-plate-text);
+}
+
+#app
+  :is(.faq-page .faq-title, .articles-page .articles-header, .blog-page .blog-hero .hero-container)
+  :focus-visible {
+  outline-color: var(--eq-plate-focus);
+}
+
+/* ---------- Abschnitte: „Bildschirm“-Module ---------- */
+#app
+  :is(
+    .faq-page :is(.privacy-notice, .faq-list, .faq-cta),
+    .blog-page :is(.toc, .article),
+    .articles-page :is(.articles-panel, .articles-cta)
+  ) {
+  border: 1px solid var(--eq-screen-border);
+  border-radius: 14px;
+  background: var(--eq-screen-bg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.4);
+  color: var(--eq-console-text);
+}
+
+:root[data-theme='light']
+  #app
+  :is(
+    .faq-page :is(.privacy-notice, .faq-list, .faq-cta),
+    .blog-page :is(.toc, .article),
+    .articles-page :is(.articles-panel, .articles-cta)
+  ) {
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+#app :is(.faq-page, .blog-page, .articles-page) :is(h2, h3, h4, strong, li, td) {
+  color: var(--eq-console-text);
+}
+
+#app
+  :is(
+    .faq-page :is(.privacy-notice p, .faq-item p, .faq-cta p),
+    .blog-page :is(.toc h3, .feature-box p, .filter-item p, .privacy-highlight p, th),
+    .blog-page .conclusion-section > p,
+    .articles-page :is(.article-body p, .article-date, .articles-cta p)
+  ) {
+  color: var(--eq-console-muted);
+}
+
+#app
+  :is(
+    .faq-page .privacy-notice > i,
+    .blog-page :is(.feature-box i, .filter-item h4 i, .highlight-box h4 i),
+    .articles-page :is(.article-arrow, .article-tag)
+  ) {
+  color: var(--eq-console-gold);
+}
+
+/* ---------- Karten und Kästen: Display-Flächen ---------- */
+#app
+  :is(
+    .faq-page .faq-item,
+    .blog-page :is(.feature-box, .filter-item, .highlight-box, .privacy-highlight, .benefit-item),
+    .articles-page .article-card
+  ) {
+  border: 1px solid var(--eq-lcd-border);
+  border-radius: 10px;
+  background: var(--eq-lcd-bg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* FAQ: jede Frage ist eine eigene Display-Zeile */
+#app .faq-page .faq-list {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+}
+
+#app .faq-page .faq-item summary {
+  border-radius: 10px;
+  color: var(--eq-console-text);
+}
+
+#app .faq-page .faq-item summary:hover {
+  background: var(--eq-active-bg);
+  color: var(--eq-console-gold);
+}
+
+#app .faq-page .faq-item summary::after {
+  border: 1px solid var(--eq-console-btn-border);
+  background: var(--eq-console-btn);
+  color: var(--eq-console-text);
+}
+
+/* Geöffnete Frage: Goldknopf (Fläche und Schrift aus den Tokens) */
+#app .faq-page .faq-item[open] summary::after {
+  border-color: var(--batch-action-border);
+  background: var(--batch-action-fill) var(--batch-action-grad);
+  color: var(--batch-on-action);
+  text-shadow: var(--batch-action-contour);
+}
+
+#app .faq-page .faq-item p {
+  border-left-color: var(--eq-console-btn-border);
+}
+
+/* Funktionen: Inhaltsverzeichnis als Konsolen-Buttons */
+#app .blog-page .toc-link {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--eq-console-text);
+}
+
+#app .blog-page .toc-link:hover {
+  border-color: #8c6a33;
+  background: var(--eq-console-btn-hover);
+  color: var(--eq-console-text);
+}
+
+#app .blog-page :is(.intro-section, .content-section) {
+  border-bottom-color: var(--eq-screen-border);
+}
+
+#app .blog-page :is(.intro-section, .content-section) p {
+  color: var(--eq-console-text);
+}
+
+#app .blog-page .shortcuts-table td {
+  border-bottom-color: var(--eq-screen-border);
+}
+
+#app .blog-page kbd {
+  border: 1px solid var(--eq-console-btn-border);
+  background: var(--eq-console-btn);
+  color: var(--eq-console-text);
+}
+
+#app .blog-page .highlight-box {
+  border-left: 4px solid var(--eq-console-gold);
+}
+
+/* Artikel: Karte hebt sich beim Zeigen und im Fokus mit Goldrahmen ab */
+#app .articles-page .articles-panel {
+  padding: 14px;
+}
+
+#app .articles-page .article-card:hover {
+  border-color: var(--eq-console-gold);
+}
+
+#app .articles-page .article-media {
+  background: var(--eq-lcd-grid), var(--eq-lcd-bg);
+}
+
+#app .articles-page .article-tag {
+  border: 1px solid var(--eq-console-btn-border);
+  background: var(--eq-console-btn);
+}
+
+/* ---------- Schmale Ansicht ---------- */
+@media (max-width: 560px) {
+  #app :is(.faq-container, .blog-container, .articles-container) {
+    padding: 8px;
+    border-radius: 18px;
+  }
+
+  #app .blog-container {
+    width: calc(100% - 16px);
+  }
+
+  #app :is(.faq-container, .articles-container) {
+    width: calc(100% - 16px);
+  }
+}
