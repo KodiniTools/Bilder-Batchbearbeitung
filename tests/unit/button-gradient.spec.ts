@@ -68,7 +68,7 @@ describe('Button-Verlauf', () => {
       expect(buttons.slice(buttons.indexOf('Goldknöpfe · alle gefüllten Buttons'))).toContain(cls)
   })
 
-  it('Startbutton, Upload, Export, Primär- und Nebenbuttons sowie die Sprachauswahl nutzen den Verlauf', () => {
+  it('Startbutton, Upload, Export, Primär- und Nebenbuttons nutzen den Verlauf (Sprachauswahl zentral im Home-Partial)', () => {
     const fill = 'background: var(--batch-action-fill) var(--batch-action-grad);'
     for (const file of [
       'src/assets/styles/kodini-layout-stage1.css',
@@ -79,7 +79,7 @@ describe('Button-Verlauf', () => {
       'src/components/editor/editor-shared.css',
     ])
       expect(read(file)).toContain(fill)
-    expect(mainCss).toContain('background-image: var(--batch-action-grad) !important;')
+    expect(mainCss).not.toContain('lang-btn')
   })
 
   it('Abzeichen, Punkte und Fortschritt bleiben flach', () => {
