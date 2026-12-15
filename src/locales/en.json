@@ -6,7 +6,7 @@
     },
     "app": {
       "title": "Edit Multiple Images at Once – Batch Editor | KodiniTools",
-      "description": "Load your images and edit them right in the browser: filters, resizing, watermarks, renaming. Export as PDF, ZIP, SVG, JPG, PNG or WebP, no upload."
+      "description": "Load your images and edit them right in the browser: filters, resizing, watermarks, renaming. Export as PDF, ZIP, SVG, JPG, PNG or WebP, no sign-up."
     },
     "faq": {
       "title": "FAQ – Batch Image Editing Questions | KodiniTools",
@@ -25,7 +25,7 @@
     "structured": {
       "name": "Batch Image Editor",
       "alternateName": ["Bilderserie Bearbeiten", "Bulk Image Editor"],
-      "description": "Free web app for batch image processing: resize multiple images at once, rename them, apply filters and watermarks, and export as ZIP, PDF, SVG, JPG, PNG or WebP. Everything runs locally in your browser, nothing is uploaded to a server.",
+      "description": "Free web app for batch image processing: resize multiple images at once, rename them, apply filters and watermarks, and export as ZIP, PDF, SVG, JPG, PNG or WebP. Editing runs locally in your browser, only SVG export uses a server.",
       "featureList": [
         "Edit multiple images at once",
         "Resize: exact, by percent, by long edge or fit to frame",
@@ -37,8 +37,8 @@
         "Export as JPG, PNG or WebP with a maximum file size",
         "ZIP download and ZIP import",
         "PDF export with a designer for cover and comment pages",
-        "SVG export through vectorization",
-        "Local processing in the browser, no upload"
+        "SVG export through vectorization (on the server)",
+        "Local editing in the browser, no upload while editing"
       ],
       "breadcrumb": {
         "root": "KodiniTools",
@@ -60,46 +60,46 @@
     "hero": {
       "titleLead": "Professional Image Editing",
       "titleAccent": "Right in Your Browser",
-      "subtitle": "Edit, convert, and export as many images as you want simultaneously. Completely local, 100% private, no server uploads.",
+      "subtitle": "Edit, resize, rename and export dozens or hundreds of images in one go – right in your browser, free and without signing up. Save your settings as a recipe for recurring jobs and export your series as a ZIP archive, a PDF with a title page or SVG.",
       "cta": "Get Started",
       "previewAlt": "App preview: six selected images with a watermark, batch editing and the export bar"
     },
     "features": {
       "privacy": {
-        "title": "Absolute Privacy",
-        "description": "All your images are processed exclusively in your browser. No data ever leaves your computer.",
-        "point1": "No server uploads",
-        "point2": "No tracking",
-        "point3": "Data stays on your device"
+        "title": "Your images stay with you",
+        "description": "Editing and export as JPG, PNG, WebP, ZIP or PDF run locally in your browser. Only for SVG export are the selected images briefly sent to our server.",
+        "point1": "No upload while editing",
+        "point2": "No tracking, no advertising cookies",
+        "point3": "Free, no sign-up"
       },
       "batch": {
         "title": "Batch Processing",
-        "description": "Edit hundreds of images with just a few clicks. All operations can be applied to multiple images at once.",
-        "point1": "Bulk renaming",
-        "point2": "Batch filters & effects",
+        "description": "Edit dozens or hundreds of images with a few clicks. Apply filters, size, watermarks and names to the whole selection.",
+        "point1": "Bulk renaming with patterns",
+        "point2": "Filters, presets and watermarks for the selection",
         "point3": "Drag & drop sorting"
       },
       "export": {
         "title": "Flexible Export Options",
-        "description": "Export your images in numerous formats. From PDFs with a designer to SVG vector conversion.",
+        "description": "Export your images as JPG, PNG or WebP, bundled as a ZIP archive, as a designed PDF or as SVG.",
         "point1": "PDF with title page designer",
-        "point2": "ZIP archives with compression",
-        "point3": "SVG vector conversion"
+        "point2": "ZIP archive with compression",
+        "point3": "SVG vector conversion (on our server)"
       }
     },
     "details": {
       "title": "All Features at a Glance",
       "crop": {
         "title": "Cropping",
-        "text": "Crop images to predefined aspect ratios like 1:1, 16:9, or 4:3."
+        "text": "Crop single images freely or to fixed aspect ratios like 1:1, 4:3 or 16:9."
       },
       "filters": {
         "title": "Filters & Effects",
-        "text": "Brightness, contrast, saturation, hue, blur, and more."
+        "text": "Brightness, contrast, saturation, hue, blur and ready-made presets."
       },
       "transform": {
         "title": "Transformations",
-        "text": "Rotate, flip, and resize with aspect ratio lock."
+        "text": "Rotate, flip and resize: exact, by percent, by long edge or fit to frame."
       },
       "pdf": {
         "title": "PDF Designer",
@@ -107,33 +107,64 @@
       },
       "svg": {
         "title": "SVG Export",
-        "text": "Convert raster images to scalable vector graphics."
+        "text": "Turn logos, icons and graphics into scalable vector graphics. The conversion runs on our server."
       },
       "i18n": {
         "title": "Multilingual",
-        "text": "Available in German and English with automatic language detection."
+        "text": "Available in German and English. Your language choice is saved."
+      },
+      "watermark": {
+        "title": "Watermarks",
+        "text": "Put text or your logo on all selected images: at a fixed position or tiled, with adjustable opacity."
+      },
+      "rename": {
+        "title": "Bulk Renaming",
+        "text": "Rename the whole series by pattern: base name, running number, capture date or image dimensions, with a preview of the new names."
+      },
+      "recipes": {
+        "title": "Recipes",
+        "text": "Save filters, borders, watermark, target size, export and rename settings as a recipe and apply them to your next series."
       }
     },
     "app": {
       "title": "Ready to Start?",
-      "subtitle": "Drag your images into the area below or click to upload."
+      "subtitle": "Drag your images into the area below or click to select them."
     },
     "tools": {
       "title": "Discover More KodiniTools",
-      "subtitle": "Use our free browser tools for all your image editing needs.",
+      "subtitle": "Use our free browser tools for your images.",
       "cta": "Open Tool",
       "converter": {
         "title": "Image Converter",
-        "description": "Convert images between PNG, JPEG, WebP and more formats - fast and directly in your browser."
+        "description": "Convert images between PNG, JPEG, WebP and more formats – fast and directly in your browser."
       },
       "collage": {
-        "title": "Collage Maker",
+        "title": "Photo Collage",
         "description": "Create custom photo collages with flexible layouts, borders, and backgrounds."
       },
       "colorExtractor": {
-        "title": "Color Extractor",
+        "title": "Kodini Color Extractor",
         "description": "Extract color palettes from your images and export the values as HEX, RGB, or HSL."
       }
+    },
+    "steps": {
+      "step1": {
+        "title": "Load images",
+        "text": "Drag your images or a ZIP archive into the app, or pick them in the file dialog."
+      },
+      "step2": {
+        "title": "Edit the series",
+        "text": "Select images and apply filters, size, watermarks or new names to the whole selection. Or use a saved recipe."
+      },
+      "step3": {
+        "title": "Export",
+        "text": "Save the series as JPG, PNG or WebP, as a ZIP archive, as a PDF with a title page or as SVG."
+      },
+      "title": "How it works in 3 steps"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "more": "All questions and answers"
     }
   },
   "header": {
@@ -297,7 +328,7 @@
     "title": "Frequently Asked Questions (FAQ)",
     "privacy": {
       "title": "Your privacy is important to us.",
-      "text": "All your images are processed exclusively locally in your browser. No files are uploaded to any server. Your data never leaves your device."
+      "text": "Your images are edited locally in your browser and are not uploaded while you edit. The only exception is SVG export: the selected images are sent to the KodiniTools server, converted there and deleted immediately afterwards."
     },
     "q1": {
       "question": "How do I add images?",
@@ -330,6 +361,22 @@
     "q8": {
       "question": "How do I remove images from the list?",
       "answer": "Click the X icon on a card to remove a single image. To remove several images, select them and click the trash icon (“Delete selection”) in the “Selection” group of the status bar, or press Del. The tool asks for confirmation before deleting the selection."
+    },
+    "q9": {
+      "question": "How many images can I edit at once?",
+      "answer": "There is no fixed limit. Images are processed in your browser's memory, so the practical amount depends on the resolution of your photos and on your device. Series of a hundred or more images are usually no problem on a typical desktop PC. Very large series are best handled in batches. A ZIP archive may contain at most 2000 images when you load it."
+    },
+    "q10": {
+      "question": "Which images is SVG export suitable for?",
+      "answer": "Vectorization works best for logos, icons, lettering and graphics with clear outlines. Detailed photos produce very large files, so WebP or JPG is the better choice there. Unlike the other features, the conversion does not run in the browser: the selected images are sent to the KodiniTools server, converted there and deleted immediately afterwards. Images over 20 MB are skipped."
+    },
+    "q11": {
+      "question": "What are “recipes” and how do they save me time?",
+      "answer": "A recipe stores your settings: filters, border and shadow, watermark, target size, and the export and rename settings. If, for example, you regularly resize product photos and add a watermark, you apply the recipe to the new selection with one click next time. Filters, border and watermark are set right away. Target size, export and renaming are prefilled and only need confirming. Cropping is not part of a recipe. Recipes stay saved in your browser and can be backed up or shared as a file."
+    },
+    "q12": {
+      "question": "Are my images uploaded to a server?",
+      "answer": "Not while editing. Cropping, filters, watermarks, renaming and export as JPG, PNG, WebP, ZIP or PDF run locally in your browser. Your images do not leave your device in the process. The only exception is SVG export: the selected images are sent to the KodiniTools server, converted there and deleted immediately afterwards."
     }
   },
   "exportModal": {
@@ -1011,11 +1058,11 @@
   },
   "blog": {
     "title": "Batch Image Processing: The Ultimate Tool for Professional Image Editing",
-    "subtitle": "Discover the powerful web application that revolutionizes your image editing – completely local, secure, and without server uploads.",
+    "subtitle": "Discover the web app that lets you edit whole image series in one go – right in your browser, with editing running locally on your device.",
     "toc": "Table of Contents",
     "intro": {
       "p1": "In a world where we work with countless images daily, an efficient batch processing tool becomes increasingly important. The Batch Image Editor is a modern web application that solves exactly this problem.",
-      "p2": "What makes this application special: All your images are processed exclusively locally in your browser – no data ever leaves your computer."
+      "p2": "What makes this application special: your images are edited locally in your browser. The only exception is SVG export: the selected images are sent to the KodiniTools server, converted there and deleted immediately afterwards."
     },
     "sections": {
       "upload": {
@@ -1053,7 +1100,7 @@
         },
         "crop": {
           "title": "Crop",
-          "text": "Crop to predefined ratios: 1:1, 16:9, 4:3, 3:2."
+          "text": "Crop freely or to fixed ratios: 1:1, 4:3, 16:9."
         }
       },
       "filters": {
@@ -1121,7 +1168,7 @@
       },
       "svg": {
         "title": "SVG Vector Conversion",
-        "intro": "Convert your raster images to scalable vector graphics.",
+        "intro": "Convert your raster images to scalable vector graphics. For this, the selected images are sent to the KodiniTools server, converted there and deleted immediately afterwards.",
         "modes": "Choose between color mode and binary mode (black and white) with advanced fine-tuning options."
       },
       "save": {
@@ -1147,7 +1194,7 @@
       "theme": {
         "title": "Dark Mode and Themes",
         "intro": "Work in the environment that's most comfortable for your eyes.",
-        "features": "Automatic detection of your system setting with persistent storage."
+        "features": "The light theme is the default, the dark theme is one click away. Your choice is saved."
       },
       "shortcuts": {
         "title": "Keyboard Shortcuts",
@@ -1161,13 +1208,13 @@
       "privacy": {
         "title": "Privacy and Security",
         "local": {
-          "title": "Complete Privacy",
-          "text": "All image processing takes place exclusively in your browser. Not a single image is ever uploaded to a server."
+          "title": "Editing on your device",
+          "text": "Image editing takes place in your browser. The only exception is SVG export: the selected images are sent to the KodiniTools server, converted there and deleted immediately afterwards."
         },
         "points": {
-          "noUpload": "No server communication – your images never leave your computer",
-          "noTracking": "No tracking – analytics only with your consent",
-          "noPersist": "No data persistence – images exist only in memory",
+          "noUpload": "No upload while editing or when exporting as JPG, PNG, WebP, ZIP or PDF",
+          "noTracking": "No tracking, no analytics or advertising cookies",
+          "noPersist": "Your image series is only cached locally in your browser so it is still there after a reload",
           "secure": "Secure processing via browser APIs with TypeScript type safety"
         }
       }
@@ -1207,11 +1254,11 @@
         "description": "Convert images between PNG, JPEG, WebP and more."
       },
       "collage": {
-        "title": "Collage Maker",
+        "title": "Photo Collage",
         "description": "Create photo collages with flexible layouts."
       },
       "colorExtractor": {
-        "title": "Color Extractor",
+        "title": "Kodini Color Extractor",
         "description": "Extract color palettes from your images."
       }
     },

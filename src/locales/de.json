@@ -6,7 +6,7 @@
     },
     "app": {
       "title": "Bilder gleichzeitig bearbeiten – Batch-Editor | KodiniTools",
-      "description": "Bilder laden und direkt im Browser bearbeiten: Filter, Größe ändern, Wasserzeichen, Umbenennen. Export als PDF, ZIP, SVG, JPG, PNG oder WebP, ohne Upload."
+      "description": "Bilder laden und direkt im Browser bearbeiten: Filter, Größe ändern, Wasserzeichen, Umbenennen. Export als PDF, ZIP, SVG, JPG, PNG oder WebP, ohne Anmeldung."
     },
     "faq": {
       "title": "FAQ – Häufige Fragen zur Batch-Bildbearbeitung | KodiniTools",
@@ -25,7 +25,7 @@
     "structured": {
       "name": "Bilderserie Bearbeiten",
       "alternateName": ["Batch-Bildbearbeitung", "Bilder-Batchbearbeitung"],
-      "description": "Kostenlose Web-App zur Stapelverarbeitung von Bildern: mehrere Bilder gleichzeitig verkleinern, umbenennen, mit Filtern und Wasserzeichen versehen und als ZIP, PDF, SVG, JPG, PNG oder WebP exportieren. Alles läuft lokal im Browser, ohne Upload auf einen Server.",
+      "description": "Kostenlose Web-App zur Stapelverarbeitung von Bildern: mehrere Bilder gleichzeitig verkleinern, umbenennen, mit Filtern und Wasserzeichen versehen und als ZIP, PDF, SVG, JPG, PNG oder WebP exportieren. Die Bearbeitung läuft lokal im Browser, nur der SVG-Export nutzt einen Server.",
       "featureList": [
         "Mehrere Bilder gleichzeitig bearbeiten",
         "Größe ändern: exakt, in Prozent, nach langer Kante oder eingepasst",
@@ -37,8 +37,8 @@
         "Export als JPG, PNG oder WebP mit maximaler Dateigröße",
         "ZIP-Download und ZIP-Import",
         "PDF-Export mit Designer für Start- und Kommentarseiten",
-        "SVG-Export durch Vektorisierung",
-        "Lokale Verarbeitung im Browser, kein Upload"
+        "SVG-Export durch Vektorisierung (über den Server)",
+        "Lokale Bearbeitung im Browser, kein Upload beim Bearbeiten"
       ],
       "breadcrumb": {
         "root": "KodiniTools",
@@ -60,89 +60,120 @@
     "hero": {
       "titleLead": "Mehrere Bilder gleichzeitig bearbeiten –",
       "titleAccent": "direkt im Browser",
-      "subtitle": "Bearbeiten, konvertieren und exportieren Sie beliebig viele Bilder gleichzeitig. Vollständig lokal, 100% privat, keine Server-Uploads.",
+      "subtitle": "Bearbeite, verkleinere, benenne um und exportiere Dutzende oder Hunderte Bilder in einem Durchgang – direkt im Browser, kostenlos und ohne Anmeldung. Speichere deine Einstellungen als Rezept für wiederkehrende Aufgaben und exportiere deine Serie als ZIP-Archiv, PDF mit Titelseite oder SVG.",
       "cta": "Jetzt starten",
       "previewAlt": "Vorschau der App: sechs ausgewählte Bilder mit Wasserzeichen, Stapelbearbeitung und Export-Leiste"
     },
     "features": {
       "privacy": {
-        "title": "Absolute Privatsphäre",
-        "description": "Alle Ihre Bilder werden ausschließlich lokal in Ihrem Browser verarbeitet. Keine Daten verlassen jemals Ihren Computer.",
-        "point1": "Keine Server-Uploads",
-        "point2": "Kein Tracking",
-        "point3": "Daten bleiben auf Ihrem Gerät"
+        "title": "Deine Bilder bleiben bei dir",
+        "description": "Bearbeitung und Export als JPG, PNG, WebP, ZIP oder PDF laufen lokal in deinem Browser. Nur für den SVG-Export werden die ausgewählten Bilder kurz an unseren Server gesendet.",
+        "point1": "Kein Upload beim Bearbeiten",
+        "point2": "Kein Tracking, keine Werbe-Cookies",
+        "point3": "Kostenlos und ohne Anmeldung"
       },
       "batch": {
         "title": "Stapelverarbeitung",
-        "description": "Bearbeiten Sie Hunderte von Bildern mit wenigen Klicks. Alle Operationen können auf mehrere Bilder gleichzeitig angewendet werden.",
-        "point1": "Massenumbenennung",
-        "point2": "Batch-Filter & Effekte",
-        "point3": "Drag & Drop Sortierung"
+        "description": "Bearbeite Dutzende oder Hunderte Bilder mit wenigen Klicks. Filter, Größe, Wasserzeichen und Namen wendest du auf die ganze Auswahl an.",
+        "point1": "Massenumbenennung mit Mustern",
+        "point2": "Filter, Presets und Wasserzeichen für die Auswahl",
+        "point3": "Sortieren per Drag & Drop"
       },
       "export": {
         "title": "Flexible Exportoptionen",
-        "description": "Exportieren Sie Ihre Bilder in zahlreichen Formaten. Vom PDF mit Designer bis zur SVG-Vektorkonvertierung.",
+        "description": "Exportiere deine Bilder als JPG, PNG oder WebP, gesammelt als ZIP-Archiv, als gestaltetes PDF oder als SVG.",
         "point1": "PDF mit Titelseiten-Designer",
-        "point2": "ZIP-Archive mit Komprimierung",
-        "point3": "SVG-Vektorkonvertierung"
+        "point2": "ZIP-Archiv mit Komprimierung",
+        "point3": "SVG-Vektorkonvertierung (über unseren Server)"
       }
     },
     "details": {
       "title": "Alle Funktionen im Überblick",
       "crop": {
         "title": "Zuschneiden",
-        "text": "Schneiden Sie Bilder auf vordefinierte Seitenverhältnisse wie 1:1, 16:9 oder 4:3 zu."
+        "text": "Schneide einzelne Bilder frei oder auf feste Seitenverhältnisse wie 1:1, 4:3 oder 16:9 zu."
       },
       "filters": {
         "title": "Filter & Effekte",
-        "text": "Helligkeit, Kontrast, Sättigung, Farbton, Weichzeichner und mehr."
+        "text": "Helligkeit, Kontrast, Sättigung, Farbton, Weichzeichner und fertige Presets."
       },
       "transform": {
         "title": "Transformationen",
-        "text": "Drehen, Spiegeln und Größe ändern mit Seitenverhältnis-Sperre."
+        "text": "Drehen, spiegeln und Größe ändern: exakt, in Prozent, nach langer Kante oder eingepasst."
       },
       "pdf": {
         "title": "PDF-Designer",
-        "text": "Erstellen Sie PDFs mit eigenen Titelseiten, Kommentarseiten und Layouts."
+        "text": "Erstelle PDFs mit eigenen Titelseiten, Kommentarseiten und Layouts."
       },
       "svg": {
         "title": "SVG-Export",
-        "text": "Konvertieren Sie Rasterbilder in skalierbare Vektorgrafiken."
+        "text": "Wandle Logos, Icons und Grafiken in skalierbare Vektorgrafiken um. Die Umwandlung läuft auf unserem Server."
       },
       "i18n": {
         "title": "Mehrsprachig",
-        "text": "Verfügbar in Deutsch und Englisch mit automatischer Spracherkennung."
+        "text": "Verfügbar in Deutsch und Englisch. Deine Sprachwahl wird gespeichert."
+      },
+      "watermark": {
+        "title": "Wasserzeichen",
+        "text": "Setze Text oder dein Logo auf alle ausgewählten Bilder: an fester Position oder gekachelt, mit einstellbarer Deckkraft."
+      },
+      "rename": {
+        "title": "Massenumbenennung",
+        "text": "Benenne die ganze Serie nach einem Muster um: Basisname, fortlaufende Nummer, Aufnahmedatum oder Bildmaße, mit Vorschau der neuen Namen."
+      },
+      "recipes": {
+        "title": "Rezepte",
+        "text": "Speichere Filter, Rahmen, Wasserzeichen, Zielgröße, Export- und Umbenennen-Einstellungen als Rezept und wende sie auf die nächste Serie wieder an."
       }
     },
     "app": {
       "title": "Bereit zum Starten?",
-      "subtitle": "Ziehen Sie Ihre Bilder in den Bereich unten oder klicken Sie zum Hochladen."
+      "subtitle": "Zieh deine Bilder in den Bereich unten oder klicke, um sie auszuwählen."
     },
     "tools": {
       "title": "Weitere KodiniTools entdecken",
-      "subtitle": "Nutzen Sie unsere kostenlosen Browser-Tools für alle Ihre Bildbearbeitungs-Aufgaben.",
-      "cta": "Tool oeffnen",
+      "subtitle": "Nutze unsere kostenlosen Browser-Tools für deine Bilder.",
+      "cta": "Tool öffnen",
       "converter": {
         "title": "Bildkonverter",
-        "description": "Konvertieren Sie Bilder zwischen PNG, JPEG, WebP und weiteren Formaten - schnell und direkt im Browser."
+        "description": "Konvertiere Bilder zwischen PNG, JPEG, WebP und weiteren Formaten – schnell und direkt im Browser."
       },
       "collage": {
-        "title": "Collage Maker",
-        "description": "Erstellen Sie individuelle Fotocollagen mit flexiblen Layouts, Rahmen und Hintergruenden."
+        "title": "Fotocollage",
+        "description": "Erstelle individuelle Fotocollagen mit flexiblen Layouts, Rahmen und Hintergründen."
       },
       "colorExtractor": {
-        "title": "Color Extractor",
-        "description": "Extrahieren Sie Farbpaletten aus Ihren Bildern und exportieren Sie die Werte als HEX, RGB oder HSL."
+        "title": "Kodini Farbextraktor",
+        "description": "Extrahiere Farbpaletten aus deinen Bildern und exportiere die Werte als HEX, RGB oder HSL."
       }
+    },
+    "steps": {
+      "step1": {
+        "title": "Bilder laden",
+        "text": "Zieh deine Bilder oder ein ZIP-Archiv in die App oder wähle sie über den Datei-Dialog aus."
+      },
+      "step2": {
+        "title": "Serie bearbeiten",
+        "text": "Wähle Bilder aus und wende Filter, Größe, Wasserzeichen oder neue Namen auf die ganze Auswahl an. Oder nimm ein gespeichertes Rezept."
+      },
+      "step3": {
+        "title": "Exportieren",
+        "text": "Speichere die Serie als JPG, PNG oder WebP, als ZIP-Archiv, als PDF mit Titelseite oder als SVG."
+      },
+      "title": "So funktioniert es in 3 Schritten"
+    },
+    "faq": {
+      "title": "Häufige Fragen",
+      "more": "Alle Fragen und Antworten"
     }
   },
   "blog": {
     "title": "Bilder-Batchbearbeitung: Das ultimative Werkzeug für professionelle Bildverarbeitung",
-    "subtitle": "Entdecken Sie die leistungsstarke Webanwendung, die Ihre Bildbearbeitung revolutioniert – komplett lokal, sicher und ohne Server-Upload.",
+    "subtitle": "Entdecke die Webanwendung, mit der du ganze Bilderserien in einem Durchgang bearbeitest – direkt im Browser, die Bearbeitung läuft lokal auf deinem Gerät.",
     "toc": "Inhaltsverzeichnis",
     "intro": {
       "p1": "In einer Welt, in der wir täglich mit unzähligen Bildern arbeiten, wird ein effizientes Werkzeug zur Stapelverarbeitung immer wichtiger. Die Bilder-Batchbearbeitung ist eine moderne Webanwendung, die genau dieses Problem löst.",
-      "p2": "Was diese Anwendung besonders macht: Alle Ihre Bilder werden ausschließlich lokal in Ihrem Browser verarbeitet – keine Daten verlassen jemals Ihren Computer."
+      "p2": "Was diese Anwendung besonders macht: Deine Bilder werden lokal in deinem Browser bearbeitet. Einzige Ausnahme ist der SVG-Export: Dafür werden die ausgewählten Bilder an den KodiniTools-Server gesendet, dort umgewandelt und danach sofort gelöscht."
     },
     "sections": {
       "upload": {
@@ -150,9 +181,9 @@
         "simple": {
           "title": "Einfaches Hochladen",
           "text": "Das Hinzufügen von Bildern zur Anwendung könnte nicht einfacher sein:",
-          "dragdrop": "Ziehen Sie Ihre Bilder einfach in den markierten Bereich.",
+          "dragdrop": "Zieh deine Bilder einfach in den markierten Bereich.",
           "clickLabel": "Klick-Upload",
-          "click": "Klicken Sie auf den Upload-Bereich, um den Datei-Dialog zu öffnen."
+          "click": "Klicke auf den Upload-Bereich, um den Datei-Dialog zu öffnen."
         },
         "formats": {
           "title": "Unterstützte Bildformate",
@@ -168,51 +199,51 @@
         "title": "Bildtransformationen",
         "rotate": {
           "title": "Rotation",
-          "text": "Drehen Sie Ihre Bilder präzise: 90° links, 180° oder 90° rechts."
+          "text": "Drehe deine Bilder präzise: 90° links, 180° oder 90° rechts."
         },
         "flip": {
           "title": "Spiegeln",
-          "text": "Spiegeln Sie Bilder horizontal oder vertikal."
+          "text": "Spiegle Bilder horizontal oder vertikal."
         },
         "resize": {
           "title": "Größe ändern",
-          "text": "Passen Sie Breite und Höhe an, mit optionaler Seitenverhältnis-Sperre."
+          "text": "Passe Breite und Höhe an, mit optionaler Seitenverhältnis-Sperre."
         },
         "crop": {
           "title": "Zuschneiden",
-          "text": "Schneiden Sie auf vordefinierte Verhältnisse zu: 1:1, 16:9, 4:3, 3:2."
+          "text": "Schneide frei oder auf feste Verhältnisse zu: 1:1, 4:3, 16:9."
         }
       },
       "filters": {
         "title": "Filter und Effekte",
-        "intro": "Verleihen Sie Ihren Bildern den perfekten Look. Alle Anpassungen werden in Echtzeit als Vorschau angezeigt.",
+        "intro": "Verleihe deinen Bildern den perfekten Look. Alle Anpassungen werden in Echtzeit als Vorschau angezeigt.",
         "brightness": {
           "title": "Helligkeit",
-          "text": "Regeln Sie die Gesamthelligkeit von 0% bis 200%."
+          "text": "Regle die Gesamthelligkeit von 0% bis 200%."
         },
         "contrast": {
           "title": "Kontrast",
-          "text": "Steuern Sie den Unterschied zwischen hellen und dunklen Bereichen."
+          "text": "Steuere den Unterschied zwischen hellen und dunklen Bereichen."
         },
         "saturation": {
           "title": "Sättigung",
-          "text": "Bestimmen Sie die Farbintensität – von Schwarz-Weiß bis knallig bunt."
+          "text": "Bestimme die Farbintensität – von Schwarz-Weiß bis knallig bunt."
         },
         "blur": {
           "title": "Weichzeichner",
-          "text": "Fügen Sie einen Weichzeichnungseffekt von 0px bis 20px hinzu."
+          "text": "Füge einen Weichzeichnungseffekt von 0px bis 20px hinzu."
         }
       },
       "batch": {
         "title": "Stapelverarbeitung",
-        "intro": "Das Herzstück der Anwendung: Bearbeiten Sie mehrere Bilder gleichzeitig.",
+        "intro": "Das Herzstück der Anwendung: Bearbeite mehrere Bilder gleichzeitig.",
         "rename": {
           "title": "Batch-Umbenennung",
-          "text": "Benennen Sie mehrere Bilder mit einem einheitlichen Schema um. Mit automatischer Nummerierung und Live-Vorschau."
+          "text": "Benenne mehrere Bilder mit einem einheitlichen Schema um. Mit automatischer Nummerierung und Live-Vorschau."
         },
         "panel": {
           "title": "Batch-Bearbeitungspanel",
-          "text": "Passen Sie Filter wie Helligkeit, Kontrast und Sättigung für alle ausgewählten Bilder gleichzeitig an."
+          "text": "Passe Filter wie Helligkeit, Kontrast und Sättigung für alle ausgewählten Bilder gleichzeitig an."
         }
       },
       "editor": {
@@ -230,11 +261,11 @@
         "intro": "Einer der leistungsstärksten Bereiche: PDF-Export mit umfangreichen Gestaltungsmöglichkeiten.",
         "titlepage": {
           "title": "Benutzerdefinierte Titelseite",
-          "text": "Gestalten Sie eine professionelle Titelseite mit Texten, Bildern und Logos."
+          "text": "Gestalte eine professionelle Titelseite mit Texten, Bildern und Logos."
         },
         "comments": {
           "title": "Mehrseitige Kommentarseiten",
-          "text": "Erstellen Sie zusätzliche Seiten mit Anmerkungen und Beschreibungen."
+          "text": "Erstelle zusätzliche Seiten mit Anmerkungen und Beschreibungen."
         },
         "optimize": {
           "title": "PDF-Optimierung",
@@ -243,17 +274,17 @@
       },
       "zip": {
         "title": "ZIP-Archiv Export",
-        "intro": "Exportieren Sie Ihre bearbeiteten Bilder als praktisches ZIP-Archiv.",
-        "formats": "Wählen Sie zwischen PNG, JPEG und WebP mit individueller Qualitätseinstellung."
+        "intro": "Exportiere deine bearbeiteten Bilder als praktisches ZIP-Archiv.",
+        "formats": "Wähle zwischen PNG, JPEG und WebP mit individueller Qualitätseinstellung."
       },
       "svg": {
         "title": "SVG-Vektorkonvertierung",
-        "intro": "Konvertieren Sie Ihre Rasterbilder in skalierbare Vektorgrafiken.",
-        "modes": "Wählen Sie zwischen Farbmodus und Binärmodus (Schwarz-Weiß) mit erweiterten Feineinstellungen."
+        "intro": "Konvertiere deine Rasterbilder in skalierbare Vektorgrafiken. Dafür werden die ausgewählten Bilder an den KodiniTools-Server gesendet, dort umgewandelt und danach sofort gelöscht.",
+        "modes": "Wähle zwischen Farbmodus und Binärmodus (Schwarz-Weiß) mit erweiterten Feineinstellungen."
       },
       "save": {
         "title": "Einzelbildspeicherung",
-        "intro": "Speichern Sie einzelne Bilder in verschiedenen Formaten.",
+        "intro": "Speichere einzelne Bilder in verschiedenen Formaten.",
         "formats": "Unterstützte Formate: PNG, JPEG, WebP, BMP und GIF mit individueller Qualitätseinstellung."
       },
       "ui": {
@@ -273,8 +304,8 @@
       },
       "theme": {
         "title": "Dark Mode und Themes",
-        "intro": "Arbeiten Sie in der Umgebung, die Ihren Augen am angenehmsten ist.",
-        "features": "Automatische Erkennung Ihrer Systemeinstellung mit persistenter Speicherung."
+        "intro": "Arbeite in der Umgebung, die deinen Augen am angenehmsten ist.",
+        "features": "Das helle Theme ist Standard, das dunkle schaltest du per Klick ein. Deine Wahl wird gespeichert."
       },
       "shortcuts": {
         "title": "Tastenkürzel",
@@ -288,13 +319,13 @@
       "privacy": {
         "title": "Datenschutz und Sicherheit",
         "local": {
-          "title": "Vollständige Privatsphäre",
-          "text": "Alle Bildbearbeitung findet ausschließlich in Ihrem Browser statt. Kein einziges Bild wird jemals auf einen Server hochgeladen."
+          "title": "Bearbeitung auf deinem Gerät",
+          "text": "Die Bildbearbeitung findet in deinem Browser statt. Einzige Ausnahme ist der SVG-Export: Dafür werden die ausgewählten Bilder an den KodiniTools-Server gesendet, dort umgewandelt und danach sofort gelöscht."
         },
         "points": {
-          "noUpload": "Keine Server-Kommunikation – Ihre Bilder verlassen niemals Ihren Computer",
-          "noTracking": "Kein Tracking – Analysefunktionen nur mit Ihrer Zustimmung",
-          "noPersist": "Keine Datenpersistenz – Bilder existieren nur im Arbeitsspeicher",
+          "noUpload": "Kein Upload beim Bearbeiten und beim Export als JPG, PNG, WebP, ZIP oder PDF",
+          "noTracking": "Kein Tracking, keine Analyse- oder Werbe-Cookies",
+          "noPersist": "Deine Bilderserie wird nur lokal im Browser zwischengespeichert, damit sie nach dem Neuladen wieder da ist",
           "secure": "Sichere Verarbeitung über Browser-APIs mit TypeScript-Typsicherheit"
         }
       }
@@ -422,7 +453,7 @@
     "pdfPrintDialog": "Druckdialog geöffnet ({count} Bilder)",
     "pdfPrintWindow": "Druckansicht geöffnet: mit dem Drucksymbol oder Strg+P drucken",
     "pdfPrintTab": "PDF in neuem Tab geöffnet: dort über „Teilen → Drucken“ drucken",
-    "pdfPrintDownload": "PDF gespeichert: Öffnen Sie die Datei, um sie zu drucken",
+    "pdfPrintDownload": "PDF gespeichert: Öffne die Datei, um sie zu drucken",
     "zipSuccess": "ZIP mit {count} Bildern erfolgreich erstellt",
     "saveSuccess": "{count} Bilder erfolgreich gespeichert",
     "svgSuccess": "{count} Bild(er) erfolgreich als SVG exportiert",
@@ -452,16 +483,16 @@
   "alerts": {
     "noSelection": "Keine Bilder ausgewählt.",
     "confirmDelete": "{count} Bild(er) wirklich löschen?",
-    "confirmNewProject": "Alle {count} Bild(er) entfernen und ein neues Projekt beginnen? Mit „Rückgängig“ holen Sie sie zurück.",
+    "confirmNewProject": "Alle {count} Bild(er) entfernen und ein neues Projekt beginnen? Mit „Rückgängig“ holst du sie zurück.",
     "noImagesToExport": "Keine Bilder zum Exportieren ausgewählt.",
     "noImagesAvailable": "Keine Bilder zum Exportieren vorhanden.",
     "noImagesToSave": "Keine Bilder zum Speichern ausgewählt.",
     "svgServiceUnavailable": "Der SVG-Konvertierungsservice ist nicht verfügbar.",
-    "cannotDeleteLastPage": "Sie können die letzte Seite nicht löschen.",
-    "confirmDeletePage": "Möchten Sie Seite {page} wirklich löschen?",
+    "cannotDeleteLastPage": "Du kannst die letzte Seite nicht löschen.",
+    "confirmDeletePage": "Möchtest du Seite {page} wirklich löschen?",
     "downloadError": "Fehler beim Erstellen des Bildes: {error}",
     "unknownError": "Unbekannter Fehler",
-    "confirmClearPage": "Möchten Sie alle Elemente von Seite {page} wirklich löschen?",
+    "confirmClearPage": "Möchtest du alle Elemente von Seite {page} wirklich löschen?",
     "invalidFormat": "Ungültiges Format",
     "saveFolderFallback": {
       "title": "Kein Ordner gewählt",
@@ -472,40 +503,56 @@
   "faq": {
     "title": "Häufig gestellte Fragen (FAQ)",
     "privacy": {
-      "title": "Ihre Privatsphäre ist uns wichtig.",
-      "text": "Alle Ihre Bilder werden ausschließlich lokal in Ihrem Browser verarbeitet. Es werden keine Dateien auf einen Server hochgeladen. Ihre Daten verlassen niemals Ihr Gerät."
+      "title": "Deine Privatsphäre ist uns wichtig.",
+      "text": "Deine Bilder werden lokal in deinem Browser bearbeitet und dabei nicht hochgeladen. Einzige Ausnahme ist der SVG-Export: Dafür werden die ausgewählten Bilder an den KodiniTools-Server gesendet, dort umgewandelt und danach sofort gelöscht."
     },
     "q1": {
       "question": "Wie füge ich Bilder hinzu?",
-      "answer": "Sie können Bilder einfach per Drag-and-Drop in den markierten Bereich ziehen oder auf die Schaltfläche \"Dateien auswählen\" klicken, um sie von Ihrem Gerät hochzuladen."
+      "answer": "Zieh die Bilder per Drag-and-Drop in den markierten Bereich oder klicke auf die Schaltfläche \"Dateien auswählen\", um sie von deinem Gerät zu laden."
     },
     "q2": {
       "question": "Wie kann ich ein einzelnes Bild bearbeiten?",
-      "answer": "Klicken Sie auf die Zauberstab-Schaltfläche (<i class=\"fa-solid fa-wand-magic-sparkles\"></i>) auf einer Bildkarte. Es öffnet sich ein Fenster mit allen Bearbeitungsoptionen wie Drehen, Spiegeln, Größe ändern oder Filter anwenden."
+      "answer": "Klicke auf die Zauberstab-Schaltfläche (<i class=\"fa-solid fa-wand-magic-sparkles\"></i>) auf einer Bildkarte. Es öffnet sich ein Fenster mit allen Bearbeitungsoptionen wie Drehen, Spiegeln, Größe ändern oder Filter anwenden."
     },
     "q3": {
       "question": "Wie speichere ich die bearbeiteten Bilder?",
-      "answer": "Wählen Sie die gewünschten Bilder durch einen Klick auf die Karten aus. Über dem Raster erscheint dann die Export-Leiste. Klicken Sie dort auf „Speichern…“, wählen Sie ein Format (PNG, JPG oder WebP) und die Qualität. Ein einzelnes Bild speichern Sie unter einem Namen Ihrer Wahl, mehrere Bilder in einen Ordner. Für ein zweites Format wiederholen Sie den Export. Alternativ erstellt „ZIP“ ein Archiv der bearbeiteten Bilder."
+      "answer": "Wähle die gewünschten Bilder durch einen Klick auf die Karten aus. Über dem Raster erscheint dann die Export-Leiste. Klicke dort auf „Speichern…“, wähle ein Format (PNG, JPG oder WebP) und die Qualität. Ein einzelnes Bild speicherst du unter einem Namen deiner Wahl, mehrere Bilder in einen Ordner. Für ein zweites Format wiederholst du den Export. Alternativ erstellt „ZIP“ ein Archiv der bearbeiteten Bilder."
     },
     "q4": {
       "question": "Welche Bildformate werden unterstützt?",
-      "answer": "Sie können die gängigsten Formate wie JPEG, PNG, WebP, GIF, BMP und AVIF laden, abhängig von der Unterstützung Ihres Browsers, außerdem ZIP-Archive mit Bildern. Speichern lassen sich die Bilder als JPG, PNG, WebP, SVG, PDF oder ZIP."
+      "answer": "Du kannst die gängigsten Formate wie JPEG, PNG, WebP, GIF, BMP und AVIF laden, abhängig von der Unterstützung deines Browsers, außerdem ZIP-Archive mit Bildern. Speichern lassen sich die Bilder als JPG, PNG, WebP, SVG, PDF oder ZIP."
     },
     "q5": {
       "question": "Kann ich mehrere Bilder gleichzeitig als ZIP-Datei herunterladen?",
-      "answer": "Ja. Wählen Sie die Bilder aus, die Sie exportieren möchten, und klicken Sie dann in der Export-Leiste auf \"ZIP\". Alle ausgewählten Bilder werden in einer einzigen ZIP-Datei zusammengefasst."
+      "answer": "Ja. Wähle die Bilder aus, die du exportieren möchtest, und klicke dann in der Export-Leiste auf \"ZIP\". Alle ausgewählten Bilder werden in einer einzigen ZIP-Datei zusammengefasst."
     },
     "q6": {
       "question": "Wie erstelle ich eine PDF-Datei aus meinen Bildern?",
-      "answer": "Wählen Sie mindestens ein Bild aus. In der Export-Leiste exportieren Sie dann entweder nur die Auswahl (\"PDF (Auswahl)\") oder alle Bilder (\"PDF (alle Bilder)\"). In den PDF-Einstellungen können Sie Seitenformat und Layout anpassen sowie Start- und Kommentarseiten gestalten."
+      "answer": "Wähle mindestens ein Bild aus. In der Export-Leiste exportierst du dann entweder nur die Auswahl (\"PDF (Auswahl)\") oder alle Bilder (\"PDF (alle Bilder)\"). In den PDF-Einstellungen kannst du Seitenformat und Layout anpassen sowie Start- und Kommentarseiten gestalten."
     },
     "q7": {
       "question": "Was passiert, wenn ich das Browserfenster schließe?",
-      "answer": "Ihre Bilderserie wird lokal in Ihrem Browser zwischengespeichert und beim nächsten Öffnen wiederhergestellt. Sie verlässt dabei nie Ihr Gerät. Wenn Sie die Browserdaten löschen oder ein privates Fenster verwenden, geht sie verloren. Speichern Sie Ihre bearbeiteten Bilder daher rechtzeitig."
+      "answer": "Deine Bilderserie wird lokal in deinem Browser zwischengespeichert und beim nächsten Öffnen wiederhergestellt. Sie verlässt dabei nie dein Gerät. Wenn du die Browserdaten löschst oder ein privates Fenster verwendest, geht sie verloren. Speichere deine bearbeiteten Bilder daher rechtzeitig."
     },
     "q8": {
       "question": "Wie entferne ich Bilder aus der Liste?",
-      "answer": "Um ein einzelnes Bild zu entfernen, klicken Sie auf das X-Symbol auf der Bildkarte. Um mehrere Bilder zu entfernen, wählen Sie diese aus und klicken Sie in der Statusleiste in der Gruppe „Auswahl“ auf das Papierkorb-Symbol („Auswahl löschen“) oder drücken Sie Entf. Vor dem Löschen der Auswahl fragt das Tool nach."
+      "answer": "Um ein einzelnes Bild zu entfernen, klicke auf das X-Symbol auf der Bildkarte. Um mehrere Bilder zu entfernen, wähle sie aus und klicke in der Statusleiste in der Gruppe „Auswahl“ auf das Papierkorb-Symbol („Auswahl löschen“) oder drücke Entf. Vor dem Löschen der Auswahl fragt das Tool nach."
+    },
+    "q9": {
+      "question": "Wie viele Bilder kann ich gleichzeitig bearbeiten?",
+      "answer": "Eine feste Obergrenze gibt es nicht. Die Bilder werden im Arbeitsspeicher deines Browsers verarbeitet, deshalb hängt die sinnvolle Menge von der Auflösung der Fotos und von deinem Gerät ab. Serien mit hundert und mehr Bildern sind auf einem üblichen Desktop-PC in der Regel kein Problem. Sehr große Serien bearbeitest du am besten in Paketen. Ein ZIP-Archiv darf beim Laden höchstens 2000 Bilder enthalten."
+    },
+    "q10": {
+      "question": "Für welche Bilder eignet sich der SVG-Export?",
+      "answer": "Die Vektorisierung liefert die besten Ergebnisse bei Logos, Icons, Schriften und Grafiken mit klaren Konturen. Bei detailreichen Fotos entstehen sehr große Dateien, dafür sind WebP oder JPG die bessere Wahl. Anders als die übrigen Funktionen läuft die Umwandlung nicht im Browser: Die ausgewählten Bilder werden an den KodiniTools-Server gesendet, dort umgewandelt und danach sofort gelöscht. Bilder über 20 MB werden übersprungen."
+    },
+    "q11": {
+      "question": "Was sind „Rezepte“ und wie spare ich damit Zeit?",
+      "answer": "Ein Rezept speichert deine Einstellungen: Filter, Rahmen und Schatten, Wasserzeichen, Zielgröße sowie die Export- und Umbenennen-Einstellungen. Wenn du zum Beispiel regelmäßig Produktfotos verkleinerst und mit einem Wasserzeichen versiehst, wendest du das Rezept beim nächsten Mal mit einem Klick auf die neue Auswahl an. Filter, Rahmen und Wasserzeichen werden dabei sofort gesetzt. Zielgröße, Export und Umbenennen sind vorbelegt und müssen nur noch bestätigt werden. Ein Zuschnitt gehört nicht zum Rezept. Rezepte bleiben in deinem Browser gespeichert und lassen sich als Datei sichern oder weitergeben."
+    },
+    "q12": {
+      "question": "Werden meine Bilder auf einen Server hochgeladen?",
+      "answer": "Beim Bearbeiten nicht. Zuschneiden, Filter, Wasserzeichen, Umbenennen und der Export als JPG, PNG, WebP, ZIP oder PDF laufen lokal in deinem Browser. Deine Bilder verlassen dein Gerät dabei nicht. Einzige Ausnahme ist der SVG-Export: Dafür werden die ausgewählten Bilder an den KodiniTools-Server gesendet, dort umgewandelt und danach sofort gelöscht."
     }
   },
   "exportModal": {
@@ -519,7 +566,7 @@
     },
     "pdf": {
       "author": "Autor (optional)",
-      "authorPlaceholder": "Ihr Name",
+      "authorPlaceholder": "Dein Name",
       "orientation": {
         "label": "Ausrichtung",
         "portrait": "Hochformat",
@@ -527,7 +574,7 @@
       },
       "frontPage": {
         "label": "Eigene Startseite gestalten",
-        "description": "Erstellen Sie eine individuelle Startseite mit Texten und Bildern",
+        "description": "Erstelle eine individuelle Startseite mit Texten und Bildern",
         "designButton": "Startseite gestalten",
         "elementsAdded": "Element(e) hinzugefügt",
         "clearButton": "Löschen",
@@ -584,7 +631,7 @@
         "enable": "PDF mit Passwort schützen",
         "placeholder": "Passwort zum Öffnen",
         "show": "Anzeigen",
-        "hint": "Merken Sie sich das Passwort gut, ohne es lässt sich das PDF nicht öffnen. Es nutzt die Standard-Verschlüsselung (RC4, 40 Bit): Sie schützt vor zufälligem Öffnen, aber nicht vor gezielten Angriffen.",
+        "hint": "Merke dir das Passwort gut, ohne es lässt sich das PDF nicht öffnen. Es nutzt die Standard-Verschlüsselung (RC4, 40 Bit): Sie schützt vor zufälligem Öffnen, aber nicht vor gezielten Angriffen.",
         "invalid": "Bitte 1–{max} Zeichen ohne Umlaute oder Sonderzeichen außerhalb von ASCII eingeben.",
         "allowPrinting": "Drucken erlauben"
       }
@@ -730,7 +777,7 @@
       "toBackButton": "Hinten",
       "deleteElement": "Element löschen",
       "inlineEditHint": "Doppelklick auf Text im Canvas zum direkten Bearbeiten",
-      "noSelection": "Klicken Sie auf ein Element, um es zu bearbeiten",
+      "noSelection": "Klicke auf ein Element, um es zu bearbeiten",
       "fillColor": "Füllfarbe",
       "noFill": "Keine Füllung",
       "strokeColor": "Randfarbe",
@@ -823,7 +870,7 @@
       },
       "sample": {
         "heading": "Überschrift",
-        "body": "Hier steht Ihr Text. Doppelklick auf das Textfeld, um ihn zu bearbeiten.",
+        "body": "Hier steht dein Text. Doppelklick auf das Textfeld, um ihn zu bearbeiten.",
         "images": "{'{images}'} Bilder"
       }
     }
@@ -1187,7 +1234,7 @@
   },
   "wizard": {
     "title": "Export erfolgreich!",
-    "question": "Wie möchten Sie weitermachen?",
+    "question": "Wie möchtest du weitermachen?",
     "summary": {
       "pdf": "{count} Bild(er) erfolgreich als PDF exportiert.",
       "zip": "{count} Bild(er) erfolgreich als ZIP-Archiv gespeichert.",
@@ -1207,11 +1254,11 @@
         "description": "Bilder zwischen PNG, JPEG, WebP und mehr konvertieren."
       },
       "collage": {
-        "title": "Collage Maker",
+        "title": "Fotocollage",
         "description": "Fotocollagen mit flexiblen Layouts erstellen."
       },
       "colorExtractor": {
-        "title": "Color Extractor",
+        "title": "Kodini Farbextraktor",
         "description": "Farbpaletten aus Bildern extrahieren."
       }
     },
@@ -1256,7 +1303,7 @@
   "dialog": {
     "discard": "Verwerfen",
     "keepEditing": "Weiter bearbeiten",
-    "confirmDiscardDesign": "Ungespeicherte Änderungen am Layout verwerfen? Mit „Speichern“ übernehmen Sie sie.",
+    "confirmDiscardDesign": "Ungespeicherte Änderungen am Layout verwerfen? Mit „Speichern“ übernimmst du sie.",
     "cancel": "Abbrechen",
     "ok": "OK",
     "confirm": "Bestätigen",

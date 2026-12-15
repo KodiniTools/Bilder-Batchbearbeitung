@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 import { readStoredTheme, applyTheme } from '@/utils/theme'
 import HeroPreview from '@/components/landing/HeroPreview.vue'
 
@@ -9,6 +9,24 @@ const { locale, t } = useI18n()
 const router = useRouter()
 
 const theme = ref<'light' | 'dark'>('light')
+
+/** Karten unter „Alle Funktionen im Überblick" (landing.details.*) */
+const DETAIL_KEYS = [
+  'crop',
+  'filters',
+  'transform',
+  'watermark',
+  'rename',
+  'recipes',
+  'pdf',
+  'svg',
+  'i18n',
+] as const
+
+const STEP_KEYS = ['step1', 'step2', 'step3'] as const
+
+/** Fragen aus faq.q*, die auch auf der Startseite stehen (reiner Text, kein HTML) */
+const LANDING_FAQ_QUESTIONS = [9, 10, 11, 12] as const
 
 const goToApp = () => {
   router.push('/app')
@@ -152,37 +170,50 @@ onMounted(() => {
       </div>
     </section>
 
+    <!-- 3-Schritte-Anleitung -->
+    <section class="steps-section" aria-labelledby="landing-steps-title">
+      <div class="details-container">
+        <h2 id="landing-steps-title" class="section-title">{{ t('landing.steps.title') }}</h2>
+
+        <ol class="steps-list">
+          <li v-for="(key, index) in STEP_KEYS" :key="key" class="step-item">
+            <span class="step-number" aria-hidden="true">{{ index + 1 }}</span>
+            <h3>{{ t(`landing.steps.${key}.title`) }}</h3>
+            <p>{{ t(`landing.steps.${key}.text`) }}</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- Features Detail Section -->
     <section class="details-section">
       <div class="details-container">
         <h2 class="section-title">{{ t('landing.details.title') }}</h2>
 
         <div class="details-grid">
-          <div class="detail-item">
-            <h4>{{ t('landing.details.crop.title') }}</h4>
-            <p>{{ t('landing.details.crop.text') }}</p>
-          </div>
-          <div class="detail-item">
-            <h4>{{ t('landing.details.filters.title') }}</h4>
-            <p>{{ t('landing.details.filters.text') }}</p>
-          </div>
-          <div class="detail-item">
-            <h4>{{ t('landing.details.transform.title') }}</h4>
-            <p>{{ t('landing.details.transform.text') }}</p>
-          </div>
-          <div class="detail-item">
-            <h4>{{ t('landing.details.pdf.title') }}</h4>
-            <p>{{ t('landing.details.pdf.text') }}</p>
-          </div>
-          <div class="detail-item">
-            <h4>{{ t('landing.details.svg.title') }}</h4>
-            <p>{{ t('landing.details.svg.text') }}</p>
-          </div>
-          <div class="detail-item">
-            <h4>{{ t('landing.details.i18n.title') }}</h4>
-            <p>{{ t('landing.details.i18n.text') }}</p>
+          <div v-for="key in DETAIL_KEYS" :key="key" class="detail-item">
+            <h3>{{ t(`landing.details.${key}.title`) }}</h3>
+            <p>{{ t(`landing.details.${key}.text`) }}</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- FAQ: Auszug, alle Fragen stehen auf /faq -->
+    <section class="landing-faq-section" aria-labelledby="landing-faq-title">
+      <div class="details-container">
+        <h2 id="landing-faq-title" class="section-title">{{ t('landing.faq.title') }}</h2>
+
+        <div class="landing-faq-list">
+          <div v-for="i in LANDING_FAQ_QUESTIONS" :key="i" class="landing-faq-item">
+            <h3>{{ t(`faq.q${i}.question`) }}</h3>
+            <p>{{ t(`faq.q${i}.answer`) }}</p>
+          </div>
+        </div>
+
+        <p class="landing-faq-more">
+          <RouterLink to="/faq">{{ t('landing.faq.more') }} &rarr;</RouterLink>
+        </p>
       </div>
     </section>
 
@@ -200,14 +231,14 @@ onMounted(() => {
             <span class="tool-link">{{ t('landing.tools.cta') }} &rarr;</span>
           </a>
 
-          <!-- Collage Maker -->
+          <!-- Fotocollage -->
           <a href="https://kodinitools.com/collagemaker/" class="tool-card" rel="noopener">
             <h3>{{ t('landing.tools.collage.title') }}</h3>
             <p>{{ t('landing.tools.collage.description') }}</p>
             <span class="tool-link">{{ t('landing.tools.cta') }} &rarr;</span>
           </a>
 
-          <!-- Color Extractor -->
+          <!-- Kodini Farbextraktor -->
           <a
             href="https://kodinitools.com/kodini-color-extractor/"
             class="tool-card"
@@ -348,7 +379,7 @@ a.nav-link {
 .hero-subtitle {
   font-size: clamp(1rem, 2vw, 1.25rem);
   color: var(--muted);
-  max-width: 600px;
+  max-width: 760px;
   margin: 0 auto var(--space-5);
   line-height: 1.6;
 }
@@ -490,7 +521,7 @@ a.nav-link {
   border-color: color-mix(in oklab, var(--accent) 25%, var(--glass-border));
 }
 
-.detail-item h4 {
+.detail-item h3 {
   font-size: 1.1rem;
   font-weight: 600;
   margin: 0 0 var(--space-2);
@@ -502,6 +533,88 @@ a.nav-link {
   color: var(--muted);
   margin: 0;
   line-height: 1.5;
+}
+
+/* 3-Schritte-Anleitung */
+.steps-section {
+  padding: var(--space-5) 0 var(--space-6);
+}
+
+.steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.step-item {
+  padding: var(--space-5);
+  border-radius: var(--radius-2xl);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  text-align: center;
+}
+
+.step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--space-3);
+  border-radius: 50%;
+  border: 1px solid var(--batch-action-border, transparent);
+  background: var(--batch-action-fill) var(--batch-action-grad);
+  color: var(--batch-on-action);
+  text-shadow: var(--batch-action-contour, none);
+  font-size: 1.1rem;
+}
+
+.step-item h3,
+.landing-faq-item h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 var(--space-2);
+  color: var(--text);
+}
+
+.step-item p,
+.landing-faq-item p {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* FAQ-Auszug */
+.landing-faq-section {
+  padding: var(--space-6) 0 var(--space-5);
+}
+
+.landing-faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+.landing-faq-item {
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.landing-faq-more {
+  margin: var(--space-5) 0 0;
+  text-align: center;
+}
+
+.landing-faq-more a {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Related Tools Section */
@@ -631,6 +744,11 @@ a.nav-link {
   .tools-grid {
     grid-template-columns: 1fr;
     gap: var(--space-4);
+  }
+
+  .steps-list,
+  .landing-faq-list {
+    grid-template-columns: 1fr;
   }
 
   .tool-card {
