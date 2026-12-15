@@ -25,7 +25,7 @@
     "structured": {
       "name": "Batch Image Editor",
       "alternateName": ["Bilderserie Bearbeiten", "Bulk Image Editor"],
-      "description": "Free web app for batch image processing: resize multiple images at once, rename them, apply filters and watermarks, and export as ZIP, PDF, SVG, JPG, PNG or WebP. Everything runs locally in your browser, nothing is uploaded to a server.",
+      "description": "Free web app for batch image processing: resize multiple images at once, rename them, apply filters and watermarks, and export as ZIP, PDF, SVG, JPG, PNG or WebP. Editing and ZIP and PDF export run locally in your browser; only SVG export uses a server.",
       "featureList": [
         "Edit multiple images at once",
         "Resize: exact, by percent, by long edge or fit to frame",
@@ -38,7 +38,7 @@
         "ZIP download and ZIP import",
         "PDF export with a designer for cover and comment pages",
         "SVG export through vectorization",
-        "Local processing in the browser, no upload"
+        "Local processing in the browser, upload only for SVG export"
       ],
       "breadcrumb": {
         "root": "KodiniTools",
@@ -58,81 +58,150 @@
       "articles": "Blog"
     },
     "hero": {
-      "titleLead": "Professional Image Editing",
-      "titleAccent": "Right in Your Browser",
-      "subtitle": "Edit, convert, and export as many images as you want simultaneously. Completely local, 100% private, no server uploads.",
-      "cta": "Get Started",
+      "titleLead": "Edit an image series –",
+      "titleAccent": "adjust and convert multiple images at once",
+      "subtitle": "Edit, resize, rename and export whole image series in one go, right in your browser. Save your settings as a recipe for recurring tasks and export your series as a ZIP archive, as a PDF with your own title page or as SVG.",
+      "facts": "Free, no sign-up · Editing, ZIP and PDF run locally in your browser · SVG export via our server",
+      "cta": "Edit images",
       "previewAlt": "App preview: six selected images with a watermark, batch editing and the export bar"
     },
     "features": {
       "privacy": {
-        "title": "Absolute Privacy",
-        "description": "All your images are processed exclusively in your browser. No data ever leaves your computer.",
-        "point1": "No server uploads",
-        "point2": "No tracking",
-        "point3": "Data stays on your device"
+        "title": "Local in your browser",
+        "description": "Editing, saving and ZIP and PDF export run on your device. You don't upload any images for this.",
+        "point1": "No upload for editing, ZIP and PDF",
+        "point2": "Only SVG export sends images to our server",
+        "point3": "Your series stays in the browser until you remove it"
       },
       "batch": {
-        "title": "Batch Processing",
-        "description": "Edit hundreds of images with just a few clicks. All operations can be applied to multiple images at once.",
-        "point1": "Bulk renaming",
-        "point2": "Batch filters & effects",
-        "point3": "Drag & drop sorting"
+        "title": "Batch editing",
+        "description": "Select the images you want to change. Filters, frames and watermarks apply to the whole selection right away, and “Undo” brings back the previous state.",
+        "point1": "Renaming with patterns and numbering",
+        "point2": "Filters, presets and watermarks for all",
+        "point3": "Reorder by drag & drop"
       },
       "export": {
-        "title": "Flexible Export Options",
-        "description": "Export your images in numerous formats. From PDFs with a designer to SVG vector conversion.",
-        "point1": "PDF with title page designer",
-        "point2": "ZIP archives with compression",
-        "point3": "SVG vector conversion"
+        "title": "Export the way you need it",
+        "description": "Save as JPG, PNG or WebP, pack everything into a ZIP archive or put together a PDF with your own title page.",
+        "point1": "Maximum file size per image (JPG, WebP)",
+        "point2": "ZIP archive with your own file name",
+        "point3": "SVG vectorization for logos and graphics"
       }
     },
+    "pdf": {
+      "title": "PDF designer: turn your image series into a document",
+      "text": "“PDF (selection)” or “PDF (all images)” opens the PDF settings. There you set page format, orientation and images per page. In the designer you lay out your own cover page and several comment pages, much like in a layout program.",
+      "point1": "Cover page and multi-page comment pages with text, images, rectangles, circles and lines",
+      "point2": "Templates Photo book, Report, Portfolio, Note and Two columns, plus your own templates",
+      "point3": "Place images from your series directly on a page",
+      "point4": "1, 2, 4, 6 or 9 images per page in A4, A5, A3, US Letter, square or a custom size",
+      "point5": "Header and footer with placeholders, page numbers and bookmarks",
+      "point6": "Watermark on every page and basic password protection against casual opening",
+      "exampleTitle": "Example: product catalog as a PDF",
+      "example": "You want to send twelve product photos as a catalog. Select the images, click “PDF (selection)” and set 4 images per page. Under “Design Front Page” pick the “Portfolio” template and enter your company name. After “Export”, check that three image pages follow the cover page."
+    },
     "details": {
-      "title": "All Features at a Glance",
+      "title": "All features at a glance",
       "crop": {
         "title": "Cropping",
-        "text": "Crop images to predefined aspect ratios like 1:1, 16:9, or 4:3."
+        "text": "Crop the whole selection to 1:1, 16:9 or 2:3 in one step. In the single-image editor you crop freely or with 1:1, 4:3 and 16:9."
+      },
+      "resize": {
+        "title": "Resizing",
+        "text": "Exact, by percentage, by long edge or fitted. With “Don't enlarge”, smaller images stay unchanged."
       },
       "filters": {
-        "title": "Filters & Effects",
-        "text": "Brightness, contrast, saturation, hue, blur, and more."
+        "title": "Filters & presets",
+        "text": "Brightness, contrast, saturation, color temperature, vignette and more, plus presets such as B&W, Vintage or Matte."
       },
       "transform": {
-        "title": "Transformations",
-        "text": "Rotate, flip, and resize with aspect ratio lock."
+        "title": "Rotate, frame, shadow",
+        "text": "Rotate and flip the selection and add a border, rounded corners and a shadow."
       },
-      "pdf": {
-        "title": "PDF Designer",
-        "text": "Create PDFs with custom title pages, comment pages, and layouts."
+      "watermark": {
+        "title": "Watermark",
+        "text": "Text with font, color, opacity and rotation, in a corner, centered or tiled. Add a logo as PNG, JPG, WebP, AVIF or SVG on top."
+      },
+      "rename": {
+        "title": "Bulk renaming",
+        "text": "Enter a name or a pattern such as {'{name}'}_{'{n:000}'}_{'{date}'}. The preview shows the new file names before you click “Rename”."
+      },
+      "recipes": {
+        "title": "Recipes",
+        "text": "Save your editing steps under a name and apply them to your next image series with “Apply”. As a JSON file, recipes move to another device."
+      },
+      "save": {
+        "title": "Saving & ZIP",
+        "text": "Save as JPG, PNG or WebP, optionally with a maximum file size and EXIF data, or download the selection as a ZIP archive."
       },
       "svg": {
-        "title": "SVG Export",
-        "text": "Convert raster images to scalable vector graphics."
-      },
-      "i18n": {
-        "title": "Multilingual",
-        "text": "Available in German and English with automatic language detection."
+        "title": "SVG export",
+        "text": "Turns logos, icons and graphics with clear shapes into vectors. For this, the images go to our server."
       }
+    },
+    "steps": {
+      "title": "How to edit an image series",
+      "step1": {
+        "title": "Add images",
+        "text": "Click “Edit images”. Drag images or ZIP archives onto the drop area or use “Select Files” or “Select Folder”. Each image appears as a card."
+      },
+      "step2": {
+        "title": "Select and edit",
+        "text": "Click the cards you want to change. The toolbar rotates, flips, crops and renames. Batch editing opens filters, transformations, watermark and recipes, and every change shows up on the selection right away."
+      },
+      "step3": {
+        "title": "Export",
+        "text": "In the export bar, choose “Save As…” for JPG, PNG or WebP, “ZIP” for an archive, “PDF (selection)” or “PDF (all images)” for a document, or “SVG” for vector graphics."
+      }
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "q1": {
+        "question": "How many images can I edit at once?",
+        "answer": "There is no fixed limit; your device's memory sets it. Every image is kept in memory at full resolution, plus a copy of the original for resetting. A 12-megapixel photo takes about 100 MB this way. Split large photo series into batches and export each batch before loading the next."
+      },
+      "q2": {
+        "question": "Which images is SVG export good for?",
+        "answer": "For logos, icons, lettering and graphics with clear shapes. Vectorization breaks a photo into many color areas: fine detail is lost and the SVG is usually much larger than a JPG. For photos, use “Save As…” with JPG or WebP instead. Transparent areas turn white in the SVG."
+      },
+      "q3": {
+        "question": "What are recipes and how do they save time?",
+        "answer": "A recipe stores the filters, frame, shadow, watermark including logo and target size from batch editing, plus your most recently used export and rename settings. For your next series, select the images and click “Apply” on the recipe. Filters, frame and watermark take effect immediately. You apply the target size with “Apply resize”; export and rename are already set in their dialogs. A recipe does not store cropping."
+      },
+      "q4": {
+        "question": "Are my images uploaded to a server?",
+        "answer": "Only for SVG export. Editing, saving and ZIP and PDF export run locally in your browser. For “SVG”, the tool sends the edited images as PNG to the KodiniTools server, which converts them to vector graphics and sends them back. Images over 20 MB are skipped."
+      },
+      "q5": {
+        "question": "Is my work kept after I close the tab?",
+        "answer": "Yes, your image series stays stored in the browser and is back the next time you open the tool. In a private window or after clearing browser data it is lost, so save your results in good time."
+      },
+      "more": "All questions and answers"
     },
     "app": {
       "title": "Ready to Start?",
       "subtitle": "Drag your images into the area below or click to upload."
     },
+    "closing": {
+      "title": "Ready for your image series?",
+      "subtitle": "Open the app and drag your images onto the drop area.",
+      "cta": "Edit images"
+    },
     "tools": {
-      "title": "Discover More KodiniTools",
-      "subtitle": "Use our free browser tools for all your image editing needs.",
-      "cta": "Open Tool",
+      "title": "Discover more KodiniTools",
+      "subtitle": "After an export, the tool offers to take up to 20 images straight into one of these tools. They are scaled down to at most 1200 px for this. For full resolution, open your exported files there.",
+      "cta": "Open tool",
       "converter": {
         "title": "Image Converter",
-        "description": "Convert images between PNG, JPEG, WebP and more formats - fast and directly in your browser."
+        "description": "Convert images to other formats, for example HEIC to JPG or PNG to WebP, and compress them."
       },
       "collage": {
-        "title": "Collage Maker",
-        "description": "Create custom photo collages with flexible layouts, borders, and backgrounds."
+        "title": "Photo Collage",
+        "description": "Arrange several photos in a layout and add text."
       },
       "colorExtractor": {
-        "title": "Color Extractor",
-        "description": "Extract color palettes from your images and export the values as HEX, RGB, or HSL."
+        "title": "Kodini Color Extractor",
+        "description": "Create a color palette from an image and export the values as HEX, RGB or HSL."
       }
     }
   },
@@ -1207,11 +1276,11 @@
         "description": "Convert images between PNG, JPEG, WebP and more."
       },
       "collage": {
-        "title": "Collage Maker",
+        "title": "Photo Collage",
         "description": "Create photo collages with flexible layouts."
       },
       "colorExtractor": {
-        "title": "Color Extractor",
+        "title": "Kodini Color Extractor",
         "description": "Extract color palettes from your images."
       }
     },

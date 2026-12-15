@@ -25,7 +25,7 @@
     "structured": {
       "name": "Bilderserie Bearbeiten",
       "alternateName": ["Batch-Bildbearbeitung", "Bilder-Batchbearbeitung"],
-      "description": "Kostenlose Web-App zur Stapelverarbeitung von Bildern: mehrere Bilder gleichzeitig verkleinern, umbenennen, mit Filtern und Wasserzeichen versehen und als ZIP, PDF, SVG, JPG, PNG oder WebP exportieren. Alles läuft lokal im Browser, ohne Upload auf einen Server.",
+      "description": "Kostenlose Web-App zur Stapelverarbeitung von Bildern: mehrere Bilder gleichzeitig verkleinern, umbenennen, mit Filtern und Wasserzeichen versehen und als ZIP, PDF, SVG, JPG, PNG oder WebP exportieren. Bearbeitung sowie ZIP- und PDF-Export laufen lokal im Browser, nur der SVG-Export nutzt einen Server.",
       "featureList": [
         "Mehrere Bilder gleichzeitig bearbeiten",
         "Größe ändern: exakt, in Prozent, nach langer Kante oder eingepasst",
@@ -38,7 +38,7 @@
         "ZIP-Download und ZIP-Import",
         "PDF-Export mit Designer für Start- und Kommentarseiten",
         "SVG-Export durch Vektorisierung",
-        "Lokale Verarbeitung im Browser, kein Upload"
+        "Lokale Verarbeitung im Browser, Upload nur für SVG-Export"
       ],
       "breadcrumb": {
         "root": "KodiniTools",
@@ -58,61 +58,125 @@
       "articles": "Blog"
     },
     "hero": {
-      "titleLead": "Mehrere Bilder gleichzeitig bearbeiten –",
-      "titleAccent": "direkt im Browser",
-      "subtitle": "Bearbeiten, konvertieren und exportieren Sie beliebig viele Bilder gleichzeitig. Vollständig lokal, 100% privat, keine Server-Uploads.",
-      "cta": "Jetzt starten",
+      "titleLead": "Bilderserie bearbeiten –",
+      "titleAccent": "mehrere Bilder gleichzeitig anpassen und konvertieren",
+      "subtitle": "Bearbeite, verkleinere, benenne um und exportiere ganze Bilderserien in einem Durchgang, direkt im Browser. Speichere deine Einstellungen als Rezept für wiederkehrende Aufgaben und exportiere deine Serie als ZIP-Archiv, als PDF mit eigener Titelseite oder als SVG.",
+      "facts": "Kostenlos und ohne Anmeldung · Bearbeitung, ZIP und PDF lokal im Browser · SVG-Export über unseren Server",
+      "cta": "Bilder bearbeiten",
       "previewAlt": "Vorschau der App: sechs ausgewählte Bilder mit Wasserzeichen, Stapelbearbeitung und Export-Leiste"
     },
     "features": {
       "privacy": {
-        "title": "Absolute Privatsphäre",
-        "description": "Alle Ihre Bilder werden ausschließlich lokal in Ihrem Browser verarbeitet. Keine Daten verlassen jemals Ihren Computer.",
-        "point1": "Keine Server-Uploads",
-        "point2": "Kein Tracking",
-        "point3": "Daten bleiben auf Ihrem Gerät"
+        "title": "Lokal in deinem Browser",
+        "description": "Bearbeiten, Speichern sowie ZIP- und PDF-Export laufen auf deinem Gerät. Dafür lädst du keine Bilder hoch.",
+        "point1": "Kein Upload für Bearbeitung, ZIP und PDF",
+        "point2": "Nur der SVG-Export sendet Bilder an unseren Server",
+        "point3": "Deine Serie bleibt im Browser, bis du sie entfernst"
       },
       "batch": {
-        "title": "Stapelverarbeitung",
-        "description": "Bearbeiten Sie Hunderte von Bildern mit wenigen Klicks. Alle Operationen können auf mehrere Bilder gleichzeitig angewendet werden.",
-        "point1": "Massenumbenennung",
-        "point2": "Batch-Filter & Effekte",
-        "point3": "Drag & Drop Sortierung"
+        "title": "Stapelbearbeitung",
+        "description": "Wähle die Bilder aus, die du ändern willst. Filter, Rahmen und Wasserzeichen wirken sofort auf die ganze Auswahl, und „Rückgängig“ holt den vorigen Stand zurück.",
+        "point1": "Umbenennen mit Muster und Nummerierung",
+        "point2": "Filter, Presets und Wasserzeichen für alle",
+        "point3": "Reihenfolge per Drag & Drop"
       },
       "export": {
-        "title": "Flexible Exportoptionen",
-        "description": "Exportieren Sie Ihre Bilder in zahlreichen Formaten. Vom PDF mit Designer bis zur SVG-Vektorkonvertierung.",
-        "point1": "PDF mit Titelseiten-Designer",
-        "point2": "ZIP-Archive mit Komprimierung",
-        "point3": "SVG-Vektorkonvertierung"
+        "title": "Export nach Bedarf",
+        "description": "Speichere als JPG, PNG oder WebP, packe alles in ein ZIP-Archiv oder stelle ein PDF mit eigener Titelseite zusammen.",
+        "point1": "Maximale Dateigröße pro Bild (JPG, WebP)",
+        "point2": "ZIP-Archiv mit eigenem Dateinamen",
+        "point3": "SVG-Vektorisierung für Logos und Grafiken"
       }
+    },
+    "pdf": {
+      "title": "PDF-Designer: aus deiner Bilderserie wird ein Dokument",
+      "text": "Mit „PDF (Auswahl)“ oder „PDF (alle Bilder)“ öffnest du die PDF-Einstellungen. Dort legst du Seitenformat, Ausrichtung und Bilder pro Seite fest. Im Designer gestaltest du eine eigene Startseite und mehrere Kommentarseiten, ähnlich wie in einem Layoutprogramm.",
+      "point1": "Startseite und mehrseitige Kommentarseiten mit Texten, Bildern, Rechtecken, Kreisen und Linien",
+      "point2": "Vorlagen Fotobuch, Bericht, Portfolio, Notiz und Zwei Spalten, dazu eigene Vorlagen",
+      "point3": "Bilder aus deiner Serie direkt auf eine Seite übernehmen",
+      "point4": "1, 2, 4, 6 oder 9 Bilder pro Seite in A4, A5, A3, US Letter, Quadrat oder eigenem Format",
+      "point5": "Kopf- und Fußzeile mit Platzhaltern, Seitenzahlen und Lesezeichen",
+      "point6": "Wasserzeichen auf allen Seiten und einfacher Passwortschutz gegen zufälliges Öffnen",
+      "exampleTitle": "Beispiel: Produktkatalog als PDF",
+      "example": "Du willst zwölf Produktfotos als Katalog verschicken. Wähle die Bilder aus, klicke auf „PDF (Auswahl)“ und stelle 4 Bilder pro Seite ein. Unter „Startseite gestalten“ wählst du die Vorlage „Portfolio“ und trägst deinen Firmennamen ein. Nach „Exportieren“ prüfst du, ob auf die Startseite drei Bildseiten folgen."
     },
     "details": {
       "title": "Alle Funktionen im Überblick",
       "crop": {
         "title": "Zuschneiden",
-        "text": "Schneiden Sie Bilder auf vordefinierte Seitenverhältnisse wie 1:1, 16:9 oder 4:3 zu."
+        "text": "Schneide die ganze Auswahl in einem Schritt auf 1:1, 16:9 oder 2:3 zu. Im Einzel-Editor wählst du den Ausschnitt frei oder mit 1:1, 4:3 und 16:9."
+      },
+      "resize": {
+        "title": "Größe ändern",
+        "text": "Exakt, in Prozent, nach langer Kante oder eingepasst. Mit „Nicht vergrößern“ bleiben kleinere Bilder unverändert."
       },
       "filters": {
-        "title": "Filter & Effekte",
-        "text": "Helligkeit, Kontrast, Sättigung, Farbton, Weichzeichner und mehr."
+        "title": "Filter & Presets",
+        "text": "Helligkeit, Kontrast, Sättigung, Farbtemperatur, Vignette und mehr, dazu Presets wie S/W, Vintage oder Matt."
       },
       "transform": {
-        "title": "Transformationen",
-        "text": "Drehen, Spiegeln und Größe ändern mit Seitenverhältnis-Sperre."
+        "title": "Drehen, Rahmen, Schatten",
+        "text": "Drehe und spiegle die Auswahl und ergänze Rand, abgerundete Ecken und Schatten."
       },
-      "pdf": {
-        "title": "PDF-Designer",
-        "text": "Erstellen Sie PDFs mit eigenen Titelseiten, Kommentarseiten und Layouts."
+      "watermark": {
+        "title": "Wasserzeichen",
+        "text": "Text mit Schriftart, Farbe, Deckkraft und Drehung, in einer Ecke, mittig oder als Kachel. Zusätzlich ein Logo als PNG, JPG, WebP, AVIF oder SVG."
+      },
+      "rename": {
+        "title": "Massenumbenennung",
+        "text": "Gib einen Namen oder ein Muster wie {'{name}'}_{'{n:000}'}_{'{date}'} vor. Die Vorschau zeigt die neuen Dateinamen, bevor du auf „Umbenennen“ klickst."
+      },
+      "recipes": {
+        "title": "Rezepte",
+        "text": "Speichere deine Bearbeitungskette unter einem Namen und wende sie bei der nächsten Bilderserie mit „Anwenden“ an. Als JSON-Datei nimmst du Rezepte auf ein anderes Gerät mit."
+      },
+      "save": {
+        "title": "Speichern & ZIP",
+        "text": "Speichere als JPG, PNG oder WebP, auf Wunsch mit maximaler Dateigröße und EXIF-Daten, oder lade die Auswahl als ZIP-Archiv herunter."
       },
       "svg": {
         "title": "SVG-Export",
-        "text": "Konvertieren Sie Rasterbilder in skalierbare Vektorgrafiken."
-      },
-      "i18n": {
-        "title": "Mehrsprachig",
-        "text": "Verfügbar in Deutsch und Englisch mit automatischer Spracherkennung."
+        "text": "Wandelt Logos, Icons und Grafiken mit klaren Flächen in Vektoren um. Dafür gehen die Bilder an unseren Server."
       }
+    },
+    "steps": {
+      "title": "So bearbeitest du eine Bilderserie",
+      "step1": {
+        "title": "Bilder hinzufügen",
+        "text": "Klicke auf „Bilder bearbeiten“. Ziehe Bilder oder ZIP-Archive in die Ablagefläche oder nutze „Dateien auswählen“ oder „Ordner auswählen“. Jedes Bild erscheint als Karte."
+      },
+      "step2": {
+        "title": "Auswählen und bearbeiten",
+        "text": "Klicke auf die Karten, die du ändern willst. Über die Werkzeugleiste drehst, spiegelst, schneidest zu und benennst um. Die Stapelbearbeitung öffnet Filter, Transformationen, Wasserzeichen und Rezepte, und jede Änderung erscheint sofort auf der Auswahl."
+      },
+      "step3": {
+        "title": "Exportieren",
+        "text": "In der Export-Leiste wählst du „Speichern…“ für JPG, PNG oder WebP, „ZIP“ für ein Archiv, „PDF (Auswahl)“ oder „PDF (alle Bilder)“ für ein Dokument oder „SVG“ für Vektorgrafiken."
+      }
+    },
+    "faq": {
+      "title": "Häufige Fragen",
+      "q1": {
+        "question": "Wie viele Bilder kann ich gleichzeitig bearbeiten?",
+        "answer": "Es gibt keine feste Obergrenze, die Grenze setzt der Arbeitsspeicher deines Geräts. Jedes Bild liegt in voller Auflösung im Speicher, dazu eine Kopie des Originals zum Zurücksetzen. Ein Foto mit 12 Megapixeln belegt so etwa 100 MB. Teile große Fotoserien deshalb in Pakete auf und exportiere jedes Paket, bevor du das nächste lädst."
+      },
+      "q2": {
+        "question": "Für welche Bilder eignet sich der SVG-Export?",
+        "answer": "Für Logos, Icons, Schriftzüge und Grafiken mit klaren Flächen. Ein Foto zerlegt die Vektorisierung in viele Farbflächen: Feine Details gehen verloren und die SVG wird meist deutlich größer als ein JPG. Für Fotos wähle deshalb „Speichern…“ mit JPG oder WebP. Transparente Bereiche werden in der SVG weiß."
+      },
+      "q3": {
+        "question": "Was sind Rezepte und wie spare ich damit Zeit?",
+        "answer": "Ein Rezept speichert Filter, Rahmen, Schatten, Wasserzeichen samt Logo und die Zielgröße aus der Stapelbearbeitung, dazu deine zuletzt verwendeten Export- und Umbenennen-Einstellungen. Wähle bei der nächsten Serie die Bilder aus und klicke beim Rezept auf „Anwenden“. Filter, Rahmen und Wasserzeichen wirken sofort. Die Zielgröße übernimmst du mit „Größe anwenden“, Export und Umbenennen sind im jeweiligen Dialog schon eingestellt. Den Zuschnitt speichert ein Rezept nicht."
+      },
+      "q4": {
+        "question": "Werden meine Bilder auf einen Server hochgeladen?",
+        "answer": "Nur beim SVG-Export. Bearbeiten, Speichern sowie ZIP- und PDF-Export laufen lokal in deinem Browser. Für „SVG“ sendet das Tool die bearbeiteten Bilder als PNG an den KodiniTools-Server, der sie in Vektorgrafiken umwandelt und zurückschickt. Bilder über 20 MB überspringt es dabei."
+      },
+      "q5": {
+        "question": "Bleibt meine Arbeit nach dem Schließen erhalten?",
+        "answer": "Ja, deine Bilderserie bleibt im Browser gespeichert und ist beim nächsten Öffnen wieder da. In einem privaten Fenster oder nach dem Löschen der Browserdaten geht sie verloren. Speichere deine Ergebnisse deshalb rechtzeitig."
+      },
+      "more": "Alle Fragen und Antworten"
     },
     "app": {
       "title": "Bereit zum Starten?",
@@ -120,20 +184,25 @@
     },
     "tools": {
       "title": "Weitere KodiniTools entdecken",
-      "subtitle": "Nutzen Sie unsere kostenlosen Browser-Tools für alle Ihre Bildbearbeitungs-Aufgaben.",
-      "cta": "Tool oeffnen",
+      "subtitle": "Nach einem Export bietet dir das Tool an, bis zu 20 Bilder direkt in eines dieser Werkzeuge mitzunehmen. Sie werden dafür auf höchstens 1200 px verkleinert. Für volle Auflösung öffnest du dort deine exportierten Dateien.",
+      "cta": "Tool öffnen",
       "converter": {
         "title": "Bildkonverter",
-        "description": "Konvertieren Sie Bilder zwischen PNG, JPEG, WebP und weiteren Formaten - schnell und direkt im Browser."
+        "description": "Wandle Bilder in andere Formate um, zum Beispiel HEIC in JPG oder PNG in WebP, und komprimiere sie."
       },
       "collage": {
-        "title": "Collage Maker",
-        "description": "Erstellen Sie individuelle Fotocollagen mit flexiblen Layouts, Rahmen und Hintergruenden."
+        "title": "Fotocollage",
+        "description": "Ordne mehrere Fotos in einem Layout an und ergänze Texte."
       },
       "colorExtractor": {
-        "title": "Color Extractor",
-        "description": "Extrahieren Sie Farbpaletten aus Ihren Bildern und exportieren Sie die Werte als HEX, RGB oder HSL."
+        "title": "Kodini Farbextraktor",
+        "description": "Erstelle eine Farbpalette aus einem Bild und exportiere die Werte als HEX, RGB oder HSL."
       }
+    },
+    "closing": {
+      "title": "Bereit für deine Bilderserie?",
+      "subtitle": "Öffne die App und ziehe deine Bilder in die Ablagefläche.",
+      "cta": "Bilder bearbeiten"
     }
   },
   "blog": {
@@ -1207,11 +1276,11 @@
         "description": "Bilder zwischen PNG, JPEG, WebP und mehr konvertieren."
       },
       "collage": {
-        "title": "Collage Maker",
+        "title": "Fotocollage",
         "description": "Fotocollagen mit flexiblen Layouts erstellen."
       },
       "colorExtractor": {
-        "title": "Color Extractor",
+        "title": "Kodini Farbextraktor",
         "description": "Farbpaletten aus Bildern extrahieren."
       }
     },
