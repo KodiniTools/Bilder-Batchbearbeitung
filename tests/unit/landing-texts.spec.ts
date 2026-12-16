@@ -36,7 +36,7 @@ async function mountLanding(locale: 'de' | 'en' = 'de') {
 }
 
 describe('Startseite: Texte', () => {
-  it('zeigt 3 Schritte, 9 Funktionskarten und 4 Fragen', async () => {
+  it('zeigt 3 Schritte, 9 Funktionskarten und 5 Fragen', async () => {
     const wrapper = await mountLanding()
     expect(wrapper.findAll('.steps-list > li')).toHaveLength(3)
     const details = wrapper.findAll('.detail-item h3').map((h) => h.text())
@@ -54,11 +54,12 @@ describe('Startseite: Texte', () => {
       de.faq.q10.question,
       de.faq.q11.question,
       de.faq.q12.question,
+      de.faq.q7.question,
     ])
     expect(wrapper.get('.landing-faq-more a').attributes('href')).toBe('/faq')
     // aufklappbar: natives details/summary, anfangs geschlossen
     const items = wrapper.findAll('details.landing-faq-item')
-    expect(items).toHaveLength(4)
+    expect(items).toHaveLength(5)
     for (const item of items) {
       expect(item.attributes('open')).toBeUndefined()
       expect(item.find('summary h3').exists()).toBe(true)
@@ -75,7 +76,13 @@ describe('Startseite: Texte', () => {
 
   it('die Startseiten-Fragen enthalten kein HTML (werden als Text ausgegeben)', () => {
     for (const messages of [de, en]) {
-      for (const q of [messages.faq.q9, messages.faq.q10, messages.faq.q11, messages.faq.q12]) {
+      for (const q of [
+        messages.faq.q7,
+        messages.faq.q9,
+        messages.faq.q10,
+        messages.faq.q11,
+        messages.faq.q12,
+      ]) {
         expect(q.answer).not.toMatch(/[<>]/)
       }
     }
@@ -119,7 +126,8 @@ describe('Sprachdateien', () => {
   it('behauptet nirgends „kein Upload“, ohne den SVG-Export auszunehmen', () => {
     for (const messages of [de, en]) {
       const claims = [
-        messages.landing.features.privacy.description,
+        messages.landing.features.privacy.point2,
+        messages.landing.hero.facts,
         messages.faq.privacy.text,
         messages.faq.q12.answer,
         messages.blog.intro.p2,

@@ -10,23 +10,24 @@ const router = useRouter()
 
 const theme = ref<'light' | 'dark'>('light')
 
-/** Karten unter „Alle Funktionen im Überblick" (landing.details.*) */
-const DETAIL_KEYS = [
+/** Reihenfolge der Karten unter „Alle Funktionen im Überblick“ (Schlüssel in landing.details) */
+const detailKeys = [
   'crop',
+  'resize',
   'filters',
   'transform',
   'watermark',
   'rename',
   'recipes',
-  'pdf',
+  'save',
   'svg',
-  'i18n',
 ] as const
 
-const STEP_KEYS = ['step1', 'step2', 'step3'] as const
-
-/** Fragen aus faq.q*, die auch auf der Startseite stehen (reiner Text, kein HTML) */
-const LANDING_FAQ_QUESTIONS = [9, 10, 11, 12] as const
+/**
+ * Fragen aus faq.q*, die auch auf der Startseite stehen (reiner Text, kein HTML).
+ * Die Texte gibt es nur einmal, die FAQ-Seite zeigt dieselben Einträge.
+ */
+const LANDING_FAQ_QUESTIONS = [9, 10, 11, 12, 7] as const
 
 const goToApp = () => {
   router.push('/app')
@@ -126,6 +127,7 @@ onMounted(() => {
             <span class="hero-title__accent">{{ t('landing.hero.titleAccent') }}</span>
           </h1>
           <p class="hero-subtitle">{{ t('landing.hero.subtitle') }}</p>
+          <p class="hero-facts">{{ t('landing.hero.facts') }}</p>
           <button class="hero-cta" @click="goToApp">{{ t('landing.hero.cta') }}</button>
         </div>
 
@@ -170,18 +172,22 @@ onMounted(() => {
       </div>
     </section>
 
-    <!-- 3-Schritte-Anleitung -->
-    <section class="steps-section" aria-labelledby="landing-steps-title">
-      <div class="details-container">
-        <h2 id="landing-steps-title" class="section-title">{{ t('landing.steps.title') }}</h2>
-
-        <ol class="steps-list">
-          <li v-for="(key, index) in STEP_KEYS" :key="key" class="step-item">
-            <span class="step-number" aria-hidden="true">{{ index + 1 }}</span>
-            <h3>{{ t(`landing.steps.${key}.title`) }}</h3>
-            <p>{{ t(`landing.steps.${key}.text`) }}</p>
-          </li>
-        </ol>
+    <!-- PDF-Designer als Highlight -->
+    <section class="pdf-section" aria-labelledby="landing-pdf-title">
+      <div class="pdf-container">
+        <div class="pdf-copy">
+          <h2 id="landing-pdf-title" class="section-title pdf-title">
+            {{ t('landing.pdf.title') }}
+          </h2>
+          <p class="pdf-text">{{ t('landing.pdf.text') }}</p>
+          <ul class="feature-list pdf-list">
+            <li v-for="n in 6" :key="n">{{ t(`landing.pdf.point${n}`) }}</li>
+          </ul>
+        </div>
+        <aside class="pdf-example">
+          <h3 class="pdf-example__title">{{ t('landing.pdf.exampleTitle') }}</h3>
+          <p>{{ t('landing.pdf.example') }}</p>
+        </aside>
       </div>
     </section>
 
@@ -191,7 +197,7 @@ onMounted(() => {
         <h2 class="section-title">{{ t('landing.details.title') }}</h2>
 
         <div class="details-grid">
-          <div v-for="key in DETAIL_KEYS" :key="key" class="detail-item">
+          <div v-for="key in detailKeys" :key="key" class="detail-item">
             <h3>{{ t(`landing.details.${key}.title`) }}</h3>
             <p>{{ t(`landing.details.${key}.text`) }}</p>
           </div>
@@ -199,11 +205,24 @@ onMounted(() => {
       </div>
     </section>
 
-    <!-- FAQ: Auszug, alle Fragen stehen auf /faq -->
-    <section class="landing-faq-section" aria-labelledby="landing-faq-title">
-      <div class="details-container">
-        <h2 id="landing-faq-title" class="section-title">{{ t('landing.faq.title') }}</h2>
+    <!-- Schritt-für-Schritt-Anleitung -->
+    <section class="steps-section" aria-labelledby="landing-steps-title">
+      <div class="steps-container">
+        <h2 id="landing-steps-title" class="section-title">{{ t('landing.steps.title') }}</h2>
+        <ol class="steps-list">
+          <li v-for="n in 3" :key="n" class="step-item">
+            <span class="step-number" aria-hidden="true">{{ n }}</span>
+            <h3>{{ t(`landing.steps.step${n}.title`) }}</h3>
+            <p>{{ t(`landing.steps.step${n}.text`) }}</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
+    <!-- FAQ -->
+    <section id="faq" class="faq-section" aria-labelledby="landing-faq-title">
+      <div class="faq-container">
+        <h2 id="landing-faq-title" class="section-title">{{ t('landing.faq.title') }}</h2>
         <div class="landing-faq-list">
           <details v-for="i in LANDING_FAQ_QUESTIONS" :key="i" class="landing-faq-item">
             <summary>
@@ -212,9 +231,10 @@ onMounted(() => {
             <p>{{ t(`faq.q${i}.answer`) }}</p>
           </details>
         </div>
-
-        <p class="landing-faq-more">
-          <RouterLink to="/faq">{{ t('landing.faq.more') }} &rarr;</RouterLink>
+        <p class="faq-more landing-faq-more">
+          <RouterLink to="/faq" class="faq-more__link">
+            {{ t('landing.faq.more') }} &rarr;
+          </RouterLink>
         </p>
       </div>
     </section>
@@ -251,6 +271,15 @@ onMounted(() => {
             <span class="tool-link">{{ t('landing.tools.cta') }} &rarr;</span>
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- Abschluss mit zweitem Startlink -->
+    <section class="closing-section">
+      <div class="closing-container">
+        <h2 class="section-title closing-title">{{ t('landing.closing.title') }}</h2>
+        <p class="closing-text">{{ t('landing.closing.subtitle') }}</p>
+        <button class="hero-cta" @click="goToApp">{{ t('landing.closing.cta') }}</button>
       </div>
     </section>
   </div>
@@ -381,7 +410,7 @@ a.nav-link {
 .hero-subtitle {
   font-size: clamp(1rem, 2vw, 1.25rem);
   color: var(--muted);
-  max-width: 760px;
+  max-width: 600px;
   margin: 0 auto var(--space-5);
   line-height: 1.6;
 }
@@ -537,68 +566,122 @@ a.nav-link {
   line-height: 1.5;
 }
 
-/* 3-Schritte-Anleitung */
-.steps-section {
-  padding: var(--space-5) 0 var(--space-6);
+/* Faktenzeile unter dem Einstiegstext */
+.hero-facts {
+  margin: calc(-1 * var(--space-3)) 0 var(--space-5);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
+/* Neue Abschnitte: gleiche Breite wie die übrigen Container */
+.pdf-container,
+.steps-container,
+.faq-container,
+.closing-container {
+  max-width: var(--batch-page-width, 1200px);
+  margin: 0 auto;
+  padding: 0 var(--batch-page-gutter, var(--space-5));
+}
+
+/* PDF-Designer */
+.pdf-section,
+.steps-section,
+.faq-section,
+.closing-section {
+  padding: var(--batch-section-space, var(--space-5)) 0;
+}
+
+.pdf-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.pdf-title {
+  text-align: start;
+  margin-bottom: var(--space-4);
+}
+
+.pdf-text {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0 0 var(--space-4);
+}
+
+.pdf-example {
+  padding: var(--space-5);
+  border: 1px solid var(--ds-border, var(--glass-border));
+  border-radius: var(--ds-radius-lg, var(--radius-2xl));
+  background: var(--batch-card-gradient, var(--glass-bg));
+}
+
+.pdf-example__title {
+  font-size: 1.1rem;
+  margin: 0 0 var(--space-3);
+  color: var(--text);
+}
+
+.pdf-example p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* Schritt-für-Schritt */
 .steps-list {
   list-style: none;
-  margin: 0;
   padding: 0;
+  margin: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
 }
 
 .step-item {
   padding: var(--space-5);
-  border-radius: var(--radius-2xl);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  text-align: center;
+  border: 1px solid var(--ds-border, var(--glass-border));
+  border-radius: var(--ds-radius-lg, var(--radius-xl));
+  background: var(--batch-card-gradient, var(--glass-bg));
 }
 
 .step-number {
   display: inline-grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 2rem;
+  height: 2rem;
   margin-bottom: var(--space-3);
   border-radius: 50%;
-  border: 1px solid var(--batch-action-border, transparent);
   background: var(--batch-action-fill) var(--batch-action-grad);
   color: var(--batch-on-action);
-  text-shadow: var(--batch-action-contour, none);
-  font-size: 1.1rem;
+  font-size: 0.95rem;
 }
 
-.step-item h3,
-.landing-faq-item h3 {
+.step-item h3 {
   font-size: 1.1rem;
-  font-weight: 600;
   margin: 0 0 var(--space-2);
   color: var(--text);
 }
 
-.step-item p,
-.landing-faq-item p {
-  font-size: 0.95rem;
-  color: var(--muted);
+.step-item p {
   margin: 0;
+  font-size: 0.9rem;
   line-height: 1.6;
+  color: var(--muted);
 }
 
-/* FAQ-Auszug */
-.landing-faq-section {
-  padding: var(--space-6) 0 var(--space-5);
+/* FAQ */
+.faq-section {
+  background: var(--batch-details-bg, var(--panel));
+  border-top: 1px solid var(--ds-border, var(--glass-border));
+  border-bottom: 1px solid var(--ds-border, var(--glass-border));
 }
 
 .landing-faq-list {
   display: grid;
   gap: var(--space-3);
-  max-width: 860px;
-  margin-inline: auto;
 }
 
 .landing-faq-item {
@@ -614,7 +697,6 @@ a.nav-link {
   gap: var(--space-4);
   min-height: 44px;
   padding: var(--space-4) var(--space-5);
-  border-radius: inherit;
   cursor: pointer;
   list-style: none;
 }
@@ -636,6 +718,9 @@ a.nav-link {
 
 .landing-faq-item summary h3 {
   margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
 }
 
 /* Pfeil: zeigt nach unten, geöffnet nach oben */
@@ -660,19 +745,37 @@ a.nav-link {
 }
 
 .landing-faq-item > p {
+  margin: 0;
   padding: 0 var(--space-5) var(--space-5);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
 }
 
-.landing-faq-more {
-  margin: var(--space-5) 0 0;
+.faq-more {
+  max-width: 820px;
+  margin: var(--space-5) auto 0;
+}
+
+.faq-more__link {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Abschluss */
+.closing-container {
   text-align: center;
 }
 
-.landing-faq-more a {
-  color: var(--text);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.closing-title {
+  margin-bottom: var(--space-3);
+}
+
+.closing-text {
+  color: var(--muted);
+  margin: 0 0 var(--space-5);
+  line-height: 1.6;
 }
 
 /* Related Tools Section */
@@ -799,13 +902,14 @@ a.nav-link {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .pdf-container,
+  .steps-list {
+    grid-template-columns: 1fr;
+  }
+
   .tools-grid {
     grid-template-columns: 1fr;
     gap: var(--space-4);
-  }
-
-  .steps-list {
-    grid-template-columns: 1fr;
   }
 
   .tool-card {
@@ -857,7 +961,11 @@ a.nav-link {
     padding: var(--space-6) 0;
   }
 
-  .tools-container {
+  .tools-container,
+  .pdf-container,
+  .steps-container,
+  .faq-container,
+  .closing-container {
     padding: 0 var(--space-3);
   }
 
