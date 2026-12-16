@@ -619,6 +619,17 @@ a.nav-link {
   list-style: none;
 }
 
+/* Fokusring folgt der abgerundeten Karte statt als Rechteck über die Ecken zu ragen */
+.landing-faq-item summary:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.landing-faq-item:has(> summary:focus-visible) {
+  outline: var(--batch-focus-outline);
+  outline-offset: 2px;
+}
+
 .landing-faq-item summary::-webkit-details-marker {
   display: none;
 }
