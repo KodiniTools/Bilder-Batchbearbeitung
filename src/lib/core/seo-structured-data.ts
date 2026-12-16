@@ -9,7 +9,7 @@ import { routeSeoConfig, routeUrls, SEO_BASE_URL, type SeoLocale } from './seo-r
 export type SeoMessages = Record<string, unknown>
 
 /** Anzahl der Fragen auf der FAQ-Seite (src/views/FaqPage.vue) */
-export const FAQ_QUESTION_COUNT = 8
+export const FAQ_QUESTION_COUNT = 12
 
 const SITE_URL = 'https://kodinitools.com'
 const SITE_HOME: Record<SeoLocale, string> = { de: `${SITE_URL}/`, en: `${SITE_URL}/en/` }

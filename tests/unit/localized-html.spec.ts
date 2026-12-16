@@ -151,7 +151,7 @@ describe('localized-html', () => {
 
     const [faq] = ofType(render('seo/faq.de.html'), 'FAQPage')
     const questions = faq?.mainEntity as { name: string; acceptedAnswer: { text: string } }[]
-    expect(questions).toHaveLength(8)
+    expect(questions).toHaveLength(12)
     expect(questions[0]?.name).toBe(de.faq.q1.question)
     expect(questions[4]?.acceptedAnswer.text).toBe(de.faq.q5.answer)
     for (const q of questions) {
