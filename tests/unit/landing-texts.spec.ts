@@ -56,6 +56,13 @@ describe('Startseite: Texte', () => {
       de.faq.q12.question,
     ])
     expect(wrapper.get('.landing-faq-more a').attributes('href')).toBe('/faq')
+    // aufklappbar: natives details/summary, anfangs geschlossen
+    const items = wrapper.findAll('details.landing-faq-item')
+    expect(items).toHaveLength(4)
+    for (const item of items) {
+      expect(item.attributes('open')).toBeUndefined()
+      expect(item.find('summary h3').exists()).toBe(true)
+    }
     wrapper.unmount()
   })
 

@@ -205,10 +205,12 @@ onMounted(() => {
         <h2 id="landing-faq-title" class="section-title">{{ t('landing.faq.title') }}</h2>
 
         <div class="landing-faq-list">
-          <div v-for="i in LANDING_FAQ_QUESTIONS" :key="i" class="landing-faq-item">
-            <h3>{{ t(`faq.q${i}.question`) }}</h3>
+          <details v-for="i in LANDING_FAQ_QUESTIONS" :key="i" class="landing-faq-item">
+            <summary>
+              <h3>{{ t(`faq.q${i}.question`) }}</h3>
+            </summary>
             <p>{{ t(`faq.q${i}.answer`) }}</p>
-          </div>
+          </details>
         </div>
 
         <p class="landing-faq-more">
@@ -594,15 +596,60 @@ a.nav-link {
 
 .landing-faq-list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-4);
+  gap: var(--space-3);
+  max-width: 860px;
+  margin-inline: auto;
 }
 
 .landing-faq-item {
-  padding: var(--space-5);
   border-radius: var(--radius-xl);
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
+}
+
+.landing-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 44px;
+  padding: var(--space-4) var(--space-5);
+  border-radius: inherit;
+  cursor: pointer;
+  list-style: none;
+}
+
+.landing-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.landing-faq-item summary h3 {
+  margin: 0;
+}
+
+/* Pfeil: zeigt nach unten, geöffnet nach oben */
+.landing-faq-item summary::after {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-right: 2px solid var(--text);
+  border-bottom: 2px solid var(--text);
+  transform: translateY(-3px) rotate(45deg);
+}
+
+.landing-faq-item[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.landing-faq-item summary:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.landing-faq-item > p {
+  padding: 0 var(--space-5) var(--space-5);
 }
 
 .landing-faq-more {
@@ -746,8 +793,7 @@ a.nav-link {
     gap: var(--space-4);
   }
 
-  .steps-list,
-  .landing-faq-list {
+  .steps-list {
     grid-template-columns: 1fr;
   }
 
