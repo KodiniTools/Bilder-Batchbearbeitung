@@ -24,10 +24,7 @@ const jsonLd = (html: string): Record<string, unknown>[] =>
   )
 const ofType = (html: string, type: string) => jsonLd(html).filter((d) => d['@type'] === type)
 
-const render = (fileName: string) => {
-  const { meta } = page(fileName)
-  return meta ? localizeHtml(indexHtml, meta) : indexHtml
-}
+const render = (fileName: string) => localizeHtml(indexHtml, page(fileName).meta)
 
 describe('localized-html', () => {
   it('erzeugt je Route und Sprache eine Datei', () => {
@@ -71,8 +68,23 @@ describe('localized-html', () => {
     )
   })
 
-  it('deutsche Startseite bleibt identisch zur index.html', () => {
-    expect(page('seo/home.de.html').meta).toBeNull()
+  it('deutsche Startseite = index.html plus statischer Seitentext', () => {
+    const html = render('seo/home.de.html')
+    const withoutBody = html.replace(/<main class="seo-static">[\s\S]*?<\/main>/, '')
+    expect(withoutBody).toBe(
+      setStructuredData(indexHtml, page('seo/home.de.html').meta.structuredData)
+    )
+  })
+
+  it('nur die Startseite trägt statischen Seitentext, in beiden Sprachen', () => {
+    for (const p of pages) {
+      const html = localizeHtml(indexHtml, p.meta)
+      const isHome = p.fileName.startsWith('seo/home.')
+      expect(html.includes('<main class="seo-static">'), p.fileName).toBe(isHome)
+    }
+    expect(render('seo/home.de.html')).toContain(de.landing.details.compress.title)
+    expect(render('seo/home.en.html')).toContain(en.landing.details.compress.title)
+    expect(render('seo/home.en.html')).not.toContain(de.landing.details.compress.title)
   })
 
   it('lässt Body, SSI-Includes und Skripte unverändert', () => {
@@ -99,7 +111,12 @@ describe('localized-html', () => {
 
   it('index.html trägt statisch dasselbe Meta wie die deutsche Startseite', () => {
     const meta = pageMeta('home', 'de', { de, en })
-    expect(localizeHtml(indexHtml, meta)).toBe(setStructuredData(indexHtml, meta.structuredData))
+    // statischer Seitentext ausgenommen: index.html bleibt der schlanke Einstieg für Dev und Electron
+    const html = localizeHtml(indexHtml, meta).replace(
+      /<main class="seo-static">[\s\S]*?<\/main>/,
+      ''
+    )
+    expect(html).toBe(setStructuredData(indexHtml, meta.structuredData))
   })
 
   it('englische Seiten: Keywords, Vorschaubild und Bildtexte sind englisch', () => {
@@ -113,7 +130,7 @@ describe('localized-html', () => {
 
   it('referenzierte Vorschaubilder liegen in public/', () => {
     const urls = pages.flatMap((p) => {
-      const meta = p.meta ?? pageMeta('home', 'de', { de, en })
+      const meta = p.meta
       const app = meta.structuredData.find((d) => d['@type'] === 'WebApplication')
       return [meta.imageUrl, String(app?.screenshot)]
     })
@@ -168,20 +185,19 @@ describe('localized-html', () => {
 
   it('jede Seite hat genau eine H1 im Rohtext, passend zur Sprache', () => {
     for (const p of pages) {
-      const html = p.meta ? localizeHtml(indexHtml, p.meta) : indexHtml
+      const html = localizeHtml(indexHtml, p.meta)
       const h1s = [...html.matchAll(/<h1>([^<]*)<\/h1>/g)]
       expect(h1s, p.fileName).toHaveLength(1)
       expect(h1s[0]?.[1]?.trim().length, p.fileName).toBeGreaterThan(0)
-      if (p.meta)
-        expect(html, p.fileName).toContain(
-          `<div id="app"><h1>${p.meta.h1.replace(/&/g, '&amp;')}</h1></div>`
-        )
+      expect(html, p.fileName).toContain(
+        `<div id="app"><h1>${p.meta.h1.replace(/&/g, '&amp;')}</h1>`
+      )
     }
   })
 
   it('Titel halten höchstens 65 Zeichen (escaped)', () => {
     for (const p of pages) {
-      const html = p.meta ? localizeHtml(indexHtml, p.meta) : indexHtml
+      const html = localizeHtml(indexHtml, p.meta)
       const title = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? ''
       expect(title.length, `${p.fileName}: ${title}`).toBeLessThanOrEqual(65)
     }

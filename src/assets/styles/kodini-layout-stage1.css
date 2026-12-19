@@ -119,7 +119,7 @@
   margin-top: 0;
 }
 
-#app .landing-page :is(.details-section, .tools-section, .steps-section) {
+#app .landing-page :is(.details-section, .tools-section, .steps-section, .guides-section) {
   padding-block: var(--batch-section-space);
 }
 
@@ -128,7 +128,9 @@
   border-color: var(--ds-border);
 }
 
-#app .landing-page :is(.feature-card, .detail-item, .tool-card, .step-item, .landing-faq-item) {
+#app
+  .landing-page
+  :is(.feature-card, .detail-item, .tool-card, .step-item, .landing-faq-item, .guide-item) {
   min-width: 0;
   overflow-wrap: anywhere;
   background: var(--batch-card-gradient);
