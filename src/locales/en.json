@@ -2,7 +2,7 @@
   "seo": {
     "home": {
       "title": "Batch Resize Images Online – Bulk Image Editor | KodiniTools",
-      "description": "Batch resize images, rename them and add a watermark to multiple photos at once: 100+ images, right in your browser. Export as ZIP or PDF, free."
+      "description": "Resize, convert, compress, crop and watermark multiple images at once. Free batch image editor that runs in your browser."
     },
     "app": {
       "title": "Edit Multiple Images at Once – Batch Editor | KodiniTools",
@@ -59,8 +59,8 @@
     },
     "hero": {
       "titleLead": "Edit an image series –",
-      "titleAccent": "adjust and convert multiple images at once",
-      "subtitle": "Edit, resize, rename and export whole image series in one go, right in your browser. Save your settings as a recipe for recurring tasks and export your series as a ZIP archive, as a PDF with your own title page or as SVG.",
+      "titleAccent": "resize and convert multiple images online at once",
+      "subtitle": "Resize, convert, compress, crop, rename and watermark whole image series online in one go, right in your browser. Save your settings as a recipe for recurring tasks and export as a ZIP archive, as a PDF with your own title page or as SVG.",
       "facts": "Free, no sign-up · Editing, ZIP and PDF run locally in your browser · SVG export via our server",
       "cta": "Edit images",
       "previewAlt": "App preview: six selected images with a watermark, batch editing and the export bar"
@@ -101,13 +101,13 @@
       "example": "You want to send twelve product photos as a catalog. Select the images, click “PDF (selection)” and set 4 images per page. Under “Design Front Page” pick the “Portfolio” template and enter your company name. After “Export”, check that three image pages follow the cover page."
     },
     "details": {
-      "title": "All features at a glance",
+      "title": "Batch image editing: all features at a glance",
       "crop": {
-        "title": "Cropping",
+        "title": "Crop multiple images",
         "text": "Crop the whole selection to 1:1, 16:9 or 2:3 in one step. In the single-image editor you crop freely or with 1:1, 4:3 and 16:9."
       },
       "resize": {
-        "title": "Resizing",
+        "title": "Resize multiple images",
         "text": "Exact, by percentage, by long edge or fitted. With “Don't enlarge”, smaller images stay unchanged."
       },
       "filters": {
@@ -119,11 +119,11 @@
         "text": "Rotate and flip the selection and add a border, rounded corners and a shadow."
       },
       "watermark": {
-        "title": "Watermark",
+        "title": "Watermark multiple images",
         "text": "Text with font, color, opacity and rotation, in a corner, centered or tiled. Add a logo as PNG, JPG, WebP, AVIF or SVG on top."
       },
       "rename": {
-        "title": "Bulk renaming",
+        "title": "Bulk rename images",
         "text": "Enter a name or a pattern such as {'{name}'}_{'{n:000}'}_{'{date}'}. The preview shows the new file names before you click “Rename”."
       },
       "recipes": {
@@ -137,6 +137,18 @@
       "svg": {
         "title": "SVG export",
         "text": "Turns logos, icons and graphics with clear shapes into vectors. For this, the images go to our server."
+      },
+      "convert": {
+        "title": "Convert images: JPG, PNG, WebP",
+        "text": "Load JPG, PNG, WebP, GIF, BMP or AVIF (depending on your browser) and save the whole selection as JPG, PNG or WebP. That is how you convert AVIF to JPG or JPG to WebP, for example."
+      },
+      "compress": {
+        "title": "Compress images",
+        "text": "Set the quality or give each image a maximum file size (JPG, WebP). If you like, the tool also reduces the dimensions to get there."
+      },
+      "pdf": {
+        "title": "Images to PDF",
+        "text": "Export the selection or all images as a PDF with 1, 2, 4, 6 or 9 images per page, your own front page and comment pages."
       }
     },
     "steps": {
@@ -183,6 +195,10 @@
         "title": "Kodini Color Extractor",
         "description": "Create a color palette from an image and export the values as HEX, RGB or HSL."
       }
+    },
+    "guides": {
+      "title": "Guides for the most common tasks",
+      "subtitle": "In-depth guides from the KodiniTools blog."
     }
   },
   "header": {

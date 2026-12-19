@@ -1,8 +1,8 @@
 {
   "seo": {
     "home": {
-      "title": "Mehrere Bilder gleichzeitig verkleinern – Batch | KodiniTools",
-      "description": "Mehrere Bilder gleichzeitig verkleinern, umbenennen und mit Wasserzeichen versehen: 100+ Bilder, direkt im Browser. Export als ZIP oder PDF, kostenlos."
+      "title": "Mehrere Bilder online bearbeiten und verkleinern | KodiniTools",
+      "description": "Mehrere Bilder gleichzeitig online verkleinern, umwandeln, komprimieren, zuschneiden und mit Wasserzeichen versehen. Kostenlos, direkt im Browser."
     },
     "app": {
       "title": "Bilder gleichzeitig bearbeiten – Batch-Editor | KodiniTools",
@@ -59,8 +59,8 @@
     },
     "hero": {
       "titleLead": "Bilderserie bearbeiten –",
-      "titleAccent": "mehrere Bilder gleichzeitig anpassen und konvertieren",
-      "subtitle": "Bearbeite, verkleinere, benenne um und exportiere ganze Bilderserien in einem Durchgang, direkt im Browser. Speichere deine Einstellungen als Rezept für wiederkehrende Aufgaben und exportiere deine Serie als ZIP-Archiv, als PDF mit eigener Titelseite oder als SVG.",
+      "titleAccent": "mehrere Bilder online gleichzeitig verkleinern und konvertieren",
+      "subtitle": "Verkleinere, wandle um, komprimiere, schneide zu, benenne um und versehe ganze Bilderserien mit Wasserzeichen: online, in einem Durchgang, direkt im Browser. Speichere deine Einstellungen als Rezept für wiederkehrende Aufgaben und exportiere als ZIP-Archiv, als PDF mit eigener Titelseite oder als SVG.",
       "facts": "Kostenlos und ohne Anmeldung · Bearbeitung, ZIP und PDF lokal im Browser · SVG-Export über unseren Server",
       "cta": "Bilder bearbeiten",
       "previewAlt": "Vorschau der App: sechs ausgewählte Bilder mit Wasserzeichen, Stapelbearbeitung und Export-Leiste"
@@ -101,13 +101,13 @@
       "example": "Du willst zwölf Produktfotos als Katalog verschicken. Wähle die Bilder aus, klicke auf „PDF (Auswahl)“ und stelle 4 Bilder pro Seite ein. Unter „Startseite gestalten“ wählst du die Vorlage „Portfolio“ und trägst deinen Firmennamen ein. Nach „Exportieren“ prüfst du, ob auf die Startseite drei Bildseiten folgen."
     },
     "details": {
-      "title": "Alle Funktionen im Überblick",
+      "title": "Bilder stapelweise bearbeiten: alle Funktionen im Überblick",
       "crop": {
-        "title": "Zuschneiden",
+        "title": "Mehrere Bilder zuschneiden",
         "text": "Schneide die ganze Auswahl in einem Schritt auf 1:1, 16:9 oder 2:3 zu. Im Einzel-Editor wählst du den Ausschnitt frei oder mit 1:1, 4:3 und 16:9."
       },
       "resize": {
-        "title": "Größe ändern",
+        "title": "Mehrere Bilder verkleinern",
         "text": "Exakt, in Prozent, nach langer Kante oder eingepasst. Mit „Nicht vergrößern“ bleiben kleinere Bilder unverändert."
       },
       "filters": {
@@ -119,11 +119,11 @@
         "text": "Drehe und spiegle die Auswahl und ergänze Rand, abgerundete Ecken und Schatten."
       },
       "watermark": {
-        "title": "Wasserzeichen",
+        "title": "Wasserzeichen auf mehrere Bilder",
         "text": "Text mit Schriftart, Farbe, Deckkraft und Drehung, in einer Ecke, mittig oder als Kachel. Zusätzlich ein Logo als PNG, JPG, WebP, AVIF oder SVG."
       },
       "rename": {
-        "title": "Massenumbenennung",
+        "title": "Mehrere Bilder umbenennen",
         "text": "Gib einen Namen oder ein Muster wie {'{name}'}_{'{n:000}'}_{'{date}'} vor. Die Vorschau zeigt die neuen Dateinamen, bevor du auf „Umbenennen“ klickst."
       },
       "recipes": {
@@ -137,6 +137,18 @@
       "svg": {
         "title": "SVG-Export",
         "text": "Wandelt Logos, Icons und Grafiken mit klaren Flächen in Vektoren um. Dafür gehen die Bilder an unseren Server."
+      },
+      "convert": {
+        "title": "Bilder umwandeln: JPG, PNG, WebP",
+        "text": "Lade JPG, PNG, WebP, GIF, BMP oder AVIF (je nach Browser) und speichere die ganze Auswahl als JPG, PNG oder WebP. So wandelst du zum Beispiel AVIF in JPG oder JPG in WebP um."
+      },
+      "compress": {
+        "title": "Bilder komprimieren",
+        "text": "Stelle die Qualität ein oder gib pro Bild eine maximale Dateigröße vor (JPG, WebP). Auf Wunsch verkleinert das Tool dafür auch die Abmessungen."
+      },
+      "pdf": {
+        "title": "Bilder zu PDF",
+        "text": "Exportiere die Auswahl oder alle Bilder als PDF, mit 1, 2, 4, 6 oder 9 Bildern pro Seite, eigener Startseite und Kommentarseiten."
       }
     },
     "steps": {
@@ -183,6 +195,10 @@
       "title": "Bereit für deine Bilderserie?",
       "subtitle": "Öffne die App und ziehe deine Bilder in die Ablagefläche.",
       "cta": "Bilder bearbeiten"
+    },
+    "guides": {
+      "title": "Anleitungen zu den häufigsten Aufgaben",
+      "subtitle": "Ausführliche Anleitungen aus dem KodiniTools-Blog."
     }
   },
   "blog": {

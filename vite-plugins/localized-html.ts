@@ -29,6 +29,7 @@ import {
   type JsonLd,
   type SeoMessages,
 } from '../src/lib/core/seo-structured-data'
+import { landingStaticHtml } from '../src/lib/core/landing-static'
 
 export interface PageMeta {
   lang: SeoLocale
@@ -36,6 +37,11 @@ export interface PageMeta {
   description: string
   /** H1 der Seite; steht dann schon im HTML (in `<div id="app">`), Vue ersetzt sie beim Start. */
   h1: string
+  /**
+   * Statischer Seitentext hinter der H1 (nur Startseite). Gibt Crawlern den Text, der sonst erst
+   * per JavaScript entsteht; Vue ersetzt ihn beim Start (src/lib/core/landing-static.ts).
+   */
+  body?: string
   /** Canonical und og:url */
   url: string
   deUrl: string
@@ -90,12 +96,15 @@ function setLinkHref(html: string, selector: string, href: string, label: string
 /** App-Container, leer oder mit der statischen H1 (so liefert index.html ihn aus). */
 const APP_CONTAINER = /<div id="app">(?:<h1>[^<]*<\/h1>)?<\/div>/
 
-/** Setzt die statische H1 in `<div id="app">`; bricht ab, wenn der Container fehlt oder fremden Inhalt hat. */
-export function setAppH1(html: string, h1: string): string {
+/**
+ * Setzt die statische H1 (und optional den Seitentext) in `<div id="app">`; bricht ab, wenn der
+ * Container fehlt oder fremden Inhalt hat.
+ */
+export function setAppH1(html: string, h1: string, body = ''): string {
   return replaceOnce(
     html,
     APP_CONTAINER,
-    `<div id="app"><h1>${escapeAttr(h1)}</h1></div>`,
+    `<div id="app"><h1>${escapeAttr(h1)}</h1>${body}</div>`,
     'app container'
   )
 }
@@ -135,7 +144,7 @@ export function localizeHtml(html: string, meta: PageMeta): string {
     `<title>${escapeAttr(meta.title)}</title>`,
     'title'
   )
-  out = setAppH1(out, meta.h1)
+  out = setAppH1(out, meta.h1, meta.body)
   out = setMeta(out, 'name', 'description', meta.description)
   out = setMeta(out, 'name', 'keywords', meta.keywords)
   out = setMeta(out, 'property', 'og:title', meta.title)
@@ -179,6 +188,7 @@ export function pageMeta(
     title: seoText(messages[lang], config.titleKey),
     description: seoText(messages[lang], config.descriptionKey),
     h1: config.h1Keys.map((key) => seoText(messages[lang], key)).join(' '),
+    body: name === 'home' ? landingStaticHtml(messages[lang], lang) : undefined,
     url: lang === 'en' ? enUrl : deUrl,
     deUrl,
     enUrl,
@@ -189,15 +199,17 @@ export function pageMeta(
   }
 }
 
-/** Alle Seiten (Route × Sprache) mit Dateiname relativ zu dist/; meta null = index.html 1:1. */
+/**
+ * Alle Seiten (Route × Sprache) mit Dateiname relativ zu dist/. Die deutsche Startseite
+ * trägt dasselbe Meta wie index.html, bekommt aber zusätzlich den statischen Seitentext.
+ */
 export function buildPages(
   messages: Record<SeoLocale, Messages>
-): { fileName: string; meta: PageMeta | null }[] {
+): { fileName: string; meta: PageMeta }[] {
   return Object.keys(routeSeoConfig).flatMap((name) =>
     SEO_LOCALES.map((lang) => ({
       fileName: `seo/${name}.${lang}.html`,
-      // Deutsche Startseite = index.html unverändert (trägt dasselbe Meta bereits statisch)
-      meta: name === 'home' && lang === 'de' ? null : pageMeta(name, lang, messages),
+      meta: pageMeta(name, lang, messages),
     }))
   )
 }
@@ -223,7 +235,7 @@ export function localizedHtml(options: { messages: Record<SeoLocale, Messages> }
         this.emitFile({
           type: 'asset',
           fileName: page.fileName,
-          source: page.meta ? localizeHtml(html, page.meta) : html,
+          source: localizeHtml(html, page.meta),
         })
       }
     },

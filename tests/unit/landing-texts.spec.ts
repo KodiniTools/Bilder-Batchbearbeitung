@@ -36,13 +36,15 @@ async function mountLanding(locale: 'de' | 'en' = 'de') {
 }
 
 describe('Startseite: Texte', () => {
-  it('zeigt 3 Schritte, 9 Funktionskarten und 5 Fragen', async () => {
+  it('zeigt 3 Schritte, 12 Funktionskarten und 5 Fragen', async () => {
     const wrapper = await mountLanding()
     expect(wrapper.findAll('.steps-list > li')).toHaveLength(3)
     const details = wrapper.findAll('.detail-item h3').map((h) => h.text())
-    expect(details).toHaveLength(9)
+    expect(details).toHaveLength(12)
     expect(details).toEqual(
       expect.arrayContaining([
+        de.landing.details.convert.title,
+        de.landing.details.compress.title,
         de.landing.details.watermark.title,
         de.landing.details.rename.title,
         de.landing.details.recipes.title,

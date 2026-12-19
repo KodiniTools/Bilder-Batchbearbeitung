@@ -635,3 +635,13 @@ body
     min-height: 36px;
   }
 }
+
+/* Statischer Startseitentext aus dem Build (src/lib/core/landing-static.ts): Crawler lesen ihn,
+   Vue ersetzt ihn beim Start. Bis dahin bleibt er lesbar. */
+#app > .seo-static {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  color: var(--ds-text);
+  line-height: 1.6;
+}
