@@ -1,11 +1,35 @@
 <script setup lang="ts">
 /**
- * Statische Editor-Vorschau im Landingpage-Hero (Screenshot im Browserfenster).
+ * Editor-Vorschau im Landingpage-Hero: kurzes Video im Browserfenster (ohne Ton, als Schleife).
+ * Bei „Bewegung reduzieren" bleibt das Poster stehen, bis man selbst auf Abspielen klickt.
  */
+import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import previewSrc from '@/assets/images/landing/bilderserie.webp'
+import videoSrc from '@/assets/videos/bilderserie-hero.mp4'
+import posterSrc from '@/assets/images/landing/bilderserie-hero-poster.webp'
 
 const { t } = useI18n()
+
+const video = ref<HTMLVideoElement | null>(null)
+const playing = ref(false)
+
+function play() {
+  const el = video.value
+  if (!el) return
+  // Browser starten nur stumme Videos von selbst; das muted-Attribut allein reicht in Vue nicht
+  el.muted = true
+  // Verweigert der Browser den Start, bleibt das Poster mit dem Abspielknopf stehen
+  el.play()?.catch(() => {})
+}
+
+function toggle() {
+  if (playing.value) video.value?.pause()
+  else play()
+}
+
+onMounted(() => {
+  if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) play()
+})
 </script>
 
 <template>
@@ -20,15 +44,32 @@ const { t } = useI18n()
           kodinitools.com/bilderseriebearbeiten
         </span>
       </div>
-      <img
-        class="hero-preview__image"
-        :src="previewSrc"
-        :alt="t('landing.hero.previewAlt')"
-        width="1600"
-        height="901"
-        decoding="async"
-        fetchpriority="high"
-      />
+      <div class="hero-preview__stage">
+        <video
+          ref="video"
+          class="hero-preview__video"
+          :src="videoSrc"
+          :poster="posterSrc"
+          :aria-label="t('landing.hero.previewAlt')"
+          width="1280"
+          height="720"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          @play="playing = true"
+          @pause="playing = false"
+        ></video>
+        <button
+          type="button"
+          class="hero-preview__toggle"
+          :aria-label="t(playing ? 'landing.hero.previewPause' : 'landing.hero.previewPlay')"
+          :title="t(playing ? 'landing.hero.previewPause' : 'landing.hero.previewPlay')"
+          @click="toggle"
+        >
+          <i :class="['fa-solid', playing ? 'fa-pause' : 'fa-play']" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
   </figure>
 </template>
@@ -93,9 +134,36 @@ const { t } = useI18n()
   overflow: hidden;
 }
 
-.hero-preview__image {
+.hero-preview__stage {
+  position: relative;
+}
+
+.hero-preview__video {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.hero-preview__toggle {
+  position: absolute;
+  right: var(--ds-space-2);
+  bottom: var(--ds-space-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-full);
+  background: rgb(16 26 46 / 70%);
+  color: #fff;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.hero-preview__toggle:hover {
+  background: rgb(16 26 46 / 90%);
 }
 </style>

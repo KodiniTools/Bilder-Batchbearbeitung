@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createI18n } from 'vue-i18n'
 import de from '@/locales/de.json'
@@ -11,18 +11,53 @@ function mountPreview(locale: 'de' | 'en' = 'de') {
 }
 
 describe('HeroPreview', () => {
-  it('zeigt bilderserie.webp im Browserfenster', () => {
+  let play: ReturnType<typeof vi.spyOn>
+
+  beforeEach(() => {
+    play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+    vi.unstubAllGlobals()
+  })
+
+  it('zeigt das Video stumm, als Schleife und mit Poster im Browserfenster', () => {
     const wrapper = mountPreview()
-    const img = wrapper.get('.hero-preview__image')
-    expect(img.attributes('src')).toMatch(/bilderserie\.webp/)
-    expect(img.attributes('width')).toBe('1600')
-    expect(img.attributes('height')).toBe('901')
+    const video = wrapper.get('video')
+    expect(video.attributes('src')).toMatch(/bilderserie-hero.*\.mp4/)
+    expect(video.attributes('poster')).toMatch(/bilderserie-hero-poster.*\.webp/)
+    expect(video.attributes()).toHaveProperty('loop')
+    expect(video.attributes()).toHaveProperty('playsinline')
+    expect(video.element.muted).toBe(true)
+    expect(play).toHaveBeenCalledOnce()
     wrapper.unmount()
   })
 
-  it('beschriftet das Bild in der gewählten Sprache', () => {
+  it('startet bei reduzierter Bewegung nicht von selbst', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true }))
+    const wrapper = mountPreview()
+    expect(play).not.toHaveBeenCalled()
+    wrapper.unmount()
+  })
+
+  it('hält das Video über den Knopf an und startet es wieder', async () => {
+    const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
+    const wrapper = mountPreview()
+    const button = wrapper.get('button')
+    await wrapper.get('video').trigger('play')
+    expect(button.attributes('aria-label')).toBe(de.landing.hero.previewPause)
+    await button.trigger('click')
+    expect(pause).toHaveBeenCalledOnce()
+    await wrapper.get('video').trigger('pause')
+    await button.trigger('click')
+    expect(play).toHaveBeenCalledTimes(2)
+    wrapper.unmount()
+  })
+
+  it('beschriftet das Video in der gewählten Sprache', () => {
     const wrapper = mountPreview('en')
-    expect(wrapper.get('.hero-preview__image').attributes('alt')).toBe(en.landing.hero.previewAlt)
+    expect(wrapper.get('video').attributes('aria-label')).toBe(en.landing.hero.previewAlt)
     wrapper.unmount()
   })
 })

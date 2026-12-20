@@ -63,7 +63,9 @@
       "subtitle": "Resize, convert, compress, crop, rename and watermark whole image series online in one go, right in your browser. Save your settings as a recipe for recurring tasks and export as a ZIP archive, as a PDF with your own title page or as SVG.",
       "facts": "Free, no sign-up · Editing, ZIP and PDF run locally in your browser · SVG export via our server",
       "cta": "Edit images",
-      "previewAlt": "App preview: six selected images with a watermark, batch editing and the export bar"
+      "previewAlt": "App video: adding six images, selecting them, applying a preset and a watermark, cropping and exporting as ZIP",
+      "previewPlay": "Play video",
+      "previewPause": "Pause video"
     },
     "features": {
       "privacy": {
