@@ -80,6 +80,12 @@
   line-height: var(--batch-hero-title-leading);
   letter-spacing: var(--batch-hero-title-tracking);
   overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* Gold und Blau beginnen je auf einer eigenen Zeile */
+#app .landing-page :is(.hero-title__lead, .hero-title__accent) {
+  display: block;
 }
 
 #app .landing-page .hero-title__lead {
@@ -93,6 +99,8 @@
 #app .landing-page .hero-subtitle {
   color: var(--batch-heading-accent);
   margin-inline: 0;
+  font-size: var(--batch-hero-subtitle-size);
+  text-wrap: pretty;
 }
 
 #app .landing-page .hero-cta {

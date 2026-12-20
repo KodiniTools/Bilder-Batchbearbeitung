@@ -60,7 +60,7 @@
     "hero": {
       "titleLead": "Edit an image series –",
       "titleAccent": "resize and convert multiple images online at once",
-      "subtitle": "Resize, convert, compress, crop, rename and watermark whole image series online in one go, right in your browser. Save your settings as a recipe for recurring tasks and export as a ZIP archive, as a PDF with your own title page or as SVG.",
+      "subtitle": "Resize, convert, compress, crop, rename and watermark multiple images online. Export as JPG, PNG, WebP, ZIP or PDF.",
       "facts": "Free, no sign-up · Editing, ZIP and PDF run locally in your browser · SVG export via our server",
       "cta": "Edit images",
       "previewAlt": "App video: adding six images, selecting them, applying a preset and a watermark, cropping and exporting as ZIP",
