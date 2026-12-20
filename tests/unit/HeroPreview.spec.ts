@@ -34,6 +34,14 @@ describe('HeroPreview', () => {
     wrapper.unmount()
   })
 
+  it('nimmt auf der englischen Seite die englische Videofassung', () => {
+    const wrapper = mountPreview('en')
+    const video = wrapper.get('video')
+    expect(video.attributes('src')).toMatch(/bilderserie-hero-en.*\.mp4/)
+    expect(video.attributes('poster')).toMatch(/bilderserie-hero-poster-en.*\.webp/)
+    wrapper.unmount()
+  })
+
   it('startet bei reduzierter Bewegung nicht von selbst', () => {
     vi.stubGlobal('matchMedia', () => ({ matches: true }))
     const wrapper = mountPreview()
