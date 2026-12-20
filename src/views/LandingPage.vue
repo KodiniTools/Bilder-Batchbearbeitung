@@ -184,13 +184,9 @@ onMounted(() => {
             :title="t('landing.pdf.videoTitle')"
             :poster="pdfVideoPoster"
             :play-label="t('landing.pdf.videoPlay')"
-            :note="t('landing.pdf.videoNote')"
           />
-          <aside class="pdf-example">
-            <h3 class="pdf-example__title">{{ t('landing.pdf.exampleTitle') }}</h3>
-            <p>{{ t('landing.pdf.example') }}</p>
-          </aside>
         </div>
+        <p class="pdf-video-note">{{ t('landing.pdf.videoNote') }}</p>
       </div>
     </section>
 
@@ -597,14 +593,55 @@ a.nav-link {
 
 .pdf-container {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-6, 3rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4, 1rem);
 }
 
-.pdf-media {
-  display: grid;
-  gap: var(--space-4);
+.pdf-video-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Ab 1200 px: Text und Video-Fenster gleich hoch (Titel oben bündig, letzte Zeile unten bündig) */
+@media (min-width: 1200px) {
+  .pdf-container {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--space-2, 0.5rem) var(--space-6, 3rem);
+    align-items: stretch;
+  }
+
+  .pdf-copy {
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pdf-media {
+    grid-row: 1;
+  }
+
+  .pdf-media :deep(.yt-embed),
+  .pdf-media :deep(.yt-embed__stage) {
+    height: 100%;
+  }
+
+  .pdf-media :deep(.yt-embed__stage) {
+    aspect-ratio: auto;
+    min-height: 240px;
+  }
+
+  .pdf-media :deep(.yt-embed__poster img) {
+    object-position: left center;
+  }
+
+  .pdf-list {
+    margin-top: auto;
+  }
+
+  .pdf-video-note {
+    grid-column: 2;
+  }
 }
 
 .pdf-title {
@@ -616,27 +653,6 @@ a.nav-link {
   color: var(--muted);
   line-height: 1.6;
   margin: 0 0 var(--space-4);
-}
-
-.pdf-example {
-  margin: 0;
-  padding: var(--space-5);
-  border: 1px solid var(--ds-border, var(--glass-border));
-  border-radius: var(--ds-radius-lg, var(--radius-2xl));
-  background: var(--batch-card-gradient, var(--glass-bg));
-}
-
-.pdf-example__title {
-  font-size: 1.1rem;
-  margin: 0 0 var(--space-3);
-  color: var(--text);
-}
-
-.pdf-example p {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--text);
 }
 
 /* Schritt-für-Schritt */

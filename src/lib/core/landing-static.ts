@@ -51,8 +51,7 @@ export function landingStaticHtml(messages: SeoMessages, lang: SeoLocale): strin
     `<p>${t('landing.pdf.text')}</p>`,
     `<ul>${[1, 2, 3, 4].map((n) => `<li>${t(`landing.pdf.point${n}`)}</li>`).join('')}</ul>`,
     `<p><a href="https://youtu.be/yj1swojHWaY">${t('landing.pdf.videoTitle')}</a></p>`,
-    `<h3>${t('landing.pdf.exampleTitle')}</h3>`,
-    `<p>${t('landing.pdf.example')}</p>`,
+    `<p>${t('landing.pdf.videoNote')}</p>`,
     '</section>'
   )
 
