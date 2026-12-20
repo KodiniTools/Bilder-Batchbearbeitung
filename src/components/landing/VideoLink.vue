@@ -1,42 +1,30 @@
 <script setup lang="ts">
 /**
- * YouTube-Video mit Klick-zum-Laden: Bis zum Klick wird nichts von YouTube geladen
- * (Datenschutz, schnelle Seite). Danach startet das Video über youtube-nocookie.com.
+ * Video-Vorschau mit Link zu YouTube. Ein eingebetteter Player ist hier nicht möglich:
+ * kodinitools.com sendet Cross-Origin-Embedder-Policy, YouTube-Frames werden dadurch
+ * blockiert. Deshalb öffnet ein Klick das Video in einem neuen Tab.
  */
-import { computed, ref } from 'vue'
-
-const props = defineProps<{
-  videoId: string
+defineProps<{
+  href: string
   title: string
   poster: string
   playLabel: string
   note?: string
 }>()
-
-const active = ref(false)
-
-const embedSrc = computed(
-  () => `https://www.youtube-nocookie.com/embed/${props.videoId}?autoplay=1&rel=0&hl=de&cc_load_policy=1&cc_lang_pref=de`
-)
 </script>
 
 <template>
   <figure class="yt-embed">
-    <div class="yt-embed__stage">
-      <iframe
-        v-if="active"
-        class="yt-embed__frame"
-        :src="embedSrc"
-        :title="title"
-        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-        allowfullscreen
-        referrerpolicy="strict-origin-when-cross-origin"
-      ></iframe>
-      <button v-else type="button" class="yt-embed__poster" :aria-label="`${playLabel}: ${title}`" @click="active = true">
-        <img :src="poster" :alt="title" width="1280" height="720" loading="lazy" decoding="async" />
-        <span class="yt-embed__play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
-      </button>
-    </div>
+    <a
+      class="yt-embed__stage yt-embed__poster"
+      :href="href"
+      target="_blank"
+      rel="noopener noreferrer"
+      :aria-label="`${playLabel}: ${title}`"
+    >
+      <img :src="poster" :alt="title" width="1280" height="720" loading="lazy" decoding="async" />
+      <span class="yt-embed__play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+    </a>
     <figcaption v-if="note" class="yt-embed__note">{{ note }}</figcaption>
   </figure>
 </template>
@@ -56,8 +44,6 @@ const embedSrc = computed(
   box-shadow: var(--shadow-lg, 0 18px 40px rgba(15, 23, 42, 0.18));
 }
 
-.yt-embed__frame,
-.yt-embed__poster,
 .yt-embed__poster img {
   position: absolute;
   inset: 0;
@@ -68,9 +54,8 @@ const embedSrc = computed(
 }
 
 .yt-embed__poster {
-  padding: 0;
+  display: block;
   cursor: pointer;
-  background: none;
 }
 
 .yt-embed__poster img {

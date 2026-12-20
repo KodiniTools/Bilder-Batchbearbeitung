@@ -4,10 +4,10 @@ import { useI18n } from 'vue-i18n'
 import { RouterLink, useRouter } from 'vue-router'
 import { readStoredTheme, applyTheme } from '@/utils/theme'
 import HeroPreview from '@/components/landing/HeroPreview.vue'
-import YoutubeEmbed from '@/components/landing/YoutubeEmbed.vue'
+import VideoLink from '@/components/landing/VideoLink.vue'
 import pdfVideoPoster from '@/assets/images/landing/pdf-designer-thumbnail.webp'
 
-const PDF_VIDEO_ID = 'yj1swojHWaY'
+const PDF_VIDEO_URL = 'https://youtu.be/yj1swojHWaY'
 import { toArticleLocale } from '@/data/blogArticles'
 import {
   LANDING_DETAIL_KEYS,
@@ -179,8 +179,8 @@ onMounted(() => {
           </ul>
         </div>
         <div class="pdf-media">
-          <YoutubeEmbed
-            :video-id="PDF_VIDEO_ID"
+          <VideoLink
+            :href="PDF_VIDEO_URL"
             :title="t('landing.pdf.videoTitle')"
             :poster="pdfVideoPoster"
             :play-label="t('landing.pdf.videoPlay')"
