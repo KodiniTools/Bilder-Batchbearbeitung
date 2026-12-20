@@ -3,12 +3,19 @@
  * Editor-Vorschau im Landingpage-Hero: kurzes Video im Browserfenster (ohne Ton, als Schleife).
  * Bei „Bewegung reduzieren" bleibt das Poster stehen, bis man selbst auf Abspielen klickt.
  */
-import { onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import videoSrc from '@/assets/videos/bilderserie-hero.mp4'
-import posterSrc from '@/assets/images/landing/bilderserie-hero-poster.webp'
+import videoDe from '@/assets/videos/bilderserie-hero.mp4'
+import videoEn from '@/assets/videos/bilderserie-hero-en.mp4'
+import posterDe from '@/assets/images/landing/bilderserie-hero-poster.webp'
+import posterEn from '@/assets/images/landing/bilderserie-hero-poster-en.webp'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
+
+// Das Video zeigt die App samt Einblendungen: auf der englischen Seite die englische Fassung
+const isEn = computed(() => locale.value.startsWith('en'))
+const videoSrc = computed(() => (isEn.value ? videoEn : videoDe))
+const posterSrc = computed(() => (isEn.value ? posterEn : posterDe))
 
 const video = ref<HTMLVideoElement | null>(null)
 const playing = ref(false)
@@ -27,8 +34,17 @@ function toggle() {
   else play()
 }
 
+const reducedMotion = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
 onMounted(() => {
-  if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) play()
+  if (!reducedMotion()) play()
+})
+
+// Sprachwechsel auf der Seite: neues Video laden und, wie beim ersten Start, abspielen
+watch(videoSrc, async () => {
+  await nextTick()
+  video.value?.load()
+  if (!reducedMotion()) play()
 })
 </script>
 
