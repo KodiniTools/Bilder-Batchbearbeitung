@@ -177,9 +177,10 @@
   --batch-hero-space-top: clamp(2.5rem, 7vw, 6rem);
   --batch-hero-space-bottom: clamp(2rem, 5vw, 4rem);
   --batch-hero-gap: clamp(1.25rem, 4vw, 3rem);
-  --batch-hero-title-size: clamp(2.25rem, 5.25vw, 4.5rem);
-  --batch-hero-title-leading: 1.05;
-  --batch-hero-title-tracking: -0.045em;
+  --batch-hero-title-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  --batch-hero-title-leading: 1.15;
+  --batch-hero-title-tracking: -0.025em;
+  --batch-hero-subtitle-size: 1rem;
   --batch-hero-preview-stacked-width: 36rem;
   --batch-section-space: clamp(2rem, 5vw, 4rem);
   --batch-workspace-space-bottom: clamp(1.5rem, 4vw, 3rem);
