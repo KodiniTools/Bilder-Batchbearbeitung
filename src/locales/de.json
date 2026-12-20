@@ -63,7 +63,9 @@
       "subtitle": "Verkleinere, wandle um, komprimiere, schneide zu, benenne um und versehe ganze Bilderserien mit Wasserzeichen: online, in einem Durchgang, direkt im Browser. Speichere deine Einstellungen als Rezept für wiederkehrende Aufgaben und exportiere als ZIP-Archiv, als PDF mit eigener Titelseite oder als SVG.",
       "facts": "Kostenlos und ohne Anmeldung · Bearbeitung, ZIP und PDF lokal im Browser · SVG-Export über unseren Server",
       "cta": "Bilder bearbeiten",
-      "previewAlt": "Vorschau der App: sechs ausgewählte Bilder mit Wasserzeichen, Stapelbearbeitung und Export-Leiste"
+      "previewAlt": "Video der App: sechs Bilder hinzufügen, auswählen, mit Preset und Wasserzeichen bearbeiten, zuschneiden und als ZIP exportieren",
+      "previewPlay": "Video abspielen",
+      "previewPause": "Video anhalten"
     },
     "features": {
       "privacy": {
