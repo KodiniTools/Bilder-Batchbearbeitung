@@ -92,15 +92,16 @@
     },
     "pdf": {
       "title": "PDF-Designer: aus deiner Bilderserie wird ein Dokument",
-      "text": "Mit „PDF (Auswahl)“ oder „PDF (alle Bilder)“ öffnest du die PDF-Einstellungen. Dort legst du Seitenformat, Ausrichtung und Bilder pro Seite fest. Im Designer gestaltest du eine eigene Startseite und mehrere Kommentarseiten, ähnlich wie in einem Layoutprogramm.",
-      "point1": "Startseite und mehrseitige Kommentarseiten mit Texten, Bildern, Rechtecken, Kreisen und Linien",
-      "point2": "Vorlagen Fotobuch, Bericht, Portfolio, Notiz und Zwei Spalten, dazu eigene Vorlagen",
-      "point3": "Bilder aus deiner Serie direkt auf eine Seite übernehmen",
-      "point4": "1, 2, 4, 6 oder 9 Bilder pro Seite in A4, A5, A3, US Letter, Quadrat oder eigenem Format",
-      "point5": "Kopf- und Fußzeile mit Platzhaltern, Seitenzahlen und Lesezeichen",
-      "point6": "Wasserzeichen auf allen Seiten und einfacher Passwortschutz gegen zufälliges Öffnen",
+      "text": "Gestalte eine eigene Startseite und mehrere Kommentarseiten, ähnlich wie in einem Layoutprogramm. Du öffnest den Designer in den PDF-Einstellungen über „PDF (Auswahl)“ oder „PDF (alle Bilder)“.",
+      "point1": "Startseite und Kommentarseiten mit Texten, Bildern und Formen",
+      "point2": "Vorlagen wie Fotobuch, Bericht und Portfolio, dazu eigene Vorlagen",
+      "point3": "1 bis 9 Bilder pro Seite in A4, A5, A3, US Letter oder eigenem Format",
+      "point4": "Kopf- und Fußzeile, Seitenzahlen, Lesezeichen, Wasserzeichen und einfacher Passwortschutz",
+      "videoTitle": "Video-Tutorial: PDF-Designer Schritt für Schritt",
+      "videoPlay": "Video abspielen",
+      "videoNote": "Das Video wird erst nach dem Klick von YouTube geladen. Untertitel auf Englisch verfügbar.",
       "exampleTitle": "Beispiel: Produktkatalog als PDF",
-      "example": "Du willst zwölf Produktfotos als Katalog verschicken. Wähle die Bilder aus, klicke auf „PDF (Auswahl)“ und stelle 4 Bilder pro Seite ein. Unter „Startseite gestalten“ wählst du die Vorlage „Portfolio“ und trägst deinen Firmennamen ein. Nach „Exportieren“ prüfst du, ob auf die Startseite drei Bildseiten folgen."
+      "example": "Zwölf Produktfotos auswählen, „PDF (Auswahl)“ klicken, 4 Bilder pro Seite einstellen und unter „Startseite gestalten“ die Vorlage „Portfolio“ mit deinem Firmennamen nutzen."
     },
     "details": {
       "title": "Bilder stapelweise bearbeiten: alle Funktionen im Überblick",

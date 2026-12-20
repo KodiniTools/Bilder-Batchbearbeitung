@@ -4,6 +4,10 @@ import { useI18n } from 'vue-i18n'
 import { RouterLink, useRouter } from 'vue-router'
 import { readStoredTheme, applyTheme } from '@/utils/theme'
 import HeroPreview from '@/components/landing/HeroPreview.vue'
+import YoutubeEmbed from '@/components/landing/YoutubeEmbed.vue'
+import pdfVideoPoster from '@/assets/images/landing/pdf-designer-thumbnail.webp'
+
+const PDF_VIDEO_ID = 'yj1swojHWaY'
 import { toArticleLocale } from '@/data/blogArticles'
 import {
   LANDING_DETAIL_KEYS,
@@ -171,13 +175,22 @@ onMounted(() => {
           </h2>
           <p class="pdf-text">{{ t('landing.pdf.text') }}</p>
           <ul class="feature-list pdf-list">
-            <li v-for="n in 6" :key="n">{{ t(`landing.pdf.point${n}`) }}</li>
+            <li v-for="n in 4" :key="n">{{ t(`landing.pdf.point${n}`) }}</li>
           </ul>
         </div>
-        <aside class="pdf-example">
-          <h3 class="pdf-example__title">{{ t('landing.pdf.exampleTitle') }}</h3>
-          <p>{{ t('landing.pdf.example') }}</p>
-        </aside>
+        <div class="pdf-media">
+          <YoutubeEmbed
+            :video-id="PDF_VIDEO_ID"
+            :title="t('landing.pdf.videoTitle')"
+            :poster="pdfVideoPoster"
+            :play-label="t('landing.pdf.videoPlay')"
+            :note="t('landing.pdf.videoNote')"
+          />
+          <aside class="pdf-example">
+            <h3 class="pdf-example__title">{{ t('landing.pdf.exampleTitle') }}</h3>
+            <p>{{ t('landing.pdf.example') }}</p>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -584,9 +597,14 @@ a.nav-link {
 
 .pdf-container {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: var(--space-5);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-6, 3rem);
+  align-items: center;
+}
+
+.pdf-media {
+  display: grid;
+  gap: var(--space-4);
 }
 
 .pdf-title {
@@ -601,6 +619,7 @@ a.nav-link {
 }
 
 .pdf-example {
+  margin: 0;
   padding: var(--space-5);
   border: 1px solid var(--ds-border, var(--glass-border));
   border-radius: var(--ds-radius-lg, var(--radius-2xl));

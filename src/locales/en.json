@@ -92,15 +92,16 @@
     },
     "pdf": {
       "title": "PDF designer: turn your image series into a document",
-      "text": "“PDF (selection)” or “PDF (all images)” opens the PDF settings. There you set page format, orientation and images per page. In the designer you lay out your own cover page and several comment pages, much like in a layout program.",
-      "point1": "Cover page and multi-page comment pages with text, images, rectangles, circles and lines",
-      "point2": "Templates Photo book, Report, Portfolio, Note and Two columns, plus your own templates",
-      "point3": "Place images from your series directly on a page",
-      "point4": "1, 2, 4, 6 or 9 images per page in A4, A5, A3, US Letter, square or a custom size",
-      "point5": "Header and footer with placeholders, page numbers and bookmarks",
-      "point6": "Watermark on every page and basic password protection against casual opening",
+      "text": "Lay out your own cover page and several comment pages, much like in a layout program. You open the designer in the PDF settings via “PDF (selection)” or “PDF (all images)”.",
+      "point1": "Cover page and comment pages with text, images and shapes",
+      "point2": "Templates such as Photo book, Report and Portfolio, plus your own",
+      "point3": "1 to 9 images per page in A4, A5, A3, US Letter or a custom size",
+      "point4": "Header and footer, page numbers, bookmarks, watermark and basic password protection",
+      "videoTitle": "Video tutorial: the PDF designer step by step",
+      "videoPlay": "Play video",
+      "videoNote": "The video only loads from YouTube after you click. The narration is in German, English subtitles are available.",
       "exampleTitle": "Example: product catalog as a PDF",
-      "example": "You want to send twelve product photos as a catalog. Select the images, click “PDF (selection)” and set 4 images per page. Under “Design Front Page” pick the “Portfolio” template and enter your company name. After “Export”, check that three image pages follow the cover page."
+      "example": "Select twelve product photos, click “PDF (selection)”, set 4 images per page and use the “Portfolio” template under “Design Front Page” with your company name."
     },
     "details": {
       "title": "Batch image editing: all features at a glance",
