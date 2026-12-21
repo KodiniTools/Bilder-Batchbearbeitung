@@ -12,6 +12,7 @@ import {
   LANDING_FAQ_QUESTIONS,
   LANDING_FEATURE_KEYS,
   LANDING_TOOLS,
+  PDF_VIDEO_ID,
   landingGuides,
 } from './landing-content'
 
@@ -50,7 +51,7 @@ export function landingStaticHtml(messages: SeoMessages, lang: SeoLocale): strin
     `<h2>${t('landing.pdf.title')}</h2>`,
     `<p>${t('landing.pdf.text')}</p>`,
     `<ul>${[1, 2, 3, 4].map((n) => `<li>${t(`landing.pdf.point${n}`)}</li>`).join('')}</ul>`,
-    `<p><a href="https://youtu.be/yj1swojHWaY">${t('landing.pdf.videoTitle')}</a></p>`,
+    `<p><a href="https://youtu.be/${PDF_VIDEO_ID}">${t('landing.pdf.videoTitle')}</a></p>`,
     `<p>${t('landing.pdf.videoNote')}</p>`,
     '</section>'
   )
