@@ -6,13 +6,12 @@ import { readStoredTheme, applyTheme } from '@/utils/theme'
 import HeroPreview from '@/components/landing/HeroPreview.vue'
 import YoutubeEmbed from '@/components/landing/YoutubeEmbed.vue'
 import pdfVideoPoster from '@/assets/images/landing/pdf-designer-thumbnail.webp'
-
-const PDF_VIDEO_ID = 'yj1swojHWaY'
 import { toArticleLocale } from '@/data/blogArticles'
 import {
   LANDING_DETAIL_KEYS,
   LANDING_FAQ_QUESTIONS,
   LANDING_TOOLS,
+  PDF_VIDEO_ID,
   landingGuides,
 } from '@/lib/core/landing-content'
 

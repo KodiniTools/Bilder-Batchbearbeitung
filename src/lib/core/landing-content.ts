@@ -6,6 +6,9 @@
  */
 import { blogArticles, type ArticleLocale } from '../../data/blogArticles'
 
+/** YouTube-Video des PDF-Designers (Einbettung auf der Seite und Link im statischen HTML) */
+export const PDF_VIDEO_ID = '462aLhEXXsw'
+
 /** Karten unter „Alle Funktionen im Überblick" (Schlüssel in landing.details) */
 export const LANDING_DETAIL_KEYS = [
   'resize',
