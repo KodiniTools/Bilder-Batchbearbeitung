@@ -10,6 +10,7 @@ import type {
 } from './types'
 import { defaultFilters, defaultTransforms, defaultWatermark } from './types'
 import { drawWatermarkLogo, getLoadedWatermarkLogo } from './watermark-logo'
+import { keepTextInside } from './watermark-placement'
 import { applyFiltersToContext, hasActiveFilters } from './filter-kernels'
 import { normalizeImageFile } from './image-types'
 
@@ -594,6 +595,18 @@ export class ImageProcessor {
           x = canvas.width / 2
           y = canvas.height / 2
           break
+      }
+
+      // Lange Texte oder große Schrift in den Ecken nicht abschneiden
+      if (watermark.position !== 'center') {
+        ;({ x, y } = keepTextInside(
+          { x, y },
+          ctx.measureText(text).width,
+          fontSize,
+          watermark.rotation,
+          canvas.width,
+          canvas.height
+        ))
       }
 
       ctx.save()
