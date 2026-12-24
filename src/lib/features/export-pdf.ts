@@ -1,6 +1,7 @@
 import jsPDF, { GState, type EncryptionOptions } from 'jspdf'
 import { applyPdfFont, registerPdfFonts, toPdfFontStyle, type PdfFontStyle } from './pdf-fonts'
 import type { WatermarkSettings } from '@/lib/core/types'
+import { keepTextInside } from '@/lib/core/watermark-placement'
 import { PdfImageEncoder, type EncodedPdfImage, type PdfImageSource } from './pdf-image-encoder'
 import { scaledImageSize } from './pdf-image-size'
 import {
@@ -1113,7 +1114,13 @@ async function renderWatermark(
         x: textWidth + fontSizeMm * 2.5,
         y: fontSizeMm * 4,
       })
-      for (const a of anchors) rotatedCenteredText(pdf, text, a.x, a.y, rotation, fontSizeMm)
+      const isCorner = watermark.position !== 'center' && watermark.position !== 'tile'
+      for (const anchor of anchors) {
+        const a = isCorner
+          ? keepTextInside(anchor, textWidth, fontSizeMm, rotation, pageWidth, pageHeight)
+          : anchor
+        rotatedCenteredText(pdf, text, a.x, a.y, rotation, fontSizeMm)
+      }
     }
 
     if (logoData) {
